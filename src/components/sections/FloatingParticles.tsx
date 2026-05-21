@@ -1,11 +1,25 @@
 import { useEffect, useRef } from "react";
 
-export default function FloatingParticles({ intensity = 1 }) {
+type Particle = {
+  x: number;
+  y: number;
+  radius: number;
+  baseSpeed: number;
+  baseOpacity: number;
+};
+
+type FloatingParticlesProps = {
+  intensity?: number;
+};
+
+export default function FloatingParticles({ intensity = 1 }: FloatingParticlesProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const particlesRef = useRef<any[]>([]);
+  const particlesRef = useRef<Particle[]>([]);
   const intensityRef = useRef(intensity);
 
-  intensityRef.current = intensity;
+  useEffect(() => {
+    intensityRef.current = intensity;
+  }, [intensity]);
 
   useEffect(() => {
     const canvas = canvasRef.current;

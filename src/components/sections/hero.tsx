@@ -1,20 +1,30 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useState } from "react";
-import kurio from "../../assets/kurioSannn.png";
+import kurio from "../../assets/kurioSannn.webp";
 import { useMemo } from "react";
 // import Reveal from "../components/Reveal";
 
-export default function Hero() {
+const headlines = [
+  "WELCOME COMRADES",
+  "HOW ARE YOU?",
+  "HALLO I'M KURIO GUYS",
+  "NICE TO MEET YOU",
+  "IM VTUBER ?!",
+  "TQ FOR VISITING"
+];
 
-  /* ================= HEADLINES ================= */
-  const headlines = [
-    "WELCOME COMRADES",
-    "HOW ARE YOU?",
-    "HALLO I'M KURIO GUYS",
-    "NICE TO MEET YOU",
-    "IM VTUBER ?!",
-    "TQ FOR VISITING"
-  ];
+const colors = [
+  "bg-pink-300",
+  "bg-orange-300",
+  "bg-yellow-200",
+];
+
+const seededValue = (index: number, salt: number) => {
+  const value = Math.sin(index * 41.13 + salt) * 10000;
+  return value - Math.floor(value);
+};
+
+export default function Hero() {
 
   const [textIndex, setTextIndex] = useState(0);
 
@@ -25,19 +35,13 @@ export default function Hero() {
     return () => clearInterval(interval);
   }, []);
 
-const colors = [
-  "bg-pink-300",
-  "bg-orange-300",
-  "bg-yellow-200",
-];
-
 const particles = useMemo(() => {
-  return Array.from({ length: 50 }).map(() => ({
-    top: Math.random() * 100,
-    left: Math.random() * 100,
-    delay: Math.random() * 5,
-    duration: 2 + Math.random() * 3,
-    color: colors[Math.floor(Math.random() * colors.length)]
+  return Array.from({ length: 50 }).map((_, i) => ({
+    top: seededValue(i, 1) * 100,
+    left: seededValue(i, 2) * 100,
+    delay: seededValue(i, 3) * 5,
+    duration: 2 + seededValue(i, 4) * 3,
+    color: colors[i % colors.length]
   }));
 }, []);
 
@@ -137,10 +141,10 @@ const particles = useMemo(() => {
         <AnimatePresence mode="wait">
           <motion.span
             key={textIndex}
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -40 }}
-            transition={{ duration: 0.6 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.45 }}
               className="
                 text-[clamp(32px,9vw,100px)]
                 leading-[1.1]

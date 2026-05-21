@@ -1,5 +1,5 @@
 import { useEffect, useState, useRef } from "react";
-import logo from "../../assets/logokk.png";
+import logo from "../../assets/logokk.webp";
 import Reveal from "../../components/sections/reveal";
 
 export default function Navbar() {
@@ -76,6 +76,7 @@ export default function Navbar() {
           <li><a href="#about" className="hover:text-primary transition">About</a></li>
           <li><a href="#commission" className="hover:text-primary transition">Commission</a></li>
           <li><a href="#portfolio" className="hover:text-primary transition">Portfolio</a></li>
+          <li><a href="#projects" className="hover:text-primary transition">Project</a></li>
           <li><a href="#contact" className="hover:text-primary transition">Contact</a></li>
         </ul>
 

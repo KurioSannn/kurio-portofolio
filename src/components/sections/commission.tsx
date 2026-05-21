@@ -1,15 +1,20 @@
 import { useEffect, useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Reveal from "../../components/sections/reveal";
-// import chara1 from "../../assets/makoto.png";
-import chara2 from "../../assets/takashi.png";
-import chara3 from "../../assets/unmei.png";
-import chara4 from "../../assets/design.png";
+// import chara1 from "../../assets/makoto.webp";
+import chara2 from "../../assets/takashi.webp";
+import chara3 from "../../assets/unmei.webp";
+import chara4 from "../../assets/design.webp";
 
 type CommissionItem = {
   image: string;
   title: string;
   price: string;
+};
+
+const seededValue = (index: number, salt: number) => {
+  const value = Math.sin(index * 37.41 + salt) * 10000;
+  return value - Math.floor(value);
 };
 
 export default function Commission() {
@@ -37,11 +42,11 @@ export default function Commission() {
   }, [isPaused, commissions.length]);
 
   const whiteParticles = useMemo(() => {
-    return Array.from({ length: 30 }).map(() => ({
-      top: Math.random() * 100,
-      left: Math.random() * 100,
-      delay: Math.random() * 5,
-      duration: 2 + Math.random() * 3,
+    return Array.from({ length: 30 }).map((_, i) => ({
+      top: seededValue(i, 1) * 100,
+      left: seededValue(i, 2) * 100,
+      delay: seededValue(i, 3) * 5,
+      duration: 2 + seededValue(i, 4) * 3,
     }));
   }, []);
 
