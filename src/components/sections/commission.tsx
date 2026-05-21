@@ -21,9 +21,9 @@ export default function Commission() {
 
   const commissions: CommissionItem[] = [
     { image: chara2, title: "HEADSHOT", price: "Rp 25.000" },
-    { image: "/images/gambar/gambar10.png", title: "BUST UP", price: "Rp 50.000" },
+    { image: "/images/gambar/gambar10.webp", title: "BUST UP", price: "Rp 50.000" },
     { image: chara3, title: "FULL BODY", price: "Rp 100.000" },
-    { image: "/images/gambar/gambar6.png", title: "ILLUSTRATIONS", price: "Rp 125.000" },
+    { image: "/images/gambar/gambar6.webp", title: "ILLUSTRATIONS", price: "Rp 125.000" },
     { image: chara4, title: "DESIGN", price: "Rp 35.000" }
   ];
 

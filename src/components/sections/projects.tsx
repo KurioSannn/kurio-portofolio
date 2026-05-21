@@ -1,11 +1,12 @@
 import { ExternalLink } from "lucide-react";
 import { motion } from "framer-motion";
 import Reveal from "../../components/sections/reveal";
-import portfolioImage from "../../assets/PORTO.webp";
 import designImage from "../../assets/design.webp";
-import takashiImage from "../../assets/takashi.webp";
-import unmeiImage from "../../assets/unmei.webp";
 import kurioImage from "../../assets/kurioSannn.webp";
+import nusatalesImage from "../../assets/nusatales.webp";
+import donyardImage from "../../assets/donyard.webp";
+import myupnImage from "../../assets/myupn.webp";
+import grinbudsImage from "../../assets/grinbuds.webp";
 
 type ProjectItem = {
   title: string;
@@ -21,7 +22,7 @@ const projects: ProjectItem[] = [
     title: "NusaTales",
     description:
       "Platform digital untuk mendukung animator dan kreator lokal Indonesia melalui storytelling, animasi, budaya Nusantara, gamifikasi, reels, peta interaktif, dan eksplorasi monetisasi kreator.",
-    image: portfolioImage,
+    image: nusatalesImage,
     href: "https://nusatales.isslab.web.id/",
     tag: "UI/UX Platform",
   },
@@ -29,7 +30,7 @@ const projects: ProjectItem[] = [
     title: "Donyar",
     description:
       "Website project digital dengan tampilan modern dan pengalaman pengguna yang ringan untuk diakses.",
-    image: designImage,
+    image: donyardImage,
     href: "https://donyar.vercel.app/",
     tag: "Website",
   },
@@ -37,7 +38,7 @@ const projects: ProjectItem[] = [
     title: "MyUPN Survey",
     description:
       "Website survey untuk kebutuhan pengumpulan data dan pengalaman pengisian form yang lebih rapi.",
-    image: takashiImage,
+    image: myupnImage,
     href: "https://myupn-survey.vercel.app/",
     tag: "Survey Web",
   },
@@ -45,7 +46,7 @@ const projects: ProjectItem[] = [
     title: "GrinBuds",
     description:
       "Platform edukatif untuk anak-anak disleksia dengan pendekatan visual yang lebih ramah dan mudah dipahami.",
-    image: unmeiImage,
+    image: grinbudsImage,
     href: "https://grinbuds2.vercel.app/",
     tag: "Education",
   },
