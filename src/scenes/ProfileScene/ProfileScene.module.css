@@ -1,0 +1,114 @@
+.container {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-4) var(--space-12);
+  z-index: var(--z-scene-ui);
+}
+
+.embedded {
+  max-width: none;
+  padding: 24px 25px 38px;
+}
+
+.embedded :global(.text-display) {
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  line-height: 1.04;
+}
+
+.embedded .profileLayout {
+  margin-top: 22px;
+}
+
+.roomHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 23px;
+}
+
+.roomTag {
+  display: inline-flex;
+  padding: 8px 13px;
+  border: 1px solid rgba(248, 220, 158, .48);
+  border-radius: 8px;
+  background: rgba(8, 30, 42, .86);
+  color: #f8dc9e;
+  font: 700 11px/1.3 var(--font-sans), sans-serif;
+  letter-spacing: .08em;
+}
+
+.leaveButton {
+  padding: 10px 16px;
+  border: 1px solid rgba(248, 220, 158, .48);
+  border-radius: 8px;
+  background: rgba(8, 30, 42, .88);
+  color: #fff5de;
+  font: 700 12px/1.2 var(--font-sans), sans-serif;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .roomHeader { flex-wrap: wrap; }
+  .roomTag { font-size: 10px; }
+  .leaveButton { font-size: 12px; }
+}
+
+.profileLayout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+  margin-top: var(--space-6);
+}
+
+@media (min-width: 900px) {
+  .profileLayout {
+    grid-template-columns: 360px 1fr;
+    gap: var(--space-8);
+  }
+
+  .embedded .profileLayout {
+    grid-template-columns: minmax(220px, 320px) minmax(0, 1fr);
+    gap: 22px;
+  }
+}
+
+@media (max-width: 600px) {
+  .embedded { padding: 18px 17px 30px; }
+  .embedded :global(.text-display) { font-size: 2.2rem; }
+}
+
+.portraitCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.detailsPanel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+/* Kenney grand frame supplies the portrait card border. */
+.portraitShell {
+  position: relative;
+}
+
+.sparkleTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 9999px;
+  background: rgba(255, 166, 0, 0.12);
+  border: 1px solid rgba(255, 166, 0, 0.4);
+  color: var(--color-accent-gold-light);
+  font-family: var(--font-display);
+  font-size: var(--text-micro);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}

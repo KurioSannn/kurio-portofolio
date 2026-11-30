@@ -1,0 +1,207 @@
+/**
+ * FANTASY UI & GENSHIN WEB EVENT STYLES
+ * Powered by Kenney 2D assets & Genshin Impact web event aesthetics.
+ */
+
+:root {
+  /* Golden & Accent Filters to tint Kenney white 2D assets */
+  --filter-gold-tint: invert(80%) sepia(38%) saturate(750%) hue-rotate(5deg) brightness(94%) contrast(92%);
+  --filter-gold-bright: invert(90%) sepia(50%) saturate(1000%) hue-rotate(8deg) brightness(105%) contrast(95%);
+  --filter-gold-glow: drop-shadow(0 0 8px rgba(215, 182, 111, 0.45));
+  --filter-teal-tint: invert(65%) sepia(35%) saturate(600%) hue-rotate(130deg) brightness(92%) contrast(90%);
+}
+
+/* =========================================================================
+ * 9-SLICE BORDER IMAGE SYSTEM (design.md §23, task.md Task 04)
+ * Uses high-res 96x96 Kenney assets with 32px slice.
+ * ========================================================================= */
+
+.kenney-border-primary {
+  border-style: solid;
+  border-width: 22px;
+  border-image-source: url('/ui/borders/panel-transparent-center-024.png');
+  border-image-slice: 32;
+  border-image-repeat: repeat;
+  filter: var(--filter-gold-tint) var(--filter-gold-glow);
+}
+
+.kenney-border-secondary {
+  border-style: solid;
+  border-width: 16px;
+  border-image-source: url('/ui/borders/panel-transparent-center-001.png');
+  border-image-slice: 32;
+  border-image-repeat: repeat;
+  filter: var(--filter-gold-tint);
+  opacity: 0.85;
+}
+
+.kenney-border-card {
+  border-style: solid;
+  border-width: 18px;
+  border-image-source: url('/ui/borders/panel-transparent-center-015.png');
+  border-image-slice: 32;
+  border-image-repeat: repeat;
+  filter: var(--filter-gold-tint);
+}
+
+.kenney-border-scroll {
+  border-style: solid;
+  border-width: 20px;
+  border-image-source: url('/ui/borders/panel-transparent-center-004.png');
+  border-image-slice: 32;
+  border-image-repeat: repeat;
+  filter: var(--filter-gold-tint);
+}
+
+.kenney-border-gothic {
+  border-style: solid;
+  border-width: 20px;
+  border-image-source: url('/ui/borders/panel-transparent-center-026.png');
+  border-image-slice: 32;
+  border-image-repeat: repeat;
+  filter: var(--filter-gold-tint);
+}
+
+.kenney-border-grand {
+  border-style: solid;
+  border-width: 26px;
+  border-image-source: url('/ui/borders/panel-transparent-center-028.png');
+  border-image-slice: 32;
+  border-image-repeat: repeat;
+  filter: var(--filter-gold-tint) drop-shadow(0 0 14px rgba(215, 182, 111, 0.45));
+}
+
+.kenney-border-tab {
+  position: relative;
+  isolation: isolate;
+}
+
+.kenney-border-tab::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  z-index: 0;
+  pointer-events: none;
+  border: 10px solid transparent;
+  border-image-source: url('/ui/borders/panel-transparent-center-024.png');
+  border-image-slice: 32;
+  border-image-repeat: stretch;
+  filter: var(--filter-gold-tint);
+}
+.kenney-frame-corner,
+.screen-corner-decor {
+  background-image: url('/ui/borders/panel-transparent-center-024.png');
+  background-repeat: no-repeat;
+  filter: var(--filter-gold-tint) var(--filter-gold-glow);
+}
+
+.kenney-frame-corner {
+  position: absolute;
+  z-index: 3;
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+  background-size: 72px 72px;
+}
+
+.kenney-frame-corner--top-left,
+.screen-corner-decor--top-left { background-position: left top; }
+.kenney-frame-corner--top-right,
+.screen-corner-decor--top-right { background-position: right top; }
+.kenney-frame-corner--bottom-left,
+.screen-corner-decor--bottom-left { background-position: left bottom; }
+.kenney-frame-corner--bottom-right,
+.screen-corner-decor--bottom-right { background-position: right bottom; }
+
+.kenney-divider-arm {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 18px;
+  background-position: center;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  filter: var(--filter-gold-tint);
+}
+
+.kenney-divider-arm--mirrored {
+  transform: scaleX(-1);
+}
+
+.kenney-game-button {
+  isolation: isolate;
+}
+
+.kenney-game-button::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  z-index: 0;
+  pointer-events: none;
+  border: 12px solid transparent;
+  border-image-source: url('/ui/borders/panel-transparent-center-001.png');
+  border-image-slice: 32;
+  border-image-repeat: stretch;
+  filter: var(--filter-gold-tint);
+}
+
+.kenney-game-button--primary::before {
+  border-image-source: url('/ui/borders/panel-transparent-center-024.png');
+}
+
+.kenney-game-button--secondary::before {
+  opacity: 0.8;
+}
+
+.kenney-game-button:hover::before {
+  filter: var(--filter-gold-bright) var(--filter-gold-glow);
+}
+
+/* =========================================================================
+ * GENSHIN EVENT MOTIFS, SHIMMER & CORNERS
+ * ========================================================================= */
+
+/* Golden Light Shimmer effect on hover */
+.genshin-hover-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.genshin-hover-shimmer::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    60deg,
+    transparent 35%,
+    rgba(242, 222, 170, 0.22) 50%,
+    transparent 65%
+  );
+  transform: translateX(-100%);
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.genshin-hover-shimmer:hover::after {
+  transform: translateX(100%);
+}
+
+/* Celestial Primogem-inspired 4-pointed Star Motif */
+.genshin-star-motif {
+  display: inline-block;
+  color: var(--color-accent-gold);
+  filter: drop-shadow(0 0 6px rgba(215, 182, 111, 0.6));
+}
+
+/* Viewport Corner Framing Filigree */
+.screen-corner-decor {
+  position: fixed;
+  z-index: 45;
+  pointer-events: none;
+  width: 48px;
+  height: 48px;
+  background-size: 144px 144px;
+  opacity: 0.75;
+}

@@ -1,0 +1,217 @@
+.container {
+  position: relative;
+  width: 100%;
+  padding-bottom: var(--space-12);
+  z-index: var(--z-scene-ui);
+}
+
+.embedded .chapterHero {
+  min-height: 280px;
+  padding: 42px 28px 55px;
+  background-image: linear-gradient(90deg, rgba(18, 17, 45, .92), rgba(18, 17, 45, .42)), url("/world/gallery-sanctuary.webp");
+  background-position: center;
+}
+
+.embedded .heroTitle :global(h2) { font-size: clamp(2.5rem, 5vw, 4.3rem); }
+.embedded .heroMarker { display: none; }
+.embedded .collectionContent { padding-top: 34px; }
+
+.chapterHero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: min(760px, calc(100svh - 100px));
+  padding: 80px max(5vw, 24px) 105px;
+  background-image: linear-gradient(90deg, rgba(18, 17, 45, .88), rgba(18, 17, 45, .33) 50%, transparent 78%), linear-gradient(0deg, #14162f, transparent 32%);
+  background-size: cover;
+  background-position: center;
+}
+
+.heroCopy { width: min(100%, 690px); }
+
+.heroEyebrow {
+  display: block;
+  margin-bottom: 16px;
+  color: #f4ddb0;
+  font: 700 11px var(--font-sans), sans-serif;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 12px #0e1025;
+}
+
+.heroTitle :global(h2) {
+  font-size: clamp(3.5rem, 7vw, 7.2rem);
+  line-height: .94;
+  text-shadow: 0 5px 28px rgba(5, 4, 26, .75);
+}
+
+.heroTitle :global(p) {
+  max-width: 540px;
+  color: #f0edf7;
+  text-shadow: 0 2px 12px #0e1025;
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.heroMarker {
+  position: absolute;
+  right: 5vw;
+  bottom: 104px;
+  padding: 8px 12px;
+  color: #f7eac7;
+  background: rgba(14, 12, 40, .52);
+  font: 700 10px var(--font-sans), sans-serif;
+  letter-spacing: .2em;
+}
+
+.collectionContent {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 58px var(--space-4) 0;
+  scroll-margin-top: 78px;
+}
+
+.collectionHeading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  color: #f4e3b8;
+  font: 700 11px var(--font-sans), sans-serif;
+  letter-spacing: .24em;
+}
+
+.collectionHeading p {
+  color: #d6d0e4;
+  font: 400 13px var(--font-sans), sans-serif;
+  letter-spacing: normal;
+}
+
+.filterBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 0;
+}
+
+.filterPill {
+  min-height: 40px;
+  padding: 8px 15px;
+  border: 1px solid rgba(244, 227, 184, .24);
+  border-radius: 999px;
+  background: rgba(33, 44, 69, .8);
+  color: #ece9f0;
+  cursor: pointer;
+  font: 600 12px var(--font-sans), sans-serif;
+  transition: background .2s ease, color .2s ease;
+}
+
+.filterPill:hover,
+.filterPill:focus-visible { background: rgba(26, 41, 66, .94); color: #fff; }
+.filterPill:focus-visible { outline: 2px solid #f1d59c; outline-offset: 4px; }
+.filterPillActive { border-color: #ead29a; background: #ead29a; color: #202d40; }
+
+.galleryViewport { overflow: visible; }
+.galleryGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  margin-top: 28px;
+}
+
+.artworkButton {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+.artworkButton:focus-visible {
+  outline: 2px solid #f1d59c;
+  outline-offset: 5px;
+}
+
+.artworkFrame {
+  height: 100%;
+  border-color: rgba(244, 227, 184, .19);
+  border-radius: 16px;
+  background: rgba(24, 34, 57, .96);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.artworkFrame > :last-child { padding: 0; }
+
+.artworkButton:hover .artworkFrame,
+.artworkButton:focus-visible .artworkFrame {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 45px rgba(1, 5, 19, .55);
+}
+
+.artworkImage {
+  position: relative;
+  width: 100%;
+  height: 250px;
+  overflow: hidden;
+  background: #090d18;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.artworkMeta {
+  padding: 17px 20px 18px;
+}
+
+.galleryCarouselControls { display: none; }
+
+@media (max-width: 639px) {
+  .galleryViewport { overflow: hidden; margin-right: calc(-1 * var(--space-4)); }
+  .galleryGrid { display: flex; gap: 0; touch-action: pan-y pinch-zoom; }
+  .galleryGrid > .artworkButton { flex: 0 0 84%; margin-right: 14px; }
+  .galleryCarouselControls { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 16px; color: #f4e3b8; font: 700 12px var(--font-sans), sans-serif; }
+  .galleryCarouselControls button { width: 40px; height: 40px; border: 1px solid rgba(244, 227, 184, .55); border-radius: 10px; background: #25334e; color: #f4e3b8; cursor: pointer; }
+  .galleryCarouselControls button:disabled { opacity: .4; cursor: default; }
+}
+
+@media (min-width: 640px) {
+  .galleryGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .galleryGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .featuredArtwork { grid-column: span 2; }
+  .featuredArtwork .artworkImage { height: 250px; }
+}
+
+@media (max-width: 700px) {
+  .chapterHero {
+    min-height: calc(100svh - 82px);
+    padding: 65px 20px 96px;
+    background-position: 46% center;
+    background-image: linear-gradient(0deg, rgba(14, 12, 38, .98), rgba(14, 12, 38, .57) 48%, rgba(14, 12, 38, .1));
+  }
+
+  .heroTitle :global(h2) { font-size: clamp(3.4rem, 14vw, 5rem); }
+  .heroMarker { right: 20px; bottom: 24px; }
+  .collectionContent { padding-top: 36px; }
+  .collectionHeading { display: block; padding-bottom: 7px; }
+  .collectionHeading p { margin-top: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .artworkFrame { transition: none; }
+}

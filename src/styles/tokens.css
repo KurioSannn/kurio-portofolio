@@ -1,0 +1,159 @@
+/**
+ * DESIGN TOKENS — Interactive 2D Portfolio
+ * Strictly aligned with design.md specifications.
+ */
+
+:root {
+  /* =========================================================================
+   * 1. GLOBAL BASE PALETTE (design.md §9, §10, §11)
+   * ========================================================================= */
+  --color-ink-navy: #111827;
+  --color-midnight-blue: #182235;
+  --color-deep-slate: #263246;
+  --color-ivory: #F7F1E6;
+  --color-warm-paper: #EDE2CE;
+  --color-soft-gold: #D7B66F;
+  --color-antique-gold: #A98445;
+  --color-muted-silver: #B9C2CE;
+
+  /* Theme Surfaces (Dark Theme Direction - design.md §11) */
+  --color-bg-primary: #101827;
+  --color-bg-secondary: #121B2B;
+  --color-bg-surface: #172236;
+  --color-bg-surface-elevated: #1F2D44;
+  --color-bg-surface-translucent: rgba(23, 34, 54, 0.85);
+
+  /* Typography / Text Colors */
+  --color-text-primary: #F7F1E6;
+  --color-text-secondary: #B9C2CE;
+  --color-text-muted: #8492A6;
+  --color-text-dim: #54657E;
+
+  /* Accent Palette (design.md §12) */
+  --color-accent-gold: #D7B66F;       /* Profile / Primary Brand */
+  --color-accent-gold-light: #F2DEAA; /* Gold Highlight */
+  --color-accent-gold-dark: #A98445;  /* Antique Gold / Borders */
+  --color-accent-teal: #4E9F9F;       /* Journey */
+  --color-accent-amber: #D98E48;      /* Works */
+  --color-accent-violet: #8D7BB8;     /* Gallery */
+  --color-accent-blue: #6088B6;       /* Contact */
+
+  /* Vibrant Teyvat Elemental & Landscape Palette */
+  --color-sky-twilight: #1e1b4b;
+  --color-sky-magenta: #701a75;
+  --color-sky-sunset: #e11d48;
+  --color-sky-amber: #f59e0b;
+  --color-sky-gold: #fde047;
+  --color-element-anemo: #2dd4bf;
+  --color-element-geo: #fbbf24;
+  --color-element-pyro: #f87171;
+  --color-element-electro: #c084fc;
+  --color-element-hydro: #38bdf8;
+  --color-element-dendro: #a3e635;
+
+  /* Borders & Dividers */
+  --color-border-subtle: rgba(215, 182, 111, 0.2);
+  --color-border-medium: rgba(215, 182, 111, 0.45);
+  --color-border-bold: rgba(215, 182, 111, 0.75);
+  --color-border-glow: rgba(215, 182, 111, 0.15);
+
+  /* Text Selection (design.md §111) */
+  --color-selection-bg: rgba(215, 182, 111, 0.35);
+  --color-selection-text: #FFFFFF;
+
+  /* Overlays & Shadows (design.md §36, §38) */
+  --color-overlay-backdrop: rgba(10, 15, 26, 0.8);
+  --shadow-fantasy-panel: 0 12px 36px -6px rgba(0, 0, 0, 0.55), 0 0 0 1px var(--color-border-subtle);
+  --shadow-fantasy-glow: 0 0 20px rgba(215, 182, 111, 0.25);
+
+  /* =========================================================================
+   * 2. SPACING SCALE (design.md §106)
+   * Base tokens: 4, 8, 12, 16, 24, 32, 48, 64, 96, 128
+   * ========================================================================= */
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+  --space-12: 3rem;     /* 48px */
+  --space-16: 4rem;     /* 64px */
+  --space-24: 6rem;     /* 96px */
+  --space-32: 8rem;     /* 128px */
+
+  /* =========================================================================
+   * 3. TYPOGRAPHY SCALE (design.md §17, §19)
+   * ========================================================================= */
+  --font-size-display-xl: clamp(4.5rem, 8vw, 6rem);     /* 72-96px */
+  --font-size-display: clamp(3.25rem, 5.5vw, 4rem);     /* 52-64px */
+  --font-size-h1: clamp(2.5rem, 4vw, 3.25rem);          /* 40-52px */
+  --font-size-h2: clamp(1.875rem, 3vw, 2.5rem);         /* 30-40px */
+  --font-size-h3: clamp(1.375rem, 2vw, 1.75rem);        /* 22-28px */
+  --font-size-body-lg: clamp(1.125rem, 1.25vw, 1.25rem);/* 18-20px */
+  --font-size-body: 1rem;                               /* 16px */
+  --font-size-small: 0.84375rem;                        /* 13.5px */
+  --font-size-micro: 0.71875rem;                        /* 11.5px */
+
+  --leading-display: 1.08;
+  --leading-heading: 1.22;
+  --leading-body: 1.62;
+  --leading-relaxed: 1.78;
+
+  --max-line-length: 68ch; /* 55-75 chars limit (design.md §19) */
+
+  /* =========================================================================
+   * 4. Z-INDEX SYSTEM (design.md §115)
+   * Strictly avoids arbitrary z-index values (e.g. 9999).
+   * ========================================================================= */
+  --z-background: 0;
+  --z-environment: 10;
+  --z-subject: 20;
+  --z-foreground: 30;
+  --z-scene-ui: 40;
+  --z-navigation: 50;
+  --z-overlay: 60;
+  --z-modal: 70;
+  --z-debug: 100;
+
+  /* =========================================================================
+   * 5. SCENE LAYER & PARALLAX TOKENS (design.md §6, §70, §116)
+   * ========================================================================= */
+  --parallax-depth-far: 2px;
+  --parallax-depth-mid: 5px;
+  --parallax-depth-subject: 7px;
+  --parallax-depth-foreground: 12px;
+
+  /* =========================================================================
+   * 6. MOTION DURATION & EASING TOKENS (design.md §69, §29)
+   * ========================================================================= */
+  --duration-button: 0.2s;
+  --duration-card: 0.32s;
+  --duration-panel: 0.5s;
+  --duration-scene-element: 0.8s;
+  --duration-scene: 1.4s;
+
+  --ease-cinematic-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-cinematic-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-ui-hover: cubic-bezier(0.2, 0, 0, 1);
+
+  /* =========================================================================
+   * 7. RADIUS TOKENS (design.md §107)
+   * Restrained: 0-8px for fantasy panels, 12-20px for controls.
+   * ========================================================================= */
+  --radius-none: 0px;
+  --radius-subtle: 2px;
+  --radius-panel: 4px;
+  --radius-card: 8px;
+  --radius-control: 14px;
+  --radius-pill: 9999px;
+
+  /* =========================================================================
+   * 8. RESPONSIVE CONTAINER MAX WIDTHS
+   * ========================================================================= */
+  --container-sm: 640px;
+  --container-md: 768px;
+  --container-lg: 1024px;
+  --container-xl: 1280px;
+  --container-2xl: 1440px;
+  --container-cinema: 1680px;
+}

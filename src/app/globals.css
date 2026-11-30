@@ -1,0 +1,266 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+@import "../styles/typography.css";
+@import "../styles/fantasy-ui.css";
+
+@theme inline {
+  --color-ink-navy: var(--color-ink-navy);
+  --color-midnight-blue: var(--color-midnight-blue);
+  --color-deep-slate: var(--color-deep-slate);
+  --color-ivory: var(--color-ivory);
+  --color-warm-paper: var(--color-warm-paper);
+  --color-soft-gold: var(--color-soft-gold);
+  --color-antique-gold: var(--color-antique-gold);
+  --color-muted-silver: var(--color-muted-silver);
+
+  --color-bg-primary: var(--color-bg-primary);
+  --color-bg-secondary: var(--color-bg-secondary);
+  --color-bg-surface: var(--color-bg-surface);
+  --color-bg-surface-elevated: var(--color-bg-surface-elevated);
+
+  --color-text-primary: var(--color-text-primary);
+  --color-text-secondary: var(--color-text-secondary);
+  --color-text-muted: var(--color-text-muted);
+
+  --color-accent-gold: var(--color-accent-gold);
+  --color-accent-gold-light: var(--color-accent-gold-light);
+  --color-accent-gold-dark: var(--color-accent-gold-dark);
+  --color-accent-teal: var(--color-accent-teal);
+  --color-accent-amber: var(--color-accent-amber);
+  --color-accent-violet: var(--color-accent-violet);
+  --color-accent-blue: var(--color-accent-blue);
+
+  --color-border-subtle: var(--color-border-subtle);
+  --color-border-medium: var(--color-border-medium);
+  --color-border-bold: var(--color-border-bold);
+
+  --radius-subtle: var(--radius-subtle);
+  --radius-panel: var(--radius-panel);
+  --radius-card: var(--radius-card);
+  --radius-control: var(--radius-control);
+
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+}
+
+/* =========================================================================
+ * GLOBAL RESETS & BASE STYLES
+ * ========================================================================= */
+html {
+  color-scheme: dark;
+  background-color: var(--color-bg-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  position: relative;
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  line-height: var(--leading-body);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Text Selection Styling (design.md §111) */
+::selection {
+  background-color: var(--color-selection-bg);
+  color: var(--color-selection-text);
+}
+
+/* Keyboard Accessible Focus Rings (design.md §28, PRD §4.3) */
+:focus-visible {
+  outline: 2px solid var(--color-accent-gold);
+  outline-offset: 3px;
+}
+
+/* Responsive Containers (design.md §106) */
+.container-cinema {
+  width: 100%;
+  max-width: var(--container-cinema);
+  margin-inline: auto;
+  padding-inline: var(--space-4);
+}
+
+@media (min-width: 768px) {
+  .container-cinema {
+    padding-inline: var(--space-8);
+  }
+}
+
+@media (min-width: 1280px) {
+  .container-cinema {
+    padding-inline: var(--space-12);
+  }
+}
+
+/* The world shell keeps chapter navigation in the same place on every scene. */
+.experience-shell { min-height: 100svh; background: #0b1c29; }
+.experience-header {
+  position: fixed; z-index: 55; top: 0; left: 0; right: 0; height: 72px;
+  display: flex; align-items: center; padding: 0 34px; pointer-events: none;
+  background: linear-gradient(180deg, rgba(5,22,34,.58), transparent);
+}
+.experience-brand { display: flex; align-items: center; gap: 10px; color: #fff8e5; text-shadow: 0 2px 12px #103044; }
+.experience-brand-mark { display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid #efdbac; transform: rotate(45deg); color: #f6d887; font-size: 18px; }
+.experience-brand > span:last-child { display: flex; flex-direction: column; line-height: 1; }
+.experience-brand strong { font: 600 19px var(--font-display), Georgia, serif; letter-spacing: .1em; }
+.experience-brand small { margin-top: 4px; color: #e9dcbc; font: 700 8px var(--font-sans), sans-serif; letter-spacing: .25em; }
+.experience-header-rule {
+  flex: 1; height: 14px; margin: 0 28px; max-width: 300px;
+  background: url("/ui/dividers/divider-fade-000.png") left center / contain no-repeat;
+  filter: var(--filter-gold-tint); opacity: .75;
+}
+.scene-host { position: relative; isolation: isolate; width: 100%; min-height: 100svh; }
+.chapter-backdrop { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: #0b1c29; }
+.chapter-backdrop-image { object-fit: cover; object-position: center; image-rendering: pixelated; }
+.scene-nav-position { position: fixed; z-index: 56; top: 16px; right: 30px; }
+.scene-viewport { position: relative; z-index: 1; width: 100%; min-height: 100svh; }
+.world-stage-shell { position: relative; width: 100%; height: 100svh; overflow: hidden; }
+.scene-viewport-detail {
+  padding-top: 100px; padding-bottom: 50px;
+  background: linear-gradient(180deg,rgba(5,20,30,.38),rgba(5,20,30,.56) 42%,rgba(5,20,30,.72));
+}
+.scene-viewport-detail .text-display { text-shadow: 0 3px 28px rgba(0,0,0,.75); }
+.realm-nav { display: flex; align-items: center; gap: 8px; }
+.realm-nav-desktop { display: flex; align-items: center; gap: 3px; padding: 5px; border: 1px solid rgba(240,217,172,.4); background: rgba(7,31,44,.72); backdrop-filter: blur(12px); box-shadow: 0 10px 30px rgba(0,0,0,.17); }
+.realm-nav-desktop::before, .realm-nav-trigger::before {
+  content: ""; position: absolute; inset: -5px; pointer-events: none;
+  border: 14px solid transparent; border-image-source: url("/ui/borders/panel-transparent-center-024.png");
+  border-image-slice: 32; border-image-repeat: stretch; filter: var(--filter-gold-tint);
+}
+.realm-nav-desktop { position: relative; }
+.realm-nav-desktop button {
+  position: relative; min-height: 32px; padding: 5px 12px; border: 0; background: transparent;
+  color: #eee7d9; cursor: pointer; font: 700 10px var(--font-sans), sans-serif;
+  letter-spacing: .13em; text-transform: uppercase; transition: color .2s, background .2s;
+}
+.realm-nav-desktop button:hover { color: #fff; background: rgba(255,241,205,.11); }
+.realm-nav-desktop button.active { color: #fce2a2; background: rgba(246,216,145,.14); }
+.realm-nav-desktop button.active::after { content: ""; position: absolute; left: 24%; right: 24%; bottom: 0; height: 1px; background: #fce2a2; box-shadow: 0 0 9px #fce2a2; }
+.realm-nav-desktop button:disabled { cursor: wait; opacity: .55; }
+.realm-nav-search, .quick-travel-trigger {
+  min-height: 42px; padding: 0 12px; border: 1px solid rgba(240,217,172,.55);
+  background: rgba(7,31,44,.82); backdrop-filter: blur(12px); color: #fce2a2;
+  cursor: pointer; font: 700 11px var(--font-sans), sans-serif; letter-spacing: .08em;
+}
+.realm-nav-search kbd, .quick-travel-trigger kbd { margin-left: 6px; padding: 2px 5px; border: 1px solid rgba(240,217,172,.4); }
+.realm-nav-search:hover, .quick-travel-trigger:hover { background: #173f4d; }
+.realm-nav-search:disabled { opacity: .5; cursor: wait; }
+.quick-travel-trigger { position: fixed; z-index: 56; left: 27px; top: 24px; }
+.realm-nav-trigger { display: none; }
+.realm-nav-drawer { position: fixed; inset: 0; z-index: 71; display: flex; align-items: flex-end; justify-content: center; pointer-events: none; }
+.realm-nav-backdrop { position: fixed; inset: 0; z-index: 70; background: rgba(3,17,25,.82); backdrop-filter: blur(8px); }
+.realm-nav-panel { position: relative; width: min(100%, 460px); max-height: min(85svh, 760px); overflow-y: auto; pointer-events: auto; padding: 28px 24px calc(28px + env(safe-area-inset-bottom)); border: 1px solid #d9c48e; background: linear-gradient(145deg,#16384a,#0b1b29); box-shadow: 0 25px 80px #0008; transform: translateY(var(--drawer-swipe-movement-y, 0px)); transition: transform .25s ease; }
+.realm-nav-panel[data-starting-style], .realm-nav-panel[data-ending-style] { transform: translateY(100%); }
+.realm-nav-panel::before {
+  content: ""; position: absolute; inset: -8px; pointer-events: none; border: 22px solid transparent;
+  border-image-source: url("/ui/borders/panel-transparent-center-028.png");
+  border-image-slice: 32; border-image-repeat: repeat; filter: var(--filter-gold-tint);
+}
+.realm-nav-panel p { display: flex; justify-content: space-between; margin: 0; color: #ead395; font: 700 10px var(--font-sans), sans-serif; letter-spacing: .24em; }
+.realm-nav-panel h2 { margin: 12px 0 26px; font: 500 2rem var(--font-display), Georgia, serif; }
+.realm-nav-panel button {
+  display: flex; align-items: center; gap: 15px; width: 100%; padding: 14px 5px;
+  border: 0; border-top: 1px solid rgba(236,215,162,.22); background: transparent;
+  color: #f5f0e6; cursor: pointer; text-align: left; font: 500 1.1rem var(--font-display), Georgia, serif;
+}
+.realm-nav-panel button.active { color: #f8d98d; }
+.realm-nav-panel button small { color: #b3aa91; font: 700 10px var(--font-sans), sans-serif; }
+.realm-nav-panel button span:last-child { margin-left: auto; color: #e0bd79; }
+@media (prefers-reduced-motion: reduce) { .realm-nav-panel { transition: none; } }
+@media (max-width: 1050px) {
+  .realm-nav-desktop, .realm-nav-search { display: none; }
+  .realm-nav-trigger {
+    position: relative; display: flex; align-items: center; gap: 12px; min-height: 40px; padding: 0 13px;
+    border: 1px solid rgba(240,217,172,.65); background: rgba(7,31,44,.8);
+    backdrop-filter: blur(12px); color: #fff2d5; cursor: pointer;
+    font: 700 10px var(--font-sans), sans-serif; letter-spacing: .13em; text-transform: uppercase;
+  }
+  .realm-nav-trigger span { color: #f7d887; font-size: 16px; }
+}
+@media (max-width: 650px) {
+  .chapter-backdrop-journey .chapter-backdrop-image { object-position: 42% center; }
+  .chapter-backdrop-gallery .chapter-backdrop-image { object-position: 46% center; }
+  .chapter-backdrop-contact .chapter-backdrop-image { object-position: 52% center; }
+  .experience-header { height: 68px; padding: 0 16px; }
+  .experience-brand-mark { width: 27px; height: 27px; font-size: 15px; }
+  .experience-brand strong { font-size: 14px; }
+  .experience-brand small { font-size: 6px; }
+  .experience-header-rule { display: none; }
+  .scene-nav-position { top: 13px; right: 16px; }
+  .quick-travel-trigger { top: 15px; left: 14px; min-height: 38px; padding: 0 9px; font-size: 10px; }
+  .realm-nav-trigger { padding: 0 10px; font-size: 9px; gap: 6px; }
+  .scene-viewport-detail { padding-top: 82px; }
+}
+
+.quick-palette-overlay { position: fixed; inset: 0; z-index: 110; background: rgba(3, 16, 25, .76); backdrop-filter: blur(7px); }
+.quick-palette {
+  position: fixed; z-index: 111; top: min(18svh, 150px); left: 50%; transform: translateX(-50%);
+  width: min(92vw, 570px); max-height: min(72svh, 660px); overflow: hidden;
+  border: 1px solid rgba(244, 213, 148, .7); background: #102a38; color: #fff5df;
+  box-shadow: 0 30px 90px rgba(0, 6, 20, .7); font-family: var(--font-sans), sans-serif;
+}
+.quick-palette-heading, .quick-palette-footer { display: flex; justify-content: space-between; gap: 12px; padding: 15px 19px; color: #f4d58f; font-size: 10px; font-weight: 800; letter-spacing: .12em; }
+.quick-palette-heading { border-bottom: 1px solid rgba(244, 213, 148, .25); }
+.quick-palette-heading span { color: #c8d9d7; }
+.quick-palette [cmdk-input] { width: 100%; height: 57px; padding: 0 19px; border: 0; border-bottom: 1px solid rgba(244, 213, 148, .25); outline: none; background: #173949; color: #fff5df; font-size: 16px; }
+.quick-palette [cmdk-input]::placeholder { color: #adc4c6; }
+.quick-palette [cmdk-list] { max-height: min(48svh, 430px); overflow-y: auto; padding: 8px; overscroll-behavior: contain; }
+.quick-palette [cmdk-group-heading] { padding: 13px 11px 7px; color: #f4d58f; font-size: 10px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+.quick-palette [cmdk-item] { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 12px; cursor: pointer; color: #eef2e9; }
+.quick-palette [cmdk-item][data-selected="true"] { background: rgba(244, 213, 148, .16); color: #ffe2a4; }
+.quick-palette [cmdk-item] > span:first-child { display: grid; gap: 3px; min-width: 0; }
+.quick-palette [cmdk-item] strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: 650; }
+.quick-palette [cmdk-item] small { color: #b6cecd; font-size: 11px; }
+.quick-palette [cmdk-empty] { padding: 18px 12px; color: #d8e4d9; font-size: 13px; }
+.quick-palette-footer { border-top: 1px solid rgba(244, 213, 148, .25); color: #b6cecd; letter-spacing: normal; }
+@media (max-width: 650px) { .quick-palette { top: 10svh; max-height: 80svh; } .quick-palette-footer { display: none; } }
+
+.kurio-lightbox { --yarl__color_backdrop: rgba(5, 15, 26, .97); --yarl__color_button: #f7dfaa; --yarl__color_button_active: #fff7e5; }
+.kurio-lightbox .yarl__container { padding-bottom: 120px; }
+.kurio-lightbox-caption {
+  position: absolute; z-index: 2; left: 50%; bottom: 0; transform: translateX(-50%);
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 18px;
+  width: min(100%, 920px); padding: 17px 23px calc(18px + env(safe-area-inset-bottom));
+  border-top: 1px solid rgba(246, 215, 153, .5); background: rgba(9, 30, 43, .96);
+  color: #f9f0d9; font-family: var(--font-sans), sans-serif;
+}
+.kurio-lightbox-caption div { min-width: 0; }
+.kurio-lightbox-caption small { display: block; margin-bottom: 5px; color: #e5c889; font-size: 10px; font-weight: 700; letter-spacing: .08em; }
+.kurio-lightbox-caption strong { display: block; font: 600 clamp(16px, 2vw, 21px) var(--font-display), Georgia, serif; }
+.kurio-lightbox-caption p { max-width: 690px; margin: 5px 0 0; color: #d6e1db; font-size: 12px; line-height: 1.4; }
+.kurio-lightbox-caption a { flex: none; padding: 8px 10px; border: 1px solid #dfc17d; color: #ffe1a3; font-size: 11px; font-weight: 700; text-decoration: none; }
+.kurio-lightbox-caption a:hover { background: rgba(223, 193, 125, .16); }
+@media (max-width: 650px) {
+  .kurio-lightbox .yarl__container { padding-bottom: 178px; }
+  .kurio-lightbox-caption { display: block; padding: 12px 14px calc(14px + env(safe-area-inset-bottom)); }
+  .kurio-lightbox-caption p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .kurio-lightbox-caption a { display: inline-block; margin-top: 8px; }
+}
+
+/* Navigation shares one quiet visual language with the world HUD. */
+.experience-header { background: linear-gradient(180deg, rgba(9, 38, 42, .52), transparent); }
+.experience-brand-mark { border-radius: 7px; transform: none; background: rgba(255, 246, 216, .14); }
+.experience-brand small { font-size: 10px; letter-spacing: .09em; }
+.realm-nav-desktop { gap: 2px; border-color: rgba(255, 244, 215, .55); border-radius: 12px; background: rgba(22, 54, 56, .88); }
+.realm-nav-desktop::before, .realm-nav-trigger::before, .realm-nav-panel::before { content: none; }
+.realm-nav-desktop button { min-height: 36px; border-radius: 8px; font-size: 11px; letter-spacing: .02em; text-transform: none; }
+.realm-nav-desktop button.active { background: #efd49a; color: #21433f; }
+.realm-nav-desktop button.active::after { content: none; }
+.realm-nav-search, .quick-travel-trigger, .realm-nav-trigger { border-radius: 10px; background: rgba(22, 54, 56, .88); color: #fff3da; font-size: 12px; letter-spacing: .02em; }
+.realm-nav-search kbd, .quick-travel-trigger kbd { border-radius: 4px; }
+.realm-nav-panel { border-radius: 18px 18px 0 0; background: #173640; }
+.realm-nav-panel p { font-size: 11px; letter-spacing: .1em; }
+.realm-nav-panel button { font-family: var(--font-sans), sans-serif; font-size: 16px; }
+.realm-nav-panel button small { font-size: 11px; }
+.quick-palette { border-radius: 16px; background: #173640; }
+.quick-palette-heading, .quick-palette-footer { font-size: 11px; letter-spacing: .04em; }
+.quick-palette [cmdk-input] { background: #21454e; }
+.quick-palette [cmdk-group-heading] { font-size: 11px; }
+.quick-palette [cmdk-item] { border-radius: 9px; }
+@media (max-width: 650px) {
+  .experience-brand small { font-size: 8px; }
+  .realm-nav-trigger { font-size: 11px; letter-spacing: .02em; }
+}

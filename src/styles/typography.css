@@ -1,0 +1,94 @@
+/**
+ * REUSABLE TYPOGRAPHY CLASSES — Interactive 2D Portfolio
+ * Strictly aligned with design.md §14–§19 and task.md Task 03.
+ */
+
+.font-display {
+  font-family: var(--font-display), "Cinzel", Georgia, serif;
+}
+
+.font-sans {
+  font-family: var(--font-sans), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+/* =========================================================================
+ * HEADING & DISPLAY STYLES
+ * ========================================================================= */
+
+.text-display-xl {
+  font-family: var(--font-display), "Cinzel", Georgia, serif;
+  font-size: var(--font-size-display-xl);
+  line-height: var(--leading-display);
+  letter-spacing: -0.025em;
+  font-weight: 700;
+}
+
+.text-display {
+  font-family: var(--font-display), "Cinzel", Georgia, serif;
+  font-size: var(--font-size-display);
+  line-height: var(--leading-display);
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+
+.text-h1 {
+  font-family: var(--font-display), "Cinzel", Georgia, serif;
+  font-size: var(--font-size-h1);
+  line-height: var(--leading-heading);
+  letter-spacing: -0.015em;
+  font-weight: 600;
+}
+
+.text-h2 {
+  font-family: var(--font-display), "Cinzel", Georgia, serif;
+  font-size: var(--font-size-h2);
+  line-height: var(--leading-heading);
+  letter-spacing: -0.01em;
+  font-weight: 600;
+}
+
+.text-h3 {
+  font-family: var(--font-display), "Cinzel", Georgia, serif;
+  font-size: var(--font-size-h3);
+  line-height: var(--leading-heading);
+  letter-spacing: 0em;
+  font-weight: 500;
+}
+
+/* =========================================================================
+ * BODY & FUNCTIONAL TEXT STYLES
+ * ========================================================================= */
+
+.text-body-lg {
+  font-family: var(--font-sans), "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: var(--font-size-body-lg);
+  line-height: var(--leading-relaxed);
+  font-weight: 400;
+}
+
+.text-body {
+  font-family: var(--font-sans), "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: var(--font-size-body);
+  line-height: var(--leading-body);
+  font-weight: 400;
+}
+
+.text-small {
+  font-family: var(--font-sans), "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: var(--font-size-small);
+  line-height: var(--leading-body);
+  font-weight: 400;
+}
+
+.text-micro {
+  font-family: var(--font-sans), "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: var(--font-size-micro);
+  line-height: var(--leading-heading);
+  letter-spacing: 0.1em;
+  font-weight: 500;
+}
+
+/* Editorial line length constraint (design.md §19) */
+.max-reading-line {
+  max-width: var(--max-line-length);
+}
