@@ -1,24 +1,21 @@
 import type { Metadata } from "next";
-import { Cinzel, Plus_Jakarta_Sans } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
+import "../styles/liquid-studio.css";
+import { GlassOptics } from "@/components/fx/GlassOptics";
+import { ViewportAtmosphere } from "@/components/fx/ProgressiveBlur";
 
-const cinzel = Cinzel({
-  variable: "--font-display",
-  subsets: ["latin"],
-  display: "swap",
-  weight: ["500", "600", "700"],
-});
-
-const plusJakartaSans = Plus_Jakarta_Sans({
+const inter = Inter({
   variable: "--font-sans",
   subsets: ["latin"],
   display: "swap",
-  weight: ["400", "500", "600", "700"],
+  weight: ["300", "400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
-  title: "Kurio | The Maker's Realm",
-  description: "Explore Cleo Firman Ferdinand's interactive world of games, characters, and visual stories.",
+  title: "Kurio Studio | Portofolio Cleo Firman Ferdinand",
+  description:
+    "Portofolio Light Apple Liquid Glass milik Cleo Firman Ferdinand (Kurio): pengembangan gim di Godot, ilustrasi karakter, desain merek, dan karya digital interaktif.",
 };
 
 export default function RootLayout({
@@ -27,11 +24,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="id"
-      className={`${cinzel.variable} ${plusJakartaSans.variable} h-full antialiased`}
-    >
+    <html lang="id" className={`${inter.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col font-sans bg-[var(--color-bg-primary)] text-[var(--color-text-primary)]">
+        <GlassOptics />
+        <ViewportAtmosphere />
         {children}
       </body>
     </html>

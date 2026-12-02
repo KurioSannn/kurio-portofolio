@@ -19,23 +19,18 @@ export function SoundToggle({
       onClick={onToggle}
       aria-label={enabled ? "Matikan suara" : "Aktifkan suara"}
       aria-pressed={enabled}
-      title={enabled ? "Suara aktif" : "Suara mati"}
       className={`
-        relative inline-flex items-center rounded-[10px] border border-[#fff4d7]/65 px-4 py-2
-        transition-all duration-[var(--duration-button)] ease-[var(--ease-ui-hover)]
-        cursor-pointer select-none
-        focus-visible:outline-2 focus-visible:outline-[var(--color-accent-gold)] focus-visible:outline-offset-2
+        relative inline-flex items-center rounded-full border px-4 py-1.5 text-xs font-semibold
+        transition-all duration-200 cursor-pointer select-none
         ${
           enabled
-            ? "bg-[#214b4a]/90 text-[#fff3d7]"
-            : "bg-[#173538]/85 text-[#e6e9dc] hover:text-white"
+            ? "border-[#0066cc]/35 bg-[#0066cc]/10 text-[#0066cc]"
+            : "border-slate-900/10 bg-white/80 text-slate-600 hover:text-[#0b1220]"
         }
         ${className}
       `}
     >
-      <span className="relative z-[1] text-xs font-sans font-semibold">
-        {enabled ? "Suara aktif" : "Suara mati"}
-      </span>
+      <span>{enabled ? "Suara aktif" : "Suara mati"}</span>
     </button>
   );
 }

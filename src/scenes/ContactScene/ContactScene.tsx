@@ -14,43 +14,39 @@ import styles from "./ContactScene.module.css";
 const CONTACT_CHANNELS = [
   {
     id: "whatsapp",
-    label: "WhatsApp Direct",
+    label: "WhatsApp Langsung",
     value: "+62 856-4645-8409",
-    actionText: "Chat on WhatsApp ↗",
+    actionText: "Chat melalui WhatsApp ↗",
     url: "https://wa.me/6285646458409",
     copyValue: "+6285646458409",
-    color: "#22c55e",
   },
   {
     id: "instagram",
-    label: "Instagram Portfolio",
+    label: "Portofolio Instagram",
     value: "@kurio_sannn",
-    actionText: "Open Instagram ↗",
+    actionText: "Buka Instagram ↗",
     url: "https://www.instagram.com/kurio_sannn?igsh=bjh5c2Z0NGV0bzRs",
     copyValue: "@kurio_sannn",
-    color: "#ff3ace",
   },
   {
     id: "email",
-    label: "Official Email",
+    label: "Surel Resmi",
     value: "cleopasker@gmail.com",
-    actionText: "Send Email ↗",
+    actionText: "Kirim Surel ↗",
     url: "mailto:cleopasker@gmail.com",
     copyValue: "cleopasker@gmail.com",
-    color: "var(--color-accent-gold)",
   },
 ];
 
-interface ContactSceneProps extends SceneProps { embedded?: boolean }
-
-export function ContactScene({ isActive, onNavigate, embedded = false }: ContactSceneProps) {
+export function ContactScene({ isActive, onNavigate }: SceneProps) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const [copyFeedback, setCopyFeedback] = useState("");
+  const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
-  // Form states
   const [clientName, setClientName] = useState("");
   const [clientContact, setClientContact] = useState("");
-  const [serviceCategory, setServiceCategory] = useState("Character Illustration");
+  const [serviceCategory, setServiceCategory] = useState("Ilustrasi Karakter");
   const [briefMessage, setBriefMessage] = useState("");
   const [dispatched, setDispatched] = useState(false);
 
@@ -60,11 +56,16 @@ export function ContactScene({ isActive, onNavigate, embedded = false }: Contact
     }
   }, [isActive]);
 
-  const handleCopy = (id: string, text: string) => {
-    if (typeof navigator !== "undefined" && navigator.clipboard) {
-      navigator.clipboard.writeText(text);
+  useEffect(() => () => { if (copyTimer.current) clearTimeout(copyTimer.current); }, []);
+  const handleCopy = async (id: string, text: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
       setCopiedId(id);
-      setTimeout(() => setCopiedId(null), 2000);
+      setCopyFeedback("Kontak berhasil disalin.");
+      if (copyTimer.current) clearTimeout(copyTimer.current);
+      copyTimer.current = setTimeout(() => setCopiedId(null), 2000);
+    } catch {
+      setCopyFeedback("Kontak belum dapat disalin. Pilih teks kontak untuk menyalinnya secara manual.");
     }
   };
 
@@ -72,242 +73,203 @@ export function ContactScene({ isActive, onNavigate, embedded = false }: Contact
     e.preventDefault();
     setDispatched(true);
 
-    const waText = `Halo Kurio! Saya ${clientName} (${clientContact}).\n\nSaya ingin mendiskusikan komisi untuk kategori: *${serviceCategory}*.\n\nDetail Brief:\n${briefMessage}`;
+    const waText = `Halo Kurio! Saya ${clientName} (${clientContact}).\n\nSaya ingin mendiskusikan komisi untuk kategori: *${serviceCategory}*.\n\nRingkasan Proyek:\n${briefMessage}`;
     const waUrl = `https://wa.me/6285646458409?text=${encodeURIComponent(waText)}`;
 
-    // Open WhatsApp in new tab
     if (typeof window !== "undefined") {
-      window.open(waUrl, "_blank");
+      window.open(waUrl, "_blank", "noopener,noreferrer");
     }
   };
 
   return (
-    <div ref={containerRef} className={styles.container + (embedded ? " " + styles.embedded : "")}>
-      <section className={styles.chapterHero} aria-label="Contact observatory entrance">
-        <div className={styles.heroCopy}>
-          <span className={styles.heroEyebrow}>The observatory awaits</span>
-          <SceneTitle
-            align="center"
-            chapter="CHAPTER VI • CELESTIAL COMMUNION"
-            title="Send word to Kurio"
-            subtitle="Have a character, world, or visual idea in mind? Tell me where the story begins."
-            className={styles.heroTitle}
-          />
-          <div className={styles.heroActions}>
-            <GameButton
-              variant="primary"
-              size="md"
-              onClick={() => document.getElementById("contact-form")?.scrollIntoView({ behavior: "smooth" })}
-            >
-              Begin an inquiry ↓
-            </GameButton>
-            <GameButton variant="secondary" size="md" onClick={() => onNavigate?.("home")}>
-              Return to world
-            </GameButton>
-          </div>
+    <div ref={containerRef} className={styles.container}>
+      <div className={`${styles.heroCard} ios-glass-elevated`}>
+        <SceneTitle
+          align="center"
+          chapter="05 Hubungi Kurio"
+          title="Kirim Pesan ke Kurio"
+          subtitle="Punya konsep karakter, proyek gim, atau ide visual? Mari berkolaborasi melalui WhatsApp, Instagram, atau formulir ringkas di bawah."
+        />
+        <div className={styles.heroActions}>
+          <GameButton
+            variant="primary"
+            size="md"
+            onClick={() => document.getElementById("contact-form")?.scrollIntoView({ behavior: "smooth" })}
+          >
+            Tulis Pesan ↓
+          </GameButton>
+          <GameButton variant="secondary" size="md" onClick={() => onNavigate?.("home")}>
+            ← Kembali ke Beranda
+          </GameButton>
         </div>
-        <div className={`${styles.heroMarker} kenney-border-tab`} aria-hidden="true">THE LAST CHAPTER / A NEW BEGINNING</div>
-      </section>
+      </div>
 
       <div className={styles.contactContent}>
-        <div className={styles.sectionHeading}>
-          <span>OPEN CHANNELS</span>
-          <p>Choose how you would like to connect.</p>
-        </div>
-        <DecorativeDivider motif="star" size="sm" useKenneyAsset={true} />
-
-      {/* 3 Prominent Functional Channels */}
-      <div className={styles.channelsGrid}>
-        {CONTACT_CHANNELS.map((ch) => (
-          <FantasyFrame
-            key={ch.id}
-            model="card"
-            useKenneyBorder={false}
-            corners={false}
-            innerStroke={false}
-            className={styles.channelFrame}
-          >
-            <div className="flex items-center justify-between mb-2">
-              <span
-                className="text-micro font-display tracking-widest uppercase font-semibold"
-                style={{ color: ch.color }}
-              >
-                {ch.label}
-              </span>
-              <button
-                type="button"
-                onClick={() => handleCopy(ch.id, ch.copyValue)}
-                className="text-[10px] font-display text-[var(--color-accent-gold)] hover:underline cursor-pointer"
-              >
-                {copiedId === ch.id ? "COPIED! ✓" : "COPY"}
-              </button>
-            </div>
-
-            <div className="text-small font-display text-[var(--color-text-primary)] font-semibold truncate mb-4">
-              {ch.value}
-            </div>
-
-            <a
-              href={ch.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-micro font-display text-[var(--color-accent-gold-light)] hover:text-white transition-colors"
-            >
-              <span>{ch.actionText}</span>
-            </a>
-          </FantasyFrame>
-        ))}
-      </div>
-
-      {/* Main Inscription Form Card */}
-      <div id="contact-form" className={styles.formSection}>
-        <FantasyFrame
-          model="grand"
-          glow={true}
-          useKenneyBorder={true}
-          className="p-6 sm:p-10 max-w-2xl mx-auto bg-gradient-to-b from-[#141a38]/95 via-[#11172e]/95 to-[#0b101c]/95 shadow-[0_0_35px_rgba(255,166,0,0.25)]"
-        >
-          {dispatched ? (
-            <div className="py-8 text-center space-y-4">
-              <span className="text-4xl text-[var(--color-accent-gold)]">✦</span>
-              <h3 className="text-h2 font-display text-[var(--color-text-primary)] font-semibold">
-                Scroll Inscription Dispatched
-              </h3>
-              <p className="text-small text-[var(--color-text-secondary)] max-w-md mx-auto leading-relaxed">
-                Pesan Anda telah disiapkan dan diarahkan ke WhatsApp Kurio (+62 856-4645-8409). Saya akan membalas ketersediaan slot dan estimasi waktu sesegera mungkin.
-              </p>
-              <div className="pt-2">
-                <GameButton
-                  variant="secondary"
-                  size="md"
-                  onClick={() => {
-                    setDispatched(false);
-                    setBriefMessage("");
-                  }}
+        <p className="sr-only" role="status">{copyFeedback}</p>
+        <div className={styles.channelsGrid}>
+          {CONTACT_CHANNELS.map((ch) => (
+            <FantasyFrame key={ch.id} className={`${styles.channelFrame} ios-surface-solid ios-card-hover`}>
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-xs font-semibold text-[#0066cc]">
+                  {ch.label}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => handleCopy(ch.id, ch.copyValue)}
+                  className="px-2.5 py-0.5 rounded-full bg-slate-100 border border-slate-900/[0.08] text-[11px] font-semibold text-slate-600 hover:text-[#0066cc] cursor-pointer transition-colors"
                 >
-                  Write Another Inscription
-                </GameButton>
+                  {copiedId === ch.id ? "Tersalin ✓" : "Salin"}
+                </button>
               </div>
-            </div>
-          ) : (
-            <form onSubmit={handleFormSubmit} className={styles.contactForm}>
-              <div className="text-center pb-2 border-b border-[var(--color-border-subtle)] mb-2">
-                <div className="text-micro font-display text-[var(--color-accent-gold)] tracking-[0.2em] uppercase font-semibold">
-                  COMMISSION INQUIRY FORM
+
+              <div className="text-body font-semibold text-[#0b1220] truncate mb-4">
+                {ch.value}
+              </div>
+
+              <a
+                href={ch.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[#0066cc] hover:underline"
+              >
+                <span>{ch.actionText}</span>
+              </a>
+            </FantasyFrame>
+          ))}
+        </div>
+
+        <div id="contact-form" className={styles.formSection}>
+          <FantasyFrame glow={true} className="p-6 sm:p-10 max-w-2xl mx-auto ios-surface-solid">
+            {dispatched ? (
+              <div className="py-8 text-center space-y-4">
+                <div className="w-14 h-14 mx-auto rounded-2xl bg-[#0066cc]/10 text-[#0066cc] flex items-center justify-center text-2xl font-bold">
+                  ✓
                 </div>
-                <p className="text-small text-[var(--color-text-secondary)] mt-1">
-                  Kirimkan detail ide atau pertanyaan komisi Anda secara langsung.
+                <h3 className="text-h2 font-display text-[#0b1220]">
+                  Pesan Siap di WhatsApp
+                </h3>
+                <p className="text-small text-slate-600 max-w-md mx-auto leading-relaxed">
+                  Pesan Anda telah disiapkan dan diarahkan ke WhatsApp Kurio (+62 856-4645-8409). Saya akan membalas ketersediaan slot dan estimasi waktu sesegera mungkin.
                 </p>
+                <div className="pt-2">
+                  <GameButton
+                    variant="secondary"
+                    size="md"
+                    onClick={() => {
+                      setDispatched(false);
+                      setBriefMessage("");
+                    }}
+                  >
+                    Tulis Pesan Lain
+                  </GameButton>
+                </div>
               </div>
+            ) : (
+              <form onSubmit={handleFormSubmit} className={styles.contactForm}>
+                <div className="text-center pb-4 border-b border-slate-900/[0.08] mb-2">
+                  <span className="block text-[11px] font-bold uppercase tracking-[0.12em] text-[#0066cc] mb-2">
+                    Formulir Komisi
+                  </span>
+                  <p className="text-small text-slate-600">
+                    Kirimkan detail ide atau pertanyaan komisi Anda langsung ke WhatsApp.
+                  </p>
+                </div>
 
-              {/* Name & Contact Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-micro font-display text-[var(--color-accent-gold-light)] tracking-widest uppercase mb-1">
-                    Your Name / Alias *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={clientName}
-                    onChange={(e) => setClientName(e.target.value)}
-                    placeholder="Contoh: Alex / Traveler"
-                    className="w-full px-3.5 py-2.5 rounded-[var(--radius-subtle)] bg-[#0a0f1d] border border-[var(--color-border-subtle)] text-[var(--color-text-primary)] focus:border-[var(--color-accent-gold)] focus:outline-none text-small"
-                  />
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label htmlFor="client-name" className="block text-xs font-semibold text-[#0b1220] mb-1.5">
+                      Nama atau Alias *
+                    </label>
+                    <input
+                      id="client-name" name="name" autoComplete="name" type="text"
+                      required
+                      value={clientName}
+                      onChange={(e) => setClientName(e.target.value)}
+                      placeholder="Contoh: Alex"
+                      className={styles.inputField}
+                    />
+                  </div>
+
+                  <div>
+                    <label htmlFor="client-contact" className="block text-xs font-semibold text-[#0b1220] mb-1.5">
+                      WhatsApp atau Surel *
+                    </label>
+                    <input
+                      id="client-contact" name="contact" type="text"
+                      required
+                      value={clientContact}
+                      onChange={(e) => setClientContact(e.target.value)}
+                      placeholder="0812xxxx atau email@domain.com"
+                      className={styles.inputField}
+                    />
+                  </div>
                 </div>
 
                 <div>
-                  <label className="block text-micro font-display text-[var(--color-accent-gold-light)] tracking-widest uppercase mb-1">
-                    WhatsApp or Email *
+                  <label htmlFor="service-category" className="block text-xs font-semibold text-[#0b1220] mb-1.5">
+                    Kategori Layanan *
                   </label>
-                  <input
-                    type="text"
+                  <select id="service-category" name="service"
+                    value={serviceCategory}
+                    onChange={(e) => setServiceCategory(e.target.value)}
+                    className={`${styles.inputField} cursor-pointer`}
+                  >
+                    <option value="Ilustrasi Karakter">Ilustrasi Karakter (Pose Lengkap)</option>
+                    <option value="Ilustrasi Penuh">Ilustrasi Penuh (Karakter dan Latar Kompleks)</option>
+                    <option value="Maskot dan Merek">Maskot dan Identitas Produk Kreatif</option>
+                    <option value="Desain Grafis Komersial">Desain Grafis Komersial (Poster dan Spanduk)</option>
+                    <option value="Kolaborasi Khusus">Pertanyaan Umum atau Kolaborasi Khusus</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label htmlFor="project-message" className="block text-xs font-semibold text-[#0b1220] mb-1.5">
+                    Ringkasan Proyek dan Konsep *
+                  </label>
+                  <textarea id="project-message" name="message"
+                    rows={4}
                     required
-                    value={clientContact}
-                    onChange={(e) => setClientContact(e.target.value)}
-                    placeholder="0812xxxx / email@domain.com"
-                    className="w-full px-3.5 py-2.5 rounded-[var(--radius-subtle)] bg-[#0a0f1d] border border-[var(--color-border-subtle)] text-[var(--color-text-primary)] focus:border-[var(--color-accent-gold)] focus:outline-none text-small"
+                    value={briefMessage}
+                    onChange={(e) => setBriefMessage(e.target.value)}
+                    placeholder="Ceritakan tentang karakter, suasana, referensi pose, atau tujuan desain yang Anda inginkan..."
+                    className={`${styles.inputField} resize-y`}
                   />
                 </div>
-              </div>
 
-              {/* Service Category */}
-              <div>
-                <label className="block text-micro font-display text-[var(--color-accent-gold-light)] tracking-widest uppercase mb-1">
-                  Service Category *
-                </label>
-                <select
-                  value={serviceCategory}
-                  onChange={(e) => setServiceCategory(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-[var(--radius-subtle)] bg-[#0a0f1d] border border-[var(--color-border-subtle)] text-[var(--color-text-primary)] focus:border-[var(--color-accent-gold)] focus:outline-none text-small cursor-pointer"
+                <GameButton
+                  type="submit"
+                  variant="primary"
+                  size="lg"
+                  className="w-full mt-2"
+                  rightIcon={<span>→</span>}
                 >
-                  <option value="Character Illustration">Character Illustration (Splash Art / Full-body)</option>
-                  <option value="Full Masterpiece">Full Masterpiece (Character + Complex Background)</option>
-                  <option value="Mascot & Brand Ecosystem">Mascot & Merchandise Branding</option>
-                  <option value="Commercial Graphic Design">Commercial Graphic Design (Posters / Banners)</option>
-                  <option value="General Question / Other">Pertanyaan Umum / Kolaborasi Khusus</option>
-                </select>
+                  Siapkan Pesan WhatsApp
+                </GameButton>
+              </form>
+            )}
+
+            <div className="mt-7 pt-5 border-t border-slate-900/[0.08] text-center text-xs text-slate-500 leading-relaxed">
+              &ldquo;Setiap goresan dibuat untuk menghadirkan imajinasi dengan kejelasan dan emosi.&rdquo;
+              <div className="text-[#0066cc] mt-1 font-semibold">
+                Cleo Firman Ferdinand (Kurio)
               </div>
-
-              {/* Message */}
-              <div>
-                <label className="block text-micro font-display text-[var(--color-accent-gold-light)] tracking-widest uppercase mb-1">
-                  Project Brief &amp; Concept Description *
-                </label>
-                <textarea
-                  rows={4}
-                  required
-                  value={briefMessage}
-                  onChange={(e) => setBriefMessage(e.target.value)}
-                  placeholder="Ceritakan tentang karakter, suasana, referensi pose, atau tujuan desain yang Anda inginkan..."
-                  className="w-full px-3.5 py-2.5 rounded-[var(--radius-subtle)] bg-[#0a0f1d] border border-[var(--color-border-subtle)] text-[var(--color-text-primary)] focus:border-[var(--color-accent-gold)] focus:outline-none text-small resize-none"
-                />
-              </div>
-
-              <GameButton
-                type="submit"
-                variant="primary"
-                size="lg"
-                className="w-full mt-2"
-                rightIcon={<span>✦</span>}
-              >
-                Send Inquiry to WhatsApp Direct
-              </GameButton>
-            </form>
-          )}
-
-          {/* Closing Inscription Note */}
-          <div className="mt-8 pt-6 border-t border-[var(--color-border-subtle)] text-center text-micro text-[var(--color-text-muted)] font-display leading-relaxed">
-            &ldquo;Every brush stroke is dedicated to bringing imagination to life with clarity and emotion.&rdquo;
-            <div className="text-[var(--color-accent-gold)] mt-1 uppercase tracking-widest font-semibold">
-              &bull; Cleo Firman Ferdinand (Kurio) &bull;
             </div>
-          </div>
-        </FantasyFrame>
-      </div>
-
-      {/* Footer Navigation CTA */}
-      <div className={styles.footerNavigation + " mt-12 text-center flex flex-col items-center gap-4"}>
-        <DecorativeDivider motif="star" size="md" useKenneyAsset={true} />
-
-        <div className="flex flex-wrap items-center justify-center gap-4 mt-2">
-          <GameButton
-            variant="secondary"
-            size="md"
-            onClick={() => onNavigate?.("home")}
-          >
-            ← Return to Prologue (Home)
-          </GameButton>
-
-          <GameButton
-            variant="secondary"
-            size="md"
-            onClick={() => onNavigate?.("gallery")}
-          >
-            Inspect Visual Codex (Gallery) →
-          </GameButton>
+          </FantasyFrame>
         </div>
-      </div>
+
+        <div className="mt-12 text-center flex flex-col items-center gap-4">
+          <DecorativeDivider size="md" />
+
+          <div className="flex flex-wrap items-center justify-center gap-3 mt-1">
+            <GameButton variant="secondary" size="md" onClick={() => onNavigate?.("home")}>
+              ← Kembali ke Beranda
+            </GameButton>
+
+            <GameButton variant="secondary" size="md" onClick={() => onNavigate?.("gallery")}>
+              Buka Galeri →
+            </GameButton>
+          </div>
+        </div>
       </div>
     </div>
   );

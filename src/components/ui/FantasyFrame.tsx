@@ -1,12 +1,12 @@
 import React from "react";
 
 export type FrameModel =
-  | "primary"   // Model 024 - Ornate square frame
-  | "secondary" // Model 001 - Clean corner frame
-  | "card"      // Model 015 - Diamond corner notch
-  | "scroll"    // Model 004 - Parchment / lore plate
-  | "gothic"    // Model 026 - Fantasy pointed arch
-  | "grand";    // Model 028 - Master modal / event frame
+  | "primary"
+  | "secondary"
+  | "card"
+  | "scroll"
+  | "gothic"
+  | "grand";
 
 export interface FantasyFrameProps extends React.HTMLAttributes<HTMLDivElement> {
   model?: FrameModel;
@@ -19,79 +19,35 @@ export interface FantasyFrameProps extends React.HTMLAttributes<HTMLDivElement> 
 }
 
 export function FantasyFrame({
-  model,
   variant = "primary",
-  useKenneyBorder = true,
   glow = false,
-  corners = true,
-  innerStroke = true,
   as: Component = "div",
   className = "",
   children,
+  useKenneyBorder: _useKenneyBorder,
+  corners: _corners,
+  innerStroke: _innerStroke,
+  model: _model,
   ...props
 }: FantasyFrameProps) {
-  // Determine effective model
-  const effectiveModel: FrameModel = model || (variant === "card" ? "card" : variant === "secondary" ? "secondary" : "primary");
-  const isMinimal = variant === "minimal";
+  void _useKenneyBorder;
+  void _corners;
+  void _innerStroke;
+  void _model;
 
-  const modelBorderClasses: Record<FrameModel, string> = {
-    primary: "kenney-border-primary",
-    secondary: "kenney-border-secondary",
-    card: "kenney-border-card",
-    scroll: "kenney-border-scroll",
-    gothic: "kenney-border-gothic",
-    grand: "kenney-border-grand",
-  };
+  const isMinimal = variant === "minimal";
 
   return (
     <Component
       className={`
-        relative overflow-hidden
-        ${
-          !useKenneyBorder || isMinimal
-            ? `
-              bg-[var(--color-bg-surface-translucent)] border border-[var(--color-border-subtle)] rounded-[var(--radius-card)]
-            `
-            : "bg-[var(--color-bg-surface-translucent)] shadow-[var(--shadow-fantasy-panel)]"
-        }
-        ${glow ? "shadow-[0_0_32px_rgba(215,182,111,0.3)]" : ""}
+        relative overflow-hidden rounded-[26px]
+        ${isMinimal ? "bg-white/80 border border-slate-900/[0.08]" : "ios-glass"}
+        ${glow ? "shadow-[inset_0_1px_0_#ffffff,0_22px_54px_-12px_rgba(37,99,235,0.14),0_0_0_1px_rgba(15,35,85,0.08)]" : ""}
         ${className}
       `}
       {...props}
     >
-      {/* Kenney 9-slice border stays separate from the content tint. */}
-      {useKenneyBorder && !isMinimal && (
-        <div
-          aria-hidden="true"
-          className={`
-            pointer-events-none absolute inset-0 z-[2]
-            ${modelBorderClasses[effectiveModel]}
-          `}
-        />
-      )}
-
-      {/* Kenney corner crop for the minimal frame treatment. */}
-      {(!useKenneyBorder || isMinimal) && corners && (
-        <>
-          <span aria-hidden="true" className="kenney-frame-corner kenney-frame-corner--top-left top-0 left-0" />
-          <span aria-hidden="true" className="kenney-frame-corner kenney-frame-corner--top-right top-0 right-0" />
-          <span aria-hidden="true" className="kenney-frame-corner kenney-frame-corner--bottom-left bottom-0 left-0" />
-          <span aria-hidden="true" className="kenney-frame-corner kenney-frame-corner--bottom-right bottom-0 right-0" />
-        </>
-      )}
-
-      {/* Subtle Inner Line */}
-      {innerStroke && !useKenneyBorder && (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-[3px] border border-[var(--color-border-subtle)] rounded-[calc(var(--radius-card)-3px)] opacity-50 z-[2]"
-        />
-      )}
-
-      {/* Content Container */}
-      <div className={`relative z-[1] ${useKenneyBorder && !isMinimal ? "p-5 sm:p-7" : ""}`}>
-        {children}
-      </div>
+      <div className="relative z-[1] h-full">{children}</div>
     </Component>
   );
 }

@@ -1,109 +1,110 @@
 /**
- * DESIGN TOKENS — Interactive 2D Portfolio
- * Strictly aligned with design.md specifications.
+ * DESIGN TOKENS — Light Apple Liquid Glass Edition
+ * Luminous pure white & sky-blue foundation + frosted translucent glass + #0B1220 ink & #0066CC Apple Blue.
  */
 
 :root {
   /* =========================================================================
-   * 1. GLOBAL BASE PALETTE (design.md §9, §10, §11)
+   * 1. LUMINOUS LIGHT CANVAS & LIQUID GLASS SURFACES
    * ========================================================================= */
-  --color-ink-navy: #111827;
-  --color-midnight-blue: #182235;
-  --color-deep-slate: #263246;
-  --color-ivory: #F7F1E6;
-  --color-warm-paper: #EDE2CE;
-  --color-soft-gold: #D7B66F;
-  --color-antique-gold: #A98445;
-  --color-muted-silver: #B9C2CE;
+  --color-bg-primary: #ffffff;
+  --color-bg-secondary: #f7faff;
+  --color-bg-canvas: #ffffff;
+  --color-bg-surface: rgba(255, 255, 255, 0.72);
+  --color-bg-surface-elevated: rgba(255, 255, 255, 0.86);
+  --color-bg-surface-translucent: rgba(255, 255, 255, 0.68);
 
-  /* Theme Surfaces (Dark Theme Direction - design.md §11) */
-  --color-bg-primary: #101827;
-  --color-bg-secondary: #121B2B;
-  --color-bg-surface: #172236;
-  --color-bg-surface-elevated: #1F2D44;
-  --color-bg-surface-translucent: rgba(23, 34, 54, 0.85);
+  /* Typography / High-Contrast Light Ink Palette */
+  --color-text-primary: #0b1220;
+  --color-text-secondary: #475569;
+  --color-text-muted: #64748b;
+  --color-text-dim: #94a3b8;
 
-  /* Typography / Text Colors */
-  --color-text-primary: #F7F1E6;
-  --color-text-secondary: #B9C2CE;
-  --color-text-muted: #8492A6;
-  --color-text-dim: #54657E;
+  /* Brand & Interactive Highlights (Apple Blue + Sky Cloud) */
+  --color-google-blue: #0066cc;
+  --color-google-blue-hover: #0052a8;
+  --color-google-blue-soft: #60a5fa;
+  --color-google-blue-tint: rgba(0, 102, 204, 0.08);
+  --color-google-blue-tint-strong: rgba(0, 102, 204, 0.14);
+  --color-google-blue-border: rgba(0, 102, 204, 0.24);
+  --color-google-blue-glow: rgba(37, 99, 235, 0.16);
 
-  /* Accent Palette (design.md §12) */
-  --color-accent-gold: #D7B66F;       /* Profile / Primary Brand */
-  --color-accent-gold-light: #F2DEAA; /* Gold Highlight */
-  --color-accent-gold-dark: #A98445;  /* Antique Gold / Borders */
-  --color-accent-teal: #4E9F9F;       /* Journey */
-  --color-accent-amber: #D98E48;      /* Works */
-  --color-accent-violet: #8D7BB8;     /* Gallery */
-  --color-accent-blue: #6088B6;       /* Contact */
+  /* Unified Accent Aliases */
+  --color-accent-primary: var(--color-google-blue);
+  --color-accent-gold: var(--color-google-blue);
+  --color-accent-gold-light: var(--color-google-blue-soft);
+  --color-accent-gold-dark: var(--color-google-blue-hover);
+  --color-accent-teal: var(--color-google-blue);
+  --color-accent-amber: var(--color-google-blue);
+  --color-accent-violet: #2563eb;
+  --color-accent-blue: var(--color-google-blue);
 
-  /* Vibrant Teyvat Elemental & Landscape Palette */
-  --color-sky-twilight: #1e1b4b;
-  --color-sky-magenta: #701a75;
-  --color-sky-sunset: #e11d48;
-  --color-sky-amber: #f59e0b;
-  --color-sky-gold: #fde047;
-  --color-element-anemo: #2dd4bf;
-  --color-element-geo: #fbbf24;
-  --color-element-pyro: #f87171;
-  --color-element-electro: #c084fc;
-  --color-element-hydro: #38bdf8;
-  --color-element-dendro: #a3e635;
+  /* Light Liquid Glass Materials */
+  --glass-bg-thin: rgba(255, 255, 255, 0.68);
+  --glass-bg-regular: rgba(255, 255, 255, 0.78);
+  --glass-bg-thick: rgba(255, 255, 255, 0.92);
+  --glass-blur-thin: blur(22px) saturate(185%);
+  --glass-blur-regular: blur(26px) saturate(190%);
+  --glass-specular: inset 0 1px 0 0 rgba(255, 255, 255, 0.95);
+  --glass-specular-strong: inset 0 1px 0 0 #ffffff;
 
-  /* Borders & Dividers */
-  --color-border-subtle: rgba(215, 182, 111, 0.2);
-  --color-border-medium: rgba(215, 182, 111, 0.45);
-  --color-border-bold: rgba(215, 182, 111, 0.75);
-  --color-border-glow: rgba(215, 182, 111, 0.15);
+  /* Hairline Borders */
+  --color-border-subtle: rgba(15, 35, 85, 0.08);
+  --color-border-medium: rgba(15, 35, 85, 0.13);
+  --color-border-bold: rgba(0, 102, 204, 0.3);
+  --color-border-glow: rgba(37, 99, 235, 0.22);
 
-  /* Text Selection (design.md §111) */
-  --color-selection-bg: rgba(215, 182, 111, 0.35);
-  --color-selection-text: #FFFFFF;
+  /* Text Selection */
+  --color-selection-bg: rgba(96, 165, 250, 0.26);
+  --color-selection-text: #0b1220;
 
-  /* Overlays & Shadows (design.md §36, §38) */
-  --color-overlay-backdrop: rgba(10, 15, 26, 0.8);
-  --shadow-fantasy-panel: 0 12px 36px -6px rgba(0, 0, 0, 0.55), 0 0 0 1px var(--color-border-subtle);
-  --shadow-fantasy-glow: 0 0 20px rgba(215, 182, 111, 0.25);
+  /* Overlays & Multi-Layer Depth Shadows */
+  --color-overlay-backdrop: rgba(15, 23, 42, 0.22);
+  --shadow-glass-sm: 0 8px 24px -6px rgba(37, 99, 235, 0.08), 0 0 0 1px rgba(15, 35, 85, 0.07);
+  --shadow-glass-md: 0 18px 48px -10px rgba(37, 99, 235, 0.1), 0 0 0 1px rgba(15, 35, 85, 0.07);
+  --shadow-glass-lg: 0 26px 64px -12px rgba(37, 99, 235, 0.13), 0 0 0 1px rgba(15, 35, 85, 0.08);
+  --shadow-blue-cta: 0 10px 28px -6px rgba(11, 18, 32, 0.28);
+  --shadow-fantasy-panel: var(--shadow-glass-md);
+  --shadow-fantasy-glow: 0 18px 48px rgba(37, 99, 235, 0.12);
 
   /* =========================================================================
-   * 2. SPACING SCALE (design.md §106)
-   * Base tokens: 4, 8, 12, 16, 24, 32, 48, 64, 96, 128
+   * 2. SPACING SCALE
    * ========================================================================= */
-  --space-1: 0.25rem;   /* 4px */
-  --space-2: 0.5rem;    /* 8px */
-  --space-3: 0.75rem;   /* 12px */
-  --space-4: 1rem;      /* 16px */
-  --space-6: 1.5rem;    /* 24px */
-  --space-8: 2rem;      /* 32px */
-  --space-12: 3rem;     /* 48px */
-  --space-16: 4rem;     /* 64px */
-  --space-24: 6rem;     /* 96px */
-  --space-32: 8rem;     /* 128px */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
 
   /* =========================================================================
-   * 3. TYPOGRAPHY SCALE (design.md §17, §19)
+   * 3. APPLE-ALIGNED TYPOGRAPHY SCALE
    * ========================================================================= */
-  --font-size-display-xl: clamp(4.5rem, 8vw, 6rem);     /* 72-96px */
-  --font-size-display: clamp(3.25rem, 5.5vw, 4rem);     /* 52-64px */
-  --font-size-h1: clamp(2.5rem, 4vw, 3.25rem);          /* 40-52px */
-  --font-size-h2: clamp(1.875rem, 3vw, 2.5rem);         /* 30-40px */
-  --font-size-h3: clamp(1.375rem, 2vw, 1.75rem);        /* 22-28px */
-  --font-size-body-lg: clamp(1.125rem, 1.25vw, 1.25rem);/* 18-20px */
-  --font-size-body: 1rem;                               /* 16px */
-  --font-size-small: 0.84375rem;                        /* 13.5px */
-  --font-size-micro: 0.71875rem;                        /* 11.5px */
+  --font-apple: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", var(--font-sans), system-ui, sans-serif;
+  --font-display: var(--font-apple);
 
-  --leading-display: 1.08;
-  --leading-heading: 1.22;
+  --font-size-display-xl: clamp(2.8rem, 6vw, 4.75rem);
+  --font-size-display: clamp(2.05rem, 4vw, 3.2rem);
+  --font-size-h1: clamp(1.85rem, 3.2vw, 2.55rem);
+  --font-size-h2: clamp(1.42rem, 2.3vw, 1.9rem);
+  --font-size-h3: clamp(1.14rem, 1.5vw, 1.35rem);
+  --font-size-body-lg: clamp(1.02rem, 1.18vw, 1.14rem);
+  --font-size-body: 1rem;
+  --font-size-small: 0.875rem;
+  --font-size-micro: 0.75rem;
+
+  --leading-display: 1.07;
+  --leading-heading: 1.18;
   --leading-body: 1.62;
-  --leading-relaxed: 1.78;
-
-  --max-line-length: 68ch; /* 55-75 chars limit (design.md §19) */
+  --leading-relaxed: 1.72;
+  --max-line-length: 62ch;
 
   /* =========================================================================
-   * 4. Z-INDEX SYSTEM (design.md §115)
-   * Strictly avoids arbitrary z-index values (e.g. 9999).
+   * 4. Z-INDEX SYSTEM
    * ========================================================================= */
   --z-background: 0;
   --z-environment: 10;
@@ -112,48 +113,39 @@
   --z-scene-ui: 40;
   --z-navigation: 50;
   --z-overlay: 60;
-  --z-modal: 70;
-  --z-debug: 100;
+  --z-modal: 120;
+  --z-debug: 140;
 
   /* =========================================================================
-   * 5. SCENE LAYER & PARALLAX TOKENS (design.md §6, §70, §116)
-   * ========================================================================= */
-  --parallax-depth-far: 2px;
-  --parallax-depth-mid: 5px;
-  --parallax-depth-subject: 7px;
-  --parallax-depth-foreground: 12px;
-
-  /* =========================================================================
-   * 6. MOTION DURATION & EASING TOKENS (design.md §69, §29)
+   * 5. MOTION & SPRING EASING
    * ========================================================================= */
   --duration-button: 0.2s;
-  --duration-card: 0.32s;
-  --duration-panel: 0.5s;
-  --duration-scene-element: 0.8s;
-  --duration-scene: 1.4s;
+  --duration-card: 0.3s;
+  --duration-panel: 0.45s;
+  --duration-scene-element: 0.65s;
+  --duration-scene: 0.85s;
 
-  --ease-cinematic-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-cinematic-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-cinematic-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --ease-ui-hover: cubic-bezier(0.2, 0, 0, 1);
+  --ease-ui-hover: cubic-bezier(0.25, 1, 0.5, 1);
 
   /* =========================================================================
-   * 7. RADIUS TOKENS (design.md §107)
-   * Restrained: 0-8px for fantasy panels, 12-20px for controls.
+   * 6. RADIUS TOKENS
    * ========================================================================= */
   --radius-none: 0px;
-  --radius-subtle: 2px;
-  --radius-panel: 4px;
-  --radius-card: 8px;
+  --radius-subtle: 10px;
+  --radius-panel: 18px;
+  --radius-card: 26px;
   --radius-control: 14px;
   --radius-pill: 9999px;
 
   /* =========================================================================
-   * 8. RESPONSIVE CONTAINER MAX WIDTHS
+   * 7. CONTAINER WIDTHS
    * ========================================================================= */
   --container-sm: 640px;
   --container-md: 768px;
   --container-lg: 1024px;
-  --container-xl: 1280px;
-  --container-2xl: 1440px;
-  --container-cinema: 1680px;
+  --container-xl: 1200px;
+  --container-2xl: 1320px;
+  --container-cinema: 1440px;
 }

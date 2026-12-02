@@ -11,11 +11,10 @@ import {
   EventModal,
 } from "@/components/ui";
 import { profileAnimation } from "./animation";
+import { TechStack } from "@/components/ui/TechStack";
 import styles from "./ProfileScene.module.css";
 
-type ProfileSceneProps = SceneProps & { embedded?: boolean };
-
-export function ProfileScene({ isActive, onNavigate, embedded = false }: ProfileSceneProps) {
+export function ProfileScene({ isActive, onNavigate }: SceneProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [modalOpen, setModalOpen] = useState(false);
 
@@ -26,102 +25,70 @@ export function ProfileScene({ isActive, onNavigate, embedded = false }: Profile
   }, [isActive]);
 
   return (
-    <div ref={containerRef} className={styles.container + (embedded ? " " + styles.embedded : "")}>
-      {!embedded && <div className={styles.roomHeader}>
-        <span className={styles.roomTag}>RUMAH KURIO · PROFIL</span>
-        <button
-          type="button"
-          className={styles.leaveButton}
-          onClick={() => onNavigate?.("home")}
-        >
-          ← Keluar rumah
-        </button>
-      </div>}
-      {/* Chapter Title Banner */}
+    <div ref={containerRef} className={styles.container}>
       <SceneTitle
         align="left"
-        chapter="CHAPTER II • THE CREATOR"
-        title="Meet the Maker"
-        subtitle="Cleo Firman Ferdinand creates games, characters, and visual worlds where code and illustration meet."
+        chapter="01 Profil Kreator"
+        title="Mengenal Kreator"
+        subtitle="Cleo Firman Ferdinand merancang gim, karakter, dan dunia visual tempat kode dan ilustrasi berpadu."
       />
 
       <div className={styles.profileLayout}>
-        {/* =========================================================
-            LEFT COLUMN: CHARACTER PORTRAIT CARD (KURIO DOSSIER)
-        ========================================================= */}
         <div data-animate="profile-card" className={styles.portraitShell}>
-          <FantasyFrame
-            model="grand"
-            glow={false}
-            useKenneyBorder={true}
-            className={`${styles.portraitCard} bg-[#173640]/95 shadow-[0_16px_38px_rgba(5,18,28,.27)]`}
-          >
-            {/* Header Rarity & Elemental Tag */}
-            <div className="w-full flex items-center justify-between pb-3 border-b border-[var(--color-border-subtle)]">
-              <div className="flex items-center gap-1.5">
-                <span className="text-small text-[var(--color-element-geo)]">✦✦✦✦✦</span>
-                <span className="text-micro font-display text-[#fef08a] font-semibold tracking-wider">
-                  5★ CREATOR
-                </span>
-              </div>
-              <span className="px-2 py-0.5 rounded-[var(--radius-subtle)] bg-[#0d1624] border border-[#ff3ace]/40 text-micro font-display text-[#ff8a00] tracking-widest uppercase">
-                CHROMA &bull; ANIME
+          <FantasyFrame glow={true} className={`${styles.portraitCard} p-6 sm:p-7 ios-surface-solid`}>
+            <div className="w-full flex items-center justify-between pb-3 border-b border-slate-900/[0.08]">
+              <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#0066cc]">
+                Kurio Studio
+              </span>
+              <span className="text-[11px] font-medium text-slate-500">
+                Indonesia
               </span>
             </div>
 
-            {/* Actual Character Artwork Portrait */}
-            <div className="relative w-full max-w-[280px] h-[340px] my-4 rounded-[var(--radius-card)] overflow-hidden border-2 border-[var(--color-accent-gold)] shadow-[0_0_24px_rgba(255,166,0,0.35)] group bg-[#0e1628]">
+            <div className="relative w-full max-w-[280px] h-[340px] my-5 rounded-[22px] overflow-hidden border border-slate-900/[0.08] shadow-[0_16px_36px_-12px_rgba(15,35,85,0.14)] group bg-slate-50">
               <Image
-                src="/images/portfolio/creator-portrait.png"
-                alt="Original pink-haired character supplied by the creator"
+                src="/images/kurio/PORTO.webp"
+                alt="Potret Cleo Firman Ferdinand"
                 width={280}
-                height={340}
-                className="w-full h-full object-contain object-top transition-transform duration-500 group-hover:scale-105"
-                priority
+                height={320}
+                className="w-full h-full object-contain object-center"
+                loading="eager"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0e1324] via-transparent to-transparent opacity-60 pointer-events-none" />
-              <div className="absolute bottom-2 left-2 right-2 flex justify-center">
-                <span className="px-3 py-1 rounded-full bg-[#0c1424]/90 border border-[var(--color-accent-gold)]/60 text-micro font-display text-[var(--color-accent-gold)] tracking-widest uppercase backdrop-blur-sm">
-                  KURIO &bull; く男
-                </span>
-              </div>
+
             </div>
 
-            {/* Character Identity & Titles */}
-            <h3 className="text-h2 font-display text-[var(--color-text-primary)] font-semibold mt-1">
+            <h3 className="text-h2 font-display text-[#0b1220]">
               Cleo Firman Ferdinand
             </h3>
-            <p className="text-small font-display text-[var(--color-accent-gold)] tracking-wider mt-0.5 uppercase">
-              Game Maker &amp; Visual Storyteller
+            <p className="text-small font-semibold text-[#0066cc] mt-1">
+              Pengembang Gim dan Ilustrator
             </p>
 
-            {/* RPG Spec Sheet */}
-            <div className="w-full mt-5 pt-4 border-t border-[var(--color-border-subtle)] space-y-2 text-small text-left">
+            <div className="w-full mt-5 pt-4 border-t border-slate-900/[0.08] space-y-2.5 text-small text-left">
               <div className="flex justify-between items-center">
-                <span className="text-[var(--color-text-muted)]">Affiliation:</span>
-                <span className="text-[var(--color-text-primary)] font-medium">Kurio Studio</span>
+                <span className="text-slate-500">Studio</span>
+                <span className="text-[#0b1220] font-semibold">Kurio Studio</span>
               </div>
               <div className="flex justify-between items-center">
-                <span className="text-[var(--color-text-muted)]">Specialties:</span>
-                <span className="text-[var(--color-text-primary)] font-medium">Games &amp; Visual Art</span>
+                <span className="text-slate-500">Fokus</span>
+                <span className="text-[#0b1220] font-semibold">Gim dan Seni Visual</span>
               </div>
               <div className="flex justify-between items-center">
-                <span className="text-[var(--color-text-muted)]">Current World:</span>
-                <span className="text-[var(--color-text-primary)] font-medium">Destiny Realms</span>
+                <span className="text-slate-500">Proyek Aktif</span>
+                <span className="text-[#0066cc] font-semibold">Destiny Realms</span>
               </div>
               <div className="flex justify-between items-center">
-                <span className="text-[var(--color-text-muted)]">Location:</span>
-                <span className="text-[var(--color-text-secondary)]">Indonesia</span>
+                <span className="text-slate-500">Lokasi</span>
+                <span className="text-slate-700 font-medium">Indonesia</span>
               </div>
             </div>
 
-            {/* Social Channels Row */}
-            <div className="w-full grid grid-cols-3 gap-2 mt-5 pt-4 border-t border-[var(--color-border-subtle)]">
+            <div className="w-full grid grid-cols-3 gap-2 mt-5 pt-4 border-t border-slate-900/[0.08]">
               <a
                 href="https://www.instagram.com/kurio_sannn?igsh=bjh5c2Z0NGV0bzRs"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="py-1.5 px-2 rounded-[var(--radius-subtle)] bg-[#131d30] hover:bg-[#ff3ace]/20 border border-[var(--color-border-subtle)] hover:border-[#ff3ace] text-micro font-display text-[var(--color-text-secondary)] hover:text-[#ff3ace] text-center transition-all"
+                className="py-2 px-2 rounded-xl bg-slate-100/90 hover:bg-[#0066cc]/10 border border-slate-900/[0.07] hover:border-[#0066cc]/30 text-xs font-semibold text-slate-700 hover:text-[#0066cc] text-center transition-colors"
                 title="Instagram @kurio_sannn"
               >
                 Instagram
@@ -130,30 +97,29 @@ export function ProfileScene({ isActive, onNavigate, embedded = false }: Profile
                 href="https://wa.me/6285646458409"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="py-1.5 px-2 rounded-[var(--radius-subtle)] bg-[#131d30] hover:bg-[#22c55e]/20 border border-[var(--color-border-subtle)] hover:border-[#22c55e] text-micro font-display text-[var(--color-text-secondary)] hover:text-[#22c55e] text-center transition-all"
-                title="WhatsApp Direct"
+                className="py-2 px-2 rounded-xl bg-slate-100/90 hover:bg-[#0066cc]/10 border border-slate-900/[0.07] hover:border-[#0066cc]/30 text-xs font-semibold text-slate-700 hover:text-[#0066cc] text-center transition-colors"
+                title="WhatsApp Langsung"
               >
                 WhatsApp
               </a>
               <a
                 href="mailto:cleopasker@gmail.com"
-                className="py-1.5 px-2 rounded-[var(--radius-subtle)] bg-[#131d30] hover:bg-[#ffa600]/20 border border-[var(--color-border-subtle)] hover:border-[#ffa600] text-micro font-display text-[var(--color-text-secondary)] hover:text-[#ffa600] text-center transition-all"
-                title="Email Inquiry"
+                className="py-2 px-2 rounded-xl bg-slate-100/90 hover:bg-[#0066cc]/10 border border-slate-900/[0.07] hover:border-[#0066cc]/30 text-xs font-semibold text-slate-700 hover:text-[#0066cc] text-center transition-colors"
+                title="Kirim Surel"
               >
                 Email
               </a>
             </div>
 
-            {/* Action CTAs */}
-            <div className="w-full space-y-2 mt-5">
+            <div className="w-full space-y-2.5 mt-5">
               <GameButton
                 variant="primary"
                 size="md"
                 className="w-full"
                 onClick={() => setModalOpen(true)}
-                rightIcon={<span>✦</span>}
+                rightIcon={<span>→</span>}
               >
-                Commission Codex
+                Alur Komisi
               </GameButton>
 
               <GameButton
@@ -162,223 +128,202 @@ export function ProfileScene({ isActive, onNavigate, embedded = false }: Profile
                 className="w-full"
                 onClick={() => onNavigate?.("works")}
               >
-                Inspect Artwork Vault
+                Jelajahi Semua Karya
               </GameButton>
             </div>
           </FantasyFrame>
         </div>
 
-        {/* =========================================================
-            RIGHT COLUMN: CHRONICLE, CONSTELLATIONS & MASTERPIECES
-        ========================================================= */}
         <div className={styles.detailsPanel}>
-          {/* 1. CHRONICLE BIOGRAPHY */}
+          <FantasyFrame className="p-6 sm:p-8 ios-surface-solid"><div className="studio-section-heading"><div><span className="studio-eyebrow">Perangkat kreatif</span><h3>Dari ide menjadi pengalaman.</h3></div></div><TechStack compact /></FantasyFrame>
           <div data-animate="profile-card">
-            <FantasyFrame model="scroll" useKenneyBorder={false} corners={false} innerStroke={false} className="rounded-2xl border border-[#dfcfa8]/20 p-6 sm:p-7 bg-[#142f3b]/95 backdrop-blur-md">
-              <div className="flex items-center justify-between mb-3">
-                <div className="flex items-center gap-2 text-micro font-display text-[var(--color-accent-gold)] tracking-widest uppercase">
-                  <span className="w-2 h-2 rotate-45 bg-[var(--color-accent-gold)]" />
-                  <span>TRAVELER&apos;S CHRONICLE</span>
-                </div>
-                <span className="text-micro font-display text-[#ff8a00] uppercase tracking-wider">
-                  Origin Story
+            <FantasyFrame className="p-6 sm:p-8 ios-surface-solid">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#0066cc]">
+                  Latar Belakang
                 </span>
+                <span className="text-xs font-medium text-slate-500">Arahan Kreatif</span>
               </div>
 
-              <h4 className="text-h3 font-display text-[var(--color-text-primary)] mb-3 font-semibold">
+              <h4 className="text-h2 font-display text-[#0b1220] mb-3">
                 &ldquo;Membangun dunia yang bisa dijelajahi&rdquo;
               </h4>
 
-              <p className="text-body text-[var(--color-text-secondary)] leading-relaxed mb-4">
-                Saya <strong>Cleo Firman Ferdinand (Kurio)</strong>. Saya menggabungkan pengembangan game, ilustrasi karakter, dan desain visual untuk membangun pengalaman yang punya cerita dan tempat untuk dijelajahi.
+              <p className="text-body text-slate-600 leading-relaxed mb-4">
+                Saya <strong className="text-[#0b1220]">Cleo Firman Ferdinand (Kurio)</strong>. Saya menggabungkan pengembangan gim, ilustrasi karakter, dan desain visual untuk membangun pengalaman yang punya cerita dan karakter yang kuat.
               </p>
 
-              <p className="text-body text-[var(--color-text-secondary)] leading-relaxed">
-                Destiny Realms adalah salah satu dunia yang saya kembangkan di Godot. Di luar game, saya juga membuat ilustrasi, identitas visual, dan karya desain yang berangkat dari karakter serta atmosfer yang kuat.
+              <p className="text-body text-slate-600 leading-relaxed">
+                <em>Destiny Realms</em> adalah salah satu proyek gim yang saya kembangkan di Godot. Di luar gim, saya juga memproduksi ilustrasi karakter anime, identitas visual merek, dan karya desain komersial.
               </p>
 
-              <div className="mt-5 pt-4 border-t border-[var(--color-border-subtle)] flex flex-wrap gap-2">
-                <span className={styles.sparkleTag}>✦ Character Design</span>
-                <span className={styles.sparkleTag}>✦ Game Development</span>
-                <span className={styles.sparkleTag}>✦ Visual Branding</span>
-                <span className={styles.sparkleTag}>✦ Anime Key Visual</span>
-                <span className={styles.sparkleTag}>✦ Commercial Art</span>
+              <div className="mt-5 pt-4 border-t border-slate-900/[0.08] flex flex-wrap gap-2">
+                {[
+                  "Desain Karakter",
+                  "Pengembangan Gim",
+                  "Identitas Merek",
+                  "Visual Utama Anime",
+                  "Desain Komersial",
+                ].map((tag) => (
+                  <span key={tag} className={styles.sparkleTag}>
+                    {tag}
+                  </span>
+                ))}
               </div>
             </FantasyFrame>
           </div>
 
-          {/* 2. PROFICIENCY CONSTELLATIONS (NON-PERCENTAGE CLUSTERS) */}
           <div data-animate="profile-card">
-            <FantasyFrame model="card" useKenneyBorder={false} corners={false} innerStroke={false} className="rounded-2xl border border-[#dfcfa8]/20 p-6 sm:p-7 bg-[#142f3b]/95 backdrop-blur-md">
-              <div className="flex items-center justify-between mb-4">
-                <div className="flex items-center gap-2 text-micro font-display text-[var(--color-accent-gold)] tracking-widest uppercase">
-                  <span className="w-2 h-2 rotate-45 bg-[var(--color-accent-gold)]" />
-                  <span>PROFICIENCY CONSTELLATIONS</span>
-                </div>
-                <span className="text-micro text-[var(--color-text-muted)] uppercase tracking-wider">
-                  Core Competency Matrix
+            <FantasyFrame className="p-6 sm:p-8 ios-surface-solid">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
+                <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#0066cc]">
+                  Keahlian Utama
                 </span>
+                <span className="text-xs font-medium text-slate-500">3 Pilar</span>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                {/* Cluster 1: Illustration */}
-                <div className="p-4 rounded-[var(--radius-panel)] bg-[#0d1624]/80 border border-[#ffa600]/30 hover:border-[#ffa600] transition-colors">
-                  <div className="flex items-center gap-2 mb-2">
-                    <span className="text-micro text-[#ffa600]">✦</span>
-                    <h5 className="text-small font-display text-[#ffa600] font-semibold uppercase tracking-wider">
-                      Illustration
-                    </h5>
-                  </div>
-                  <ul className="text-small text-[var(--color-text-secondary)] space-y-1.5 leading-relaxed">
-                    <li>&bull; Character Splash Art</li>
-                    <li>&bull; Dynamic Poses &amp; Anatomy</li>
-                    <li>&bull; Dramatic Lighting &amp; FX</li>
-                    <li>&bull; Expressive Anime Aesthetics</li>
+                <div className="p-4 rounded-[18px] bg-[#f8fbff] border border-slate-900/[0.07] hover:border-[#0066cc]/30 transition-colors">
+                  <h5 className="text-small font-semibold text-[#0066cc] mb-2.5">
+                    Ilustrasi
+                  </h5>
+                  <ul className="text-small text-slate-600 space-y-1.5 leading-relaxed">
+                    <li>Ilustrasi Karakter Penuh</li>
+                    <li>Pose Dinamis dan Anatomi</li>
+                    <li>Pencahayaan Dramatis</li>
+                    <li>Gaya Anime Ekspresif</li>
                   </ul>
                 </div>
 
-                {/* Cluster 2: Graphic Design */}
-                <div className="p-4 rounded-[var(--radius-panel)] bg-[#0d1624]/80 border border-[#ff3ace]/30 hover:border-[#ff3ace] transition-colors">
-                  <div className="flex items-center gap-2 mb-2">
-                    <span className="text-micro text-[#ff3ace]">✦</span>
-                    <h5 className="text-small font-display text-[#ff3ace] font-semibold uppercase tracking-wider">
-                      Graphic Design
-                    </h5>
-                  </div>
-                  <ul className="text-small text-[var(--color-text-secondary)] space-y-1.5 leading-relaxed">
-                    <li>&bull; Brand Identity &amp; Logos</li>
-                    <li>&bull; Event Posters &amp; Banners</li>
-                    <li>&bull; Typography Composition</li>
-                    <li>&bull; Merchandise &amp; Print Assets</li>
+                <div className="p-4 rounded-[18px] bg-[#f8fbff] border border-slate-900/[0.07] hover:border-[#0066cc]/30 transition-colors">
+                  <h5 className="text-small font-semibold text-[#0066cc] mb-2.5">
+                    Desain Grafis
+                  </h5>
+                  <ul className="text-small text-slate-600 space-y-1.5 leading-relaxed">
+                    <li>Identitas Merek dan Logo</li>
+                    <li>Poster Acara dan Spanduk</li>
+                    <li>Komposisi Tipografi</li>
+                    <li>Aset Produk Kreatif</li>
                   </ul>
                 </div>
 
-                {/* Cluster 3: Creative Tools */}
-                <div className="p-4 rounded-[var(--radius-panel)] bg-[#0d1624]/80 border border-[#2dd4bf]/30 hover:border-[#2dd4bf] transition-colors">
-                  <div className="flex items-center gap-2 mb-2">
-                    <span className="text-micro text-[#2dd4bf]">✦</span>
-                    <h5 className="text-small font-display text-[#2dd4bf] font-semibold uppercase tracking-wider">
-                      Digital Arsenal
-                    </h5>
-                  </div>
-                  <ul className="text-small text-[var(--color-text-secondary)] space-y-1.5 leading-relaxed">
-                    <li>&bull; Ibis Paint X (Mastery)</li>
-                    <li>&bull; Clip Studio Paint</li>
-                    <li>&bull; Adobe Photoshop</li>
-                    <li>&bull; Godot 4 &amp; GDScript</li>
+                <div className="p-4 rounded-[18px] bg-[#f8fbff] border border-slate-900/[0.07] hover:border-[#0066cc]/30 transition-colors">
+                  <h5 className="text-small font-semibold text-[#0066cc] mb-2.5">
+                    Perangkat Digital
+                  </h5>
+                  <ul className="text-small text-slate-600 space-y-1.5 leading-relaxed">
+                    <li>Ibis Paint X</li>
+                    <li>Clip Studio Paint</li>
+                    <li>Adobe Photoshop</li>
+                    <li>Godot 4 dan GDScript</li>
                   </ul>
                 </div>
               </div>
             </FantasyFrame>
           </div>
 
-          {/* 3. FEATURED MASTERPIECE SHOWCASE TEASER */}
           <div data-animate="profile-card">
-            <FantasyFrame model="gothic" useKenneyBorder={false} corners={false} innerStroke={false} className="rounded-2xl border border-[#dfcfa8]/20 p-6 bg-[#142f3b]/95 backdrop-blur-md">
-              <div className="flex items-center justify-between mb-4">
-                <div className="flex items-center gap-2 text-micro font-display text-[var(--color-accent-gold)] tracking-widest uppercase">
-                  <span className="w-2 h-2 rotate-45 bg-[var(--color-accent-gold)]" />
-                  <span>MASTERPIECE CHRONICLES &bull; PREVIEW</span>
-                </div>
+            <FantasyFrame className="p-6 sm:p-8 ios-surface-solid">
+              <div className="flex items-center justify-between gap-2 mb-5">
+                <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#0066cc]">
+                  Karya Pilihan
+                </span>
                 <button
                   type="button"
                   onClick={() => onNavigate?.("works")}
-                  className="text-micro font-display text-[var(--color-accent-gold)] hover:underline cursor-pointer"
+                  className="text-xs font-semibold text-[#0066cc] hover:text-[#0b1220] transition-colors cursor-pointer"
                 >
-                  VIEW ALL IN VAULT ✦
+                  Buka Karya →
                 </button>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {/* Artwork 1: Takashi */}
-                <div
+                <button
+                  type="button"
                   onClick={() => onNavigate?.("works")}
-                  className="group relative rounded-[var(--radius-panel)] overflow-hidden border border-[var(--color-border-subtle)] hover:border-[var(--color-accent-gold)] transition-all cursor-pointer bg-[#0c1322]"
+                  className="group text-left rounded-[18px] overflow-hidden border border-slate-900/[0.08] hover:border-[#0066cc]/35 transition-all cursor-pointer bg-white"
                 >
-                  <div className="h-44 overflow-hidden">
+                  <div className="h-44 overflow-hidden bg-slate-100">
                     <Image
                       src="/images/kurio/takashi.webp"
-                      alt="Takashi Character Artwork"
+                      alt="Karya karakter Takashi"
                       width={380}
                       height={180}
-                      className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                      className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
                     />
                   </div>
-                  <div className="p-3 bg-[#0c1424]">
-                    <div className="text-micro text-[var(--color-accent-gold)] font-display uppercase tracking-wider">
-                      CHARACTER ART &bull; KEY VISUAL
+                  <div className="p-3.5">
+                    <div className="text-[11px] text-[#0066cc] font-semibold uppercase tracking-wide">
+                      Seni Karakter
                     </div>
-                    <div className="text-small font-display text-[var(--color-text-primary)] font-semibold mt-0.5">
-                      Takashi &bull; Original Character
+                    <div className="text-small font-semibold text-[#0b1220] mt-0.5">
+                      Takashi
                     </div>
                   </div>
-                </div>
+                </button>
 
-                {/* Artwork 2: Unmei */}
-                <div
+                <button
+                  type="button"
                   onClick={() => onNavigate?.("works")}
-                  className="group relative rounded-[var(--radius-panel)] overflow-hidden border border-[var(--color-border-subtle)] hover:border-[var(--color-accent-gold)] transition-all cursor-pointer bg-[#0c1322]"
+                  className="group text-left rounded-[18px] overflow-hidden border border-slate-900/[0.08] hover:border-[#0066cc]/35 transition-all cursor-pointer bg-white"
                 >
-                  <div className="h-44 overflow-hidden">
+                  <div className="h-44 overflow-hidden bg-slate-100">
                     <Image
                       src="/images/kurio/unmei.webp"
-                      alt="Unmei Full Illustration Artwork"
+                      alt="Ilustrasi penuh Unmei"
                       width={380}
                       height={180}
                       className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                     />
                   </div>
-                  <div className="p-3 bg-[#0c1424]">
-                    <div className="text-micro text-[#ff3ace] font-display uppercase tracking-wider">
-                      FULL ILLUSTRATION &bull; MASTERPIECE
+                  <div className="p-3.5">
+                    <div className="text-[11px] text-[#0066cc] font-semibold uppercase tracking-wide">
+                      Ilustrasi Penuh
                     </div>
-                    <div className="text-small font-display text-[var(--color-text-primary)] font-semibold mt-0.5">
-                      Unmei &bull; Destiny Across the Stars
+                    <div className="text-small font-semibold text-[#0b1220] mt-0.5">
+                      Unmei
                     </div>
                   </div>
-                </div>
+                </button>
               </div>
             </FantasyFrame>
           </div>
         </div>
       </div>
 
-      <DecorativeDivider motif="diamond" size="lg" useKenneyAsset={true} className="mt-8" />
+      <DecorativeDivider size="lg" className="mt-10" />
 
-      {/* =========================================================
-          COMMISSION CODEX MODAL (KENNEY GRAND FRAME)
-      ========================================================= */}
       <EventModal
         isOpen={modalOpen}
         onClose={() => setModalOpen(false)}
-        category="COMMISSION CODEX • GUIDELINES"
-        title="Commission Terms & Production Pipeline"
-        subtitle="Cleo Firman Ferdinand (Kurio) Creative Studio Guidelines"
-        confirmText="Open WhatsApp Chat"
+        category="Panduan Komisi"
+        title="Ketentuan dan Alur Komisi"
+        subtitle="Cleo Firman Ferdinand (Kurio) Studio"
+        confirmText="Hubungi melalui WhatsApp"
         onConfirm={() => {
           window.open("https://wa.me/6285646458409", "_blank");
           setModalOpen(false);
         }}
       >
-        <div className="space-y-4 text-small text-[var(--color-text-secondary)] leading-relaxed">
-          <div className="p-3.5 rounded-[var(--radius-panel)] bg-[#0d1626] border border-[var(--color-accent-gold)]/40">
-            <h5 className="font-display text-[var(--color-accent-gold)] text-small uppercase tracking-wider font-semibold mb-1">
-              ✦ Production Workflow
+        <div className="space-y-4 text-small text-slate-600 leading-relaxed">
+          <div className="p-4 rounded-[18px] bg-[#f8fbff] border border-slate-900/[0.08]">
+            <h5 className="font-semibold text-[#0066cc] text-small mb-2">
+              Tahapan Produksi
             </h5>
-            <ol className="list-decimal list-inside space-y-1 text-micro text-[var(--color-text-primary)]">
-              <li><strong>Briefing &amp; Concept:</strong> Penyerahan referensi karakter, pose, dan suasana.</li>
-              <li><strong>Rough Sketch Draft:</strong> 1–2 opsi sketsa kasar untuk validasi komposisi awal.</li>
-              <li><strong>Lineart &amp; Base Color:</strong> Pengecekan skema warna sebelum tahap shading.</li>
-              <li><strong>Final Render &amp; Delivery:</strong> File resolusi tinggi (PNG/JPG/PSD) via cloud drive.</li>
+            <ol className="list-decimal list-inside space-y-1.5 text-small text-[#0b1220]">
+              <li><strong>Arahan dan Konsep:</strong> Penyerahan referensi karakter, pose, dan suasana.</li>
+              <li><strong>Sketsa Kasar:</strong> 1 sampai 2 opsi sketsa untuk validasi komposisi.</li>
+              <li><strong>Garis dan Warna Dasar:</strong> Pengecekan palet warna sebelum penyelesaian akhir.</li>
+              <li><strong>Penyelesaian Akhir:</strong> Penyerahan berkas resolusi tinggi (PNG, JPG, PSD).</li>
             </ol>
           </div>
 
           <div>
-            <h5 className="font-display text-[var(--color-text-primary)] text-small uppercase tracking-wider font-semibold mb-1">
-              ✦ Direct Contact Channels
+            <h5 className="font-semibold text-[#0b1220] text-small mb-1">
+              Saluran Kontak Langsung
             </h5>
             <p>
-              Hubungi langsung melalui <strong>WhatsApp (+62 856-4645-8409)</strong> atau kirim direct message di <strong>Instagram @kurio_sannn</strong> untuk konfirmasi ketersediaan slot dan estimasi waktu pengerjaan.
+              Hubungi langsung melalui <strong className="text-[#0b1220]">WhatsApp (+62 856-4645-8409)</strong> atau kirim pesan ke <strong className="text-[#0b1220]">Instagram @kurio_sannn</strong> untuk mengecek ketersediaan slot.
             </p>
           </div>
         </div>

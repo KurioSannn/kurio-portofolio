@@ -1,4 +1,5 @@
 import React from "react";
+import { GlassSheen } from "@/components/fx/GlassOptics";
 
 export interface GameButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: "primary" | "secondary" | "minimal";
@@ -20,43 +21,46 @@ export function GameButton({
   ...props
 }: GameButtonProps) {
   const sizeClasses = {
-    sm: "min-h-9 px-4 py-2 text-xs",
+    sm: "min-h-9 px-4 py-1.5 text-xs",
     md: "min-h-11 px-5 py-2.5 text-sm",
     lg: "min-h-12 px-6 py-3 text-sm",
   }[size];
+
   const variantClasses = {
-    primary: "border-[#d5b778] bg-[#e7c98d] text-[#263a36] shadow-[0_8px_24px_rgba(9,31,31,.22)] hover:bg-[#f3dca9]",
-    secondary: "border-[rgba(222,205,163,.52)] bg-[rgba(26,52,56,.83)] text-[#fff5de] hover:bg-[rgba(37,73,75,.95)]",
-    minimal: "border-transparent bg-transparent text-[#f3d18b] hover:bg-white/10",
+    primary:
+      "border-transparent bg-[#0b1220] text-white shadow-[0_10px_24px_-6px_rgba(11,18,32,0.3)] hover:bg-[#0066cc]",
+    secondary:
+      "border-white/95 bg-white/75 text-[#0b1220] shadow-[inset_0_1px_0_#ffffff,0_8px_22px_rgba(37,99,235,0.08),0_0_0_1px_rgba(15,35,85,0.08)] backdrop-blur-xl hover:bg-white hover:text-[#0066cc]",
+    minimal:
+      "border-transparent bg-transparent text-[#0066cc] hover:bg-[#0066cc]/10 hover:text-[#0b1220]",
   }[variant];
 
   return (
     <button
       disabled={disabled || isLoading}
       className={`
-        group relative inline-flex items-center justify-center rounded-[10px] border font-sans font-semibold
-        transition-[background-color,border-color,box-shadow] duration-200
-        cursor-pointer select-none
+        group relative inline-flex items-center justify-center rounded-full border font-sans font-semibold
+        transition-[background-color,border-color,box-shadow,transform,color] duration-200
+        cursor-pointer select-none active:scale-[0.98]
         disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none
-        focus-visible:outline-2 focus-visible:outline-[var(--color-accent-gold)] focus-visible:outline-offset-2
+        focus-visible:outline-2 focus-visible:outline-[#0066cc] focus-visible:outline-offset-2
         ${sizeClasses}
         ${variantClasses}
+        ${variant === "primary" ? "studio-button-primary liquid-glass" : variant === "secondary" ? "studio-button-secondary liquid-glass" : ""}
         ${className}
       `}
       {...props}
     >
-      {/* Button Content */}
-      <span className="relative z-[1] flex items-center gap-2.5">
+      {variant !== "minimal" && <GlassSheen />}
+      <span className="relative z-[1] flex items-center gap-2">
         {isLoading ? (
           <span className="animate-spin w-4 h-4 border-2 border-current border-t-transparent rounded-full" />
         ) : (
-          leftIcon && <span className="opacity-80 group-hover:opacity-100 transition-opacity">{leftIcon}</span>
+          leftIcon && <span aria-hidden="true" className="opacity-90 group-hover:opacity-100 transition-opacity">{leftIcon}</span>
         )}
-
         <span>{children}</span>
-
         {!isLoading && rightIcon && (
-          <span className="opacity-80 group-hover:opacity-100 group-hover:translate-x-1 transition-all">
+          <span aria-hidden="true" className="opacity-90 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all">
             {rightIcon}
           </span>
         )}

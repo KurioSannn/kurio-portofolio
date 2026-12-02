@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Keep development controls clear of the mobile navigation. Errors remain visible.
+  devIndicators: false,
 };
 
 export default nextConfig;

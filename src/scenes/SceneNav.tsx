@@ -2,9 +2,18 @@
 
 import { useRef } from "react";
 import type { KeyboardEvent } from "react";
-import { Drawer } from "@base-ui/react/drawer";
+import { motion } from "motion/react";
+import { GlassSheen } from "@/components/fx/GlassOptics";
+import {
+  House,
+  User,
+  Compass,
+  SquaresFour,
+  Images,
+  EnvelopeSimple,
+  MagnifyingGlass,
+} from "@phosphor-icons/react";
 import { SceneId, SCENE_METADATA } from "@/types/scene";
-import { useExperienceStore } from "@/stores";
 
 export interface SceneNavProps {
   currentScene: SceneId;
@@ -16,72 +25,156 @@ export interface SceneNavProps {
 
 const SCENES: SceneId[] = ["home", "profile", "journey", "works", "gallery", "contact"];
 
-export function SceneNav({ currentScene, onSelectScene, onOpenQuickTravel, transitioning = false, className = "" }: SceneNavProps) {
-  const menuOpen = useExperienceStore((state) => state.menuOpen);
-  const setMenuOpen = useExperienceStore((state) => state.setMenuOpen);
+function renderSceneIcon(id: SceneId, active: boolean) {
+  const weight = active ? "fill" : "regular";
+  const size = 20;
+  switch (id) {
+    case "home":
+      return <House size={size} weight={weight} aria-hidden="true" />;
+    case "profile":
+      return <User size={size} weight={weight} aria-hidden="true" />;
+    case "journey":
+      return <Compass size={size} weight={weight} aria-hidden="true" />;
+    case "works":
+      return <SquaresFour size={size} weight={weight} aria-hidden="true" />;
+    case "gallery":
+      return <Images size={size} weight={weight} aria-hidden="true" />;
+    case "contact":
+      return <EnvelopeSimple size={size} weight={weight} aria-hidden="true" />;
+  }
+}
+
+export function SceneNav({
+  currentScene,
+  onSelectScene,
+  onOpenQuickTravel,
+  transitioning = false,
+  className = "",
+}: SceneNavProps) {
   const navRef = useRef<HTMLDivElement>(null);
 
   const select = (id: SceneId) => {
     if (transitioning) return;
-    setMenuOpen(false);
     onSelectScene(id);
   };
 
   const keyboard = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
-    const delta = event.key === "ArrowRight" || event.key === "ArrowDown" ? 1 :
-      event.key === "ArrowLeft" || event.key === "ArrowUp" ? -1 : 0;
+    const delta =
+      event.key === "ArrowRight" || event.key === "ArrowDown"
+        ? 1
+        : event.key === "ArrowLeft" || event.key === "ArrowUp"
+        ? -1
+        : 0;
     if (!delta && event.key !== "Home" && event.key !== "End") return;
     event.preventDefault();
-    const next = event.key === "Home" ? 0 : event.key === "End" ? SCENES.length - 1 :
-      (index + delta + SCENES.length) % SCENES.length;
+    const next =
+      event.key === "Home"
+        ? 0
+        : event.key === "End"
+        ? SCENES.length - 1
+        : (index + delta + SCENES.length) % SCENES.length;
     navRef.current?.querySelectorAll<HTMLButtonElement>('[role="tab"]')[next]?.focus();
   };
 
   return (
-    <nav className={`realm-nav ${className}`} aria-label="Portfolio chapters">
-      <div ref={navRef} className="realm-nav-desktop" role="tablist" aria-label="Explore chapters">
-        {SCENES.map((id, index) => (
-          <button key={id} id={`tab-${id}`} role="tab" type="button"
-            aria-selected={currentScene === id} aria-controls={`scene-${id}`}
-            tabIndex={currentScene === id ? 0 : -1} disabled={transitioning}
-            className={currentScene === id ? "active" : ""}
-            onClick={() => select(id)} onKeyDown={(event) => keyboard(event, index)}>
-            <span>{SCENE_METADATA[id].label}</span>
+    <>
+      <header className={`ios-topbar-wrap ${className}`}>
+        <div className="ios-topbar liquid-glass">
+          <GlassSheen />
+          <button
+            type="button"
+            className="ios-brand"
+            onClick={() => select("home")}
+            aria-label="Kembali ke beranda Kurio"
+          >
+            {/* Render official logokk.webp alpha silhouette in crisp #0B1220 dark ink on Light frosted glass */}
+            <span
+              className="block h-6 sm:h-7 aspect-[408/108] bg-[#0b1220]"
+              style={{
+                WebkitMask: "url(/images/kurio/logokk.webp) center / contain no-repeat",
+                mask: "url(/images/kurio/logokk.webp) center / contain no-repeat",
+              }}
+              role="img"
+              aria-label="Kurio"
+            />
           </button>
-        ))}
-      </div>
-      <button type="button" className="realm-nav-search" onClick={onOpenQuickTravel} disabled={transitioning}
-        aria-label="Cari isi portofolio dan pindah bab">
-        Cari <kbd>/</kbd>
-      </button>
-      <Drawer.Root open={menuOpen} onOpenChange={setMenuOpen} swipeDirection="down">
-        <Drawer.Trigger className="realm-nav-trigger" disabled={transitioning}>
-          <span aria-hidden="true">✦</span> {SCENE_METADATA[currentScene].label} <span aria-hidden="true">☰</span>
-        </Drawer.Trigger>
-        <Drawer.Portal>
-          <Drawer.Backdrop className="realm-nav-backdrop" />
-          <Drawer.Viewport className="realm-nav-drawer">
-            <Drawer.Popup className="realm-nav-panel">
-              <Drawer.Content>
-                <p>THE MAKER&apos;S REALM <span>✦</span></p>
-                <Drawer.Title>Choose a path</Drawer.Title>
-                <Drawer.Description className="sr-only">Pilih bab portofolio Kurio.</Drawer.Description>
-                {SCENES.map((id, index) => (
-                  <button key={id} type="button" className={currentScene === id ? "active" : ""}
-                    onClick={() => select(id)} disabled={transitioning}>
-                    <small>{String(index + 1).padStart(2, "0")}</small>
-                    <span>{SCENE_METADATA[id].label}</span>
-                    <span aria-hidden="true">↗</span>
+
+          <nav className="ios-nav" aria-label="Navigasi utama">
+            <div ref={navRef} className="ios-nav-pills" role="tablist" aria-label="Pilih halaman">
+              {SCENES.map((id, index) => {
+                const active = currentScene === id;
+                return (
+                  <button
+                    key={id}
+                    id={`tab-${id}`}
+                    role="tab"
+                    type="button"
+                    aria-selected={active}
+                    aria-controls={`scene-${id}`}
+                    tabIndex={active ? 0 : -1}
+                    disabled={transitioning}
+                    className={active ? "active" : ""}
+                    onClick={() => select(id)}
+                    onKeyDown={(event) => keyboard(event, index)}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="ios-nav-active-pill"
+                        transition={{ type: "spring", stiffness: 390, damping: 32 }}
+                        className="ios-nav-pill-bg"
+                      />
+                    )}
+                    <span className="ios-nav-pill-label">{SCENE_METADATA[id].label}</span>
                   </button>
-                ))}
-                <button type="button" onClick={() => { setMenuOpen(false); window.setTimeout(onOpenQuickTravel, 260); }}>
-                  <small>/</small><span>Cari cepat</span><span aria-hidden="true">⌕</span>
-                </button>
-              </Drawer.Content>
-            </Drawer.Popup>
-          </Drawer.Viewport>
-        </Drawer.Portal>
-      </Drawer.Root>
-    </nav>
+                );
+              })}
+            </div>
+
+            <button
+              type="button"
+              className="ios-spotlight-btn"
+              onClick={onOpenQuickTravel}
+              disabled={transitioning}
+              aria-label="Buka pencarian cepat"
+            >
+              <MagnifyingGlass size={15} weight="bold" aria-hidden="true" />
+              <span className="ios-spotlight-label">Cari</span>
+              <kbd>⌘K</kbd>
+            </button>
+          </nav>
+        </div>
+      </header>
+
+      {/* Fixed bottom Light iOS Liquid Glass tab bar for mobile (< 768px only) */}
+      <div className="ios-mobile-tabbar-wrap">
+        <nav className="ios-mobile-tabbar liquid-glass" aria-label="Navigasi seluler">
+          <GlassSheen />
+          {SCENES.map((id) => {
+            const active = currentScene === id;
+            return (
+              <button
+                key={id}
+                type="button"
+                disabled={transitioning}
+                aria-label={SCENE_METADATA[id].label}
+                aria-current={active ? "page" : undefined}
+                onClick={() => select(id)}
+                className={`ios-mobile-tab ${active ? "active" : ""}`}
+              >
+                {active && (
+                  <motion.span
+                    layoutId="ios-mobile-active-pill"
+                    transition={{ type: "spring", stiffness: 400, damping: 32 }}
+                    className="ios-mobile-tab-bg"
+                  />
+                )}
+                <span className="ios-mobile-tab-icon">{renderSceneIcon(id, active)}</span>
+                <span className="ios-mobile-tab-label">{SCENE_METADATA[id].label}</span>
+              </button>
+            );
+          })}
+        </nav>
+      </div>
+    </>
   );
 }

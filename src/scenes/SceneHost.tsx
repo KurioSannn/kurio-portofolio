@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useRef, useEffect, useCallback, useState } from "react";
-import Image from "next/image";
+import { MotionConfig } from "motion/react";
 import { SceneId } from "@/types/scene";
 import { useExperienceStore } from "@/stores";
 import { executeSceneTransition } from "@/animation/transitions/sceneTransition";
@@ -13,7 +13,6 @@ import { JourneyScene } from "./JourneyScene";
 import { WorksScene } from "./WorksScene";
 import { GalleryScene } from "./GalleryScene";
 import { ContactScene } from "./ContactScene";
-import { WorldContentPanel } from "./WorldContentPanel";
 
 const VALID_SCENES: readonly SceneId[] = [
   "home",
@@ -24,16 +23,18 @@ const VALID_SCENES: readonly SceneId[] = [
   "contact",
 ];
 
-const CHAPTER_ART: Partial<Record<SceneId, string>> = {
-  profile: "/world/profile-hall.webp",
-  journey: "/world/journey-path.webp",
-  works: "/world/works-archive.webp",
-  gallery: "/world/gallery-sanctuary.webp",
-  contact: "/world/contact-observatory.webp",
-};
-
 function isValidScene(id: string | null | undefined): id is SceneId {
   return typeof id === "string" && (VALID_SCENES as readonly string[]).includes(id);
+}
+
+function readSceneFromLocation(): SceneId | null {
+  if (typeof window === "undefined") return null;
+  const rawHash = window.location.hash.replace(/^#/, "");
+  if (isValidScene(rawHash)) return rawHash;
+  const searchParams = new URLSearchParams(window.location.search);
+  const queryScene = searchParams.get("scene");
+  if (isValidScene(queryScene)) return queryScene;
+  return null;
 }
 
 export function SceneHost() {
@@ -41,63 +42,54 @@ export function SceneHost() {
   const transitioning = useExperienceStore((s) => s.transitioning);
   const setScene = useExperienceStore((s) => s.setScene);
   const setTransitioning = useExperienceStore((s) => s.setTransitioning);
-  const worldEntered = useExperienceStore((s) => s.worldEntered);
-  const worldMapId = useExperienceStore((s) => s.worldMapId);
   const reducedMotion = useExperienceStore((s) => s.reducedMotion);
 
   const sceneViewportRef = useRef<HTMLDivElement>(null);
   const safetyTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const pendingHistorySceneRef = useRef<SceneId | null>(null);
+  const currentSceneRef = useRef<SceneId>(currentScene);
+  const transitioningRef = useRef<boolean>(transitioning);
   const [quickTravelOpen, setQuickTravelOpen] = useState(false);
 
-  // Transition coordinator with navigation lock and safety timeout
+  useEffect(() => {
+    currentSceneRef.current = currentScene;
+  }, [currentScene]);
+
+  useEffect(() => {
+    transitioningRef.current = transitioning;
+  }, [transitioning]);
+
   const handleSceneTransition = useCallback(
     (nextScene: SceneId, pushHistory: boolean = true) => {
-      if (transitioning || nextScene === currentScene) return;
+      if (transitioningRef.current || nextScene === currentSceneRef.current) return;
 
       if (pushHistory && typeof window !== "undefined") {
-        window.history.pushState({ scene: nextScene }, "", `#${nextScene}`);
-      }
-
-      const isWorldScene = (scene: SceneId) =>
-        scene === "home" || (worldEntered && (
-          scene === "profile" || scene === "journey" ||
-          (scene === "works" && worldMapId === "archiveValley") ||
-          (scene === "gallery" && worldMapId === "galleryGarden") ||
-          (scene === "contact" && worldMapId === "messageHill")
-        ));
-
-      // Opening or closing an in-world record keeps the map mounted and stationary.
-      if (isWorldScene(currentScene) && isWorldScene(nextScene)) {
-        setScene(nextScene);
-        return;
+        window.history.pushState({ scene: nextScene }, "", `${window.location.pathname}#${nextScene}`);
       }
 
       if (reducedMotion) {
         window.scrollTo({ top: 0, behavior: "instant" });
         setScene(nextScene);
-        window.requestAnimationFrame(() => sceneViewportRef.current?.focus());
+        window.requestAnimationFrame(() => sceneViewportRef.current?.focus({ preventScroll: true }));
         return;
       }
 
-      // Acquire the lock only for transitions between the world and full chapters.
       setTransitioning(true);
 
-      // Safety timeout in case animation gets interrupted or delayed
       if (safetyTimeoutRef.current) clearTimeout(safetyTimeoutRef.current);
       safetyTimeoutRef.current = setTimeout(() => {
         setTransitioning(false);
-      }, 1400);
+      }, 950);
 
       executeSceneTransition({
         element: sceneViewportRef.current,
-        fromScene: currentScene,
+        fromScene: currentSceneRef.current,
         toScene: nextScene,
-        type: "directional",
+        type: "fade",
         onSwap: () => {
           window.scrollTo({ top: 0, behavior: "instant" });
           setScene(nextScene);
-          window.requestAnimationFrame(() => sceneViewportRef.current?.focus());
+          window.requestAnimationFrame(() => sceneViewportRef.current?.focus({ preventScroll: true }));
         },
         onComplete: () => {
           if (safetyTimeoutRef.current) clearTimeout(safetyTimeoutRef.current);
@@ -105,49 +97,49 @@ export function SceneHost() {
         },
       });
     },
-    [transitioning, currentScene, reducedMotion, setScene, setTransitioning, worldEntered, worldMapId]
+    [reducedMotion, setScene, setTransitioning]
   );
 
-  const closeWorldPanel = useCallback(() => {
-    handleSceneTransition("home", true);
-  }, [handleSceneTransition]);
-
-  // Initialize and synchronize with browser URL and history (popstate)
+  // Sync URL hash / ?scene= once on mount and subscribe cleanly to browser navigation
   useEffect(() => {
     if (typeof window === "undefined") return;
 
-    // 1. Initial direct URL parsing (hash e.g. #profile or ?scene=profile)
-    const rawHash = window.location.hash.replace(/^#/, "");
-    const searchParams = new URLSearchParams(window.location.search);
-    const queryScene = searchParams.get("scene");
-
-    const targetScene = isValidScene(rawHash)
-      ? rawHash
-      : isValidScene(queryScene)
-      ? queryScene
-      : null;
-
-    if (targetScene && targetScene !== currentScene) {
-      setScene(targetScene);
+    const initialTarget = readSceneFromLocation();
+    if (initialTarget) {
+      if (initialTarget !== currentSceneRef.current) {
+        setScene(initialTarget);
+      }
+      if (window.location.search.includes("scene=") || window.location.hash !== `#${initialTarget}`) {
+        window.history.replaceState({ scene: initialTarget }, "", `${window.location.pathname}#${initialTarget}`);
+      }
     } else if (!window.location.hash) {
-      window.history.replaceState({ scene: currentScene }, "", `#${currentScene}`);
+      window.history.replaceState(
+        { scene: currentSceneRef.current },
+        "",
+        `${window.location.pathname}#${currentSceneRef.current}`
+      );
     }
 
-    // 2. Listen to browser Back / Forward events
-    const handlePopState = (e: PopStateEvent) => {
-      const popScene = e.state?.scene || window.location.hash.replace(/^#/, "");
-      if (isValidScene(popScene)) {
-        if (transitioning) pendingHistorySceneRef.current = popScene;
-        else if (popScene !== currentScene) handleSceneTransition(popScene, false);
+    const handleLocationChange = (e?: PopStateEvent) => {
+      const stateScene = e?.state?.scene;
+      const target = isValidScene(stateScene) ? stateScene : readSceneFromLocation();
+      if (!target) return;
+      if (transitioningRef.current) {
+        pendingHistorySceneRef.current = target;
+      } else if (target !== currentSceneRef.current) {
+        handleSceneTransition(target, false);
       }
     };
 
-    window.addEventListener("popstate", handlePopState);
+    window.addEventListener("popstate", handleLocationChange);
+    const handleHashChange = () => handleLocationChange();
+    window.addEventListener("hashchange", handleHashChange);
     return () => {
-      window.removeEventListener("popstate", handlePopState);
+      window.removeEventListener("popstate", handleLocationChange);
+      window.removeEventListener("hashchange", handleHashChange);
       if (safetyTimeoutRef.current) clearTimeout(safetyTimeoutRef.current);
     };
-  }, [currentScene, setScene, handleSceneTransition, transitioning]);
+  }, [setScene, handleSceneTransition]);
 
   useEffect(() => {
     if (transitioning || !pendingHistorySceneRef.current) return;
@@ -157,149 +149,75 @@ export function SceneHost() {
   }, [currentScene, handleSceneTransition, transitioning]);
 
   const status = transitioning ? "transitioning" : "active";
-  const chapterArt = CHAPTER_ART[currentScene];
-  const showWorldPanel = worldEntered && (
-    currentScene === "profile" || currentScene === "journey" ||
-    (currentScene === "works" && worldMapId === "archiveValley") ||
-    (currentScene === "gallery" && worldMapId === "galleryGarden") ||
-    (currentScene === "contact" && worldMapId === "messageHill")
-  );
-  const showWorld = currentScene === "home" || showWorldPanel;
 
   return (
-    <div className="scene-host">
-      {chapterArt && !showWorld && (
-        <div className={`chapter-backdrop chapter-backdrop-${currentScene}`} aria-hidden="true">
-          <Image src={chapterArt} alt="" fill sizes="100vw" className="chapter-backdrop-image" />
-        </div>
-      )}
-      {!showWorld && (
-        <div className="scene-nav-position">
-          <SceneNav
-            currentScene={currentScene}
-            onSelectScene={(scene) => handleSceneTransition(scene, true)}
-            onOpenQuickTravel={() => setQuickTravelOpen(true)}
-            transitioning={transitioning}
-          />
-        </div>
-      )}
+    <MotionConfig reducedMotion={reducedMotion ? "always" : "user"}>
+      <div className="scene-host" data-reduced-motion={reducedMotion}>
+        <SceneNav
+          currentScene={currentScene}
+          onSelectScene={(scene) => handleSceneTransition(scene, true)}
+          onOpenQuickTravel={() => setQuickTravelOpen(true)}
+          transitioning={transitioning}
+        />
 
-      {currentScene === "home" && worldEntered && (
-        <button type="button" className="quick-travel-trigger" onClick={() => setQuickTravelOpen(true)}
-          aria-label="Cari isi portofolio dan pindah area">Cari cepat <kbd>/</kbd></button>
-      )}
-
-      {/* Animated Scene Viewport Stage */}
-      <div
-        ref={sceneViewportRef}
-        tabIndex={-1}
-        id={`scene-${currentScene}`}
-        role={showWorld ? "region" : "tabpanel"}
-        aria-label={showWorld ? "Dunia Kurio" : undefined}
-        aria-labelledby={showWorld ? undefined : `tab-${currentScene}`}
-        className={`scene-viewport will-change-transform ${showWorld ? "scene-viewport-home" : `scene-viewport-detail scene-viewport-${currentScene}`}`}
-      >
-        {showWorld && (
-          <div className="world-stage-shell" inert={showWorldPanel} aria-hidden={showWorldPanel}>
+        <div
+          ref={sceneViewportRef}
+          tabIndex={-1}
+          id={`scene-${currentScene}`}
+          role="tabpanel"
+          aria-labelledby={`tab-${currentScene}`}
+          className="scene-viewport outline-none"
+        >
+          {currentScene === "home" && (
             <HomeScene
-              isActive={currentScene === "home"}
+              isActive
               status={status}
               onNavigate={(scene) => handleSceneTransition(scene, true)}
             />
-          </div>
-        )}
-        {currentScene === "profile" && (
-          showWorldPanel ? (
-            <WorldContentPanel scene="profile" onClose={closeWorldPanel}>
-              <ProfileScene
-                embedded
-                isActive
-                status={status}
-                onNavigate={(scene) => handleSceneTransition(scene, true)}
-              />
-            </WorldContentPanel>
-          ) : (
+          )}
+          {currentScene === "profile" && (
             <ProfileScene
               isActive
               status={status}
               onNavigate={(scene) => handleSceneTransition(scene, true)}
             />
-          )
-        )}
-        {currentScene === "journey" && (
-          showWorldPanel ? (
-            <WorldContentPanel scene="journey" onClose={closeWorldPanel}>
-              <JourneyScene
-                embedded
-                isActive
-                status={status}
-                onNavigate={(scene) => handleSceneTransition(scene, true)}
-              />
-            </WorldContentPanel>
-          ) : (
+          )}
+          {currentScene === "journey" && (
             <JourneyScene
               isActive
               status={status}
               onNavigate={(scene) => handleSceneTransition(scene, true)}
             />
-          )
-        )}
-        {currentScene === "works" && (
-          showWorldPanel ? (
-            <WorldContentPanel scene="works" onClose={closeWorldPanel}>
-              <WorksScene
-                isActive
-                status={status}
-                onNavigate={(scene) => handleSceneTransition(scene, true)}
-              />
-            </WorldContentPanel>
-          ) : (
+          )}
+          {currentScene === "works" && (
             <WorksScene
               isActive
               status={status}
               onNavigate={(scene) => handleSceneTransition(scene, true)}
             />
-          )
-        )}
-        {currentScene === "gallery" && (
-          showWorldPanel ? (
-            <WorldContentPanel scene="gallery" onClose={closeWorldPanel}>
-              <GalleryScene
-                embedded
-                isActive
-                status={status}
-                onNavigate={(scene) => handleSceneTransition(scene, true)}
-              />
-            </WorldContentPanel>
-          ) : (
+          )}
+          {currentScene === "gallery" && (
             <GalleryScene
               isActive
               status={status}
               onNavigate={(scene) => handleSceneTransition(scene, true)}
             />
-          )
-        )}
-        {currentScene === "contact" && (
-          showWorldPanel ? (
-            <WorldContentPanel scene="contact" onClose={closeWorldPanel}>
-              <ContactScene
-                embedded
-                isActive
-                status={status}
-                onNavigate={(scene) => handleSceneTransition(scene, true)}
-              />
-            </WorldContentPanel>
-          ) : (
+          )}
+          {currentScene === "contact" && (
             <ContactScene
               isActive
               status={status}
               onNavigate={(scene) => handleSceneTransition(scene, true)}
             />
-          )
-        )}
+          )}
+        </div>
+
+        <QuickTravel
+          open={quickTravelOpen}
+          onOpenChange={setQuickTravelOpen}
+          onNavigate={(scene) => handleSceneTransition(scene, true)}
+        />
       </div>
-      <QuickTravel open={quickTravelOpen} onOpenChange={setQuickTravelOpen}
-        onNavigate={(scene) => handleSceneTransition(scene, true)} />
-    </div>
+    </MotionConfig>
   );
 }

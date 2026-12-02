@@ -1,58 +1,57 @@
 /**
- * REUSABLE TYPOGRAPHY CLASSES — Interactive 2D Portfolio
- * Strictly aligned with design.md §14–§19 and task.md Task 03.
+ * REUSABLE TYPOGRAPHY CLASSES — Web iOS (SF Pro / Inter)
  */
 
 .font-display {
-  font-family: var(--font-display), "Cinzel", Georgia, serif;
+  font-family: var(--font-apple);
 }
 
 .font-sans {
-  font-family: var(--font-sans), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  font-family: var(--font-apple);
 }
 
 /* =========================================================================
- * HEADING & DISPLAY STYLES
+ * HEADING & DISPLAY STYLES (Negative Apple-style optical tracking)
  * ========================================================================= */
 
 .text-display-xl {
-  font-family: var(--font-display), "Cinzel", Georgia, serif;
+  font-family: var(--font-apple);
   font-size: var(--font-size-display-xl);
   line-height: var(--leading-display);
-  letter-spacing: -0.025em;
+  letter-spacing: -0.035em;
   font-weight: 700;
 }
 
 .text-display {
-  font-family: var(--font-display), "Cinzel", Georgia, serif;
+  font-family: var(--font-apple);
   font-size: var(--font-size-display);
   line-height: var(--leading-display);
+  letter-spacing: -0.03em;
+  font-weight: 700;
+}
+
+.text-h1 {
+  font-family: var(--font-apple);
+  font-size: var(--font-size-h1);
+  line-height: var(--leading-heading);
+  letter-spacing: -0.025em;
+  font-weight: 700;
+}
+
+.text-h2 {
+  font-family: var(--font-apple);
+  font-size: var(--font-size-h2);
+  line-height: var(--leading-heading);
   letter-spacing: -0.02em;
   font-weight: 600;
 }
 
-.text-h1 {
-  font-family: var(--font-display), "Cinzel", Georgia, serif;
-  font-size: var(--font-size-h1);
+.text-h3 {
+  font-family: var(--font-apple);
+  font-size: var(--font-size-h3);
   line-height: var(--leading-heading);
   letter-spacing: -0.015em;
   font-weight: 600;
-}
-
-.text-h2 {
-  font-family: var(--font-display), "Cinzel", Georgia, serif;
-  font-size: var(--font-size-h2);
-  line-height: var(--leading-heading);
-  letter-spacing: -0.01em;
-  font-weight: 600;
-}
-
-.text-h3 {
-  font-family: var(--font-display), "Cinzel", Georgia, serif;
-  font-size: var(--font-size-h3);
-  line-height: var(--leading-heading);
-  letter-spacing: 0em;
-  font-weight: 500;
 }
 
 /* =========================================================================
@@ -60,35 +59,37 @@
  * ========================================================================= */
 
 .text-body-lg {
-  font-family: var(--font-sans), "Plus Jakarta Sans", system-ui, sans-serif;
+  font-family: var(--font-apple);
   font-size: var(--font-size-body-lg);
   line-height: var(--leading-relaxed);
+  letter-spacing: -0.01em;
   font-weight: 400;
 }
 
 .text-body {
-  font-family: var(--font-sans), "Plus Jakarta Sans", system-ui, sans-serif;
+  font-family: var(--font-apple);
   font-size: var(--font-size-body);
   line-height: var(--leading-body);
+  letter-spacing: -0.008em;
   font-weight: 400;
 }
 
 .text-small {
-  font-family: var(--font-sans), "Plus Jakarta Sans", system-ui, sans-serif;
+  font-family: var(--font-apple);
   font-size: var(--font-size-small);
   line-height: var(--leading-body);
+  letter-spacing: -0.005em;
   font-weight: 400;
 }
 
 .text-micro {
-  font-family: var(--font-sans), "Plus Jakarta Sans", system-ui, sans-serif;
+  font-family: var(--font-apple);
   font-size: var(--font-size-micro);
   line-height: var(--leading-heading);
-  letter-spacing: 0.1em;
-  font-weight: 500;
+  letter-spacing: 0.04em;
+  font-weight: 600;
 }
 
-/* Editorial line length constraint (design.md §19) */
 .max-reading-line {
   max-width: var(--max-line-length);
 }

@@ -25,21 +25,19 @@ export function SceneTitle({
   }[align];
 
   return (
-    <header className={`flex flex-col ${alignClasses} ${className}`}>
+    <header className={`scene-heading flex flex-col ${alignClasses} ${className}`}>
       {chapter && (
-        <div className="flex items-center gap-2 mb-2 text-micro font-medium text-[var(--color-accent-gold)] tracking-[0.25em] uppercase">
-          <span className="inline-block w-4 h-[1px] bg-[var(--color-accent-gold)] opacity-70" />
-          <span>{chapter}</span>
-          <span className="inline-block w-4 h-[1px] bg-[var(--color-accent-gold)] opacity-70" />
-        </div>
+        <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#0066cc] mb-2.5">
+          {chapter}
+        </span>
       )}
 
-      <h2 className="text-display font-display text-[var(--color-text-primary)]">
+      <h1 className="text-display font-display text-[#0b1220]">
         {title}
-      </h2>
+      </h1>
 
       {subtitle && (
-        <p className="mt-3 text-body text-[var(--color-text-secondary)] max-reading-line leading-relaxed">
+        <p className="mt-3 text-body-lg text-slate-600 max-reading-line leading-relaxed">
           {subtitle}
         </p>
       )}

@@ -1,8 +1,3 @@
-/**
- * SCENE SYSTEM TYPES & LIFECYCLE MODEL
- * Aligned with system.md §13 and task.md Task 05.
- */
-
 export type SceneId =
   | "home"
   | "profile"
@@ -19,7 +14,7 @@ export interface SceneMeta {
   chapter: string;
   title: string;
   subtitle: string;
-  accent: "gold" | "teal" | "amber" | "violet" | "blue";
+  accent: "blue";
 }
 
 export interface SceneProps {
@@ -36,50 +31,50 @@ export interface SceneAnimationController {
 export const SCENE_METADATA: Record<SceneId, SceneMeta> = {
   home: {
     id: "home",
-    label: "Prologue",
-    chapter: "CHAPTER I • PROLOGUE",
-    title: "Voyage Across the 2D Horizon",
-    subtitle: "An interactive personal chronicle handcrafted with layered 2D perspective and game-event microsite aesthetics.",
-    accent: "gold",
+    label: "Beranda",
+    chapter: "Kurio Studio",
+    title: "Kurio Studio",
+    subtitle: "Portofolio interaktif Cleo Firman Ferdinand dalam estetika Dark Apple Liquid Glass.",
+    accent: "blue",
   },
   profile: {
     id: "profile",
-    label: "Profile",
-    chapter: "CHAPTER II • CHARACTER RECORD",
-    title: "The Artisan's Dossier",
-    subtitle: "A character archive presenting professional identity, core specialties, and capabilities.",
-    accent: "gold",
+    label: "Profil",
+    chapter: "01 Profil Kreator",
+    title: "Mengenal Kreator",
+    subtitle: "Cleo Firman Ferdinand, pengembang gim dan ilustrator di balik Kurio Studio.",
+    accent: "blue",
   },
   journey: {
     id: "journey",
-    label: "Journey",
-    chapter: "CHAPTER III • EXPEDITION ROUTE",
-    title: "Chronicles of Experience",
-    subtitle: "A progressive path charting milestones, education, and career adventures.",
-    accent: "teal",
+    label: "Perjalanan",
+    chapter: "02 Pengalaman",
+    title: "Jejak Karya",
+    subtitle: "Lintasan perkembangan dari komunitas seni digital hingga studio independen.",
+    accent: "blue",
   },
   works: {
     id: "works",
-    label: "Works",
-    chapter: "CHAPTER IV • ARCHIVE VAULT",
-    title: "Artifacts of Creation",
-    subtitle: "Curated collection of featured software, game microsites, and engineering systems.",
-    accent: "amber",
+    label: "Karya",
+    chapter: "03 Karya Pilihan",
+    title: "Dunia dan Karya",
+    subtitle: "Gim Godot, ilustrasi karakter utama, serta perancangan identitas merek.",
+    accent: "blue",
   },
   gallery: {
     id: "gallery",
-    label: "Gallery",
-    chapter: "CHAPTER V • VISUAL CODEX",
-    title: "Illustrated Realms",
-    subtitle: "A digital gallery showcasing artwork, environment designs, and visual experiments.",
-    accent: "violet",
+    label: "Galeri",
+    chapter: "04 Galeri Ilustrasi",
+    title: "Arsip Ilustrasi",
+    subtitle: "Koleksi karya visual karakter, dunia fantasi, dan desain grafis komersial.",
+    accent: "blue",
   },
   contact: {
     id: "contact",
-    label: "Contact",
-    chapter: "CHAPTER VI • CELESTIAL COMMUNION",
-    title: "Send Word to the Stars",
-    subtitle: "Open channels for correspondence, collaborations, and new expeditions.",
+    label: "Kontak",
+    chapter: "05 Hubungi Kurio",
+    title: "Kirim Pesan ke Kurio",
+    subtitle: "Saluran langsung untuk komisi ilustrasi, pengembangan gim, dan kolaborasi visual.",
     accent: "blue",
   },
 };

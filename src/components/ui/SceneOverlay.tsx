@@ -10,27 +10,16 @@ export interface SceneOverlayProps {
 
 export function SceneOverlay({
   active = true,
-  variant = "dark",
   onClick,
   className = "",
   children,
 }: SceneOverlayProps) {
   if (!active) return null;
 
-  const variantClasses = {
-    dark: "bg-[var(--color-bg-primary)]/85 backdrop-blur-sm",
-    vignette: "bg-[radial-gradient(ellipse_at_center,transparent_40%,rgba(10,16,28,0.85)_100%)]",
-    atmospheric: "bg-gradient-to-b from-[var(--color-bg-primary)]/40 via-transparent to-[var(--color-bg-primary)]/90",
-  }[variant];
-
   return (
     <div
       onClick={onClick}
-      className={`
-        fixed inset-0 z-[var(--z-overlay)] transition-opacity duration-300
-        ${variantClasses}
-        ${className}
-      `}
+      className={`fixed inset-0 z-[var(--z-overlay)] bg-slate-900/20 backdrop-blur-md transition-opacity duration-300 ${className}`}
     >
       {children}
     </div>

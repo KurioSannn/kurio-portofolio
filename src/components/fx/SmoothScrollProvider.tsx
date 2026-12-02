@@ -1,0 +1,60 @@
+"use client";
+
+import React, { useEffect } from "react";
+import Lenis from "lenis";
+import { useExperienceStore } from "@/stores";
+
+interface SmoothScrollProviderProps {
+  children: React.ReactNode;
+}
+
+/**
+ * Global Lenis smooth-scroll controller respecting reducedMotion and OS motion settings.
+ */
+export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
+  const reducedMotion = useExperienceStore((s) => s.reducedMotion);
+  const currentScene = useExperienceStore((s) => s.currentScene);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const osReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reducedMotion || osReduced) return;
+
+    const lenis = new Lenis({
+      duration: 1.05,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      touchMultiplier: 1.35,
+    });
+
+    // Modal and command-palette scroll locks also pause programmatic wheel scrolling.
+    const syncModalState = () => {
+      if (document.querySelector('dialog[open]') || document.body.hasAttribute('data-scroll-locked') || document.documentElement.classList.contains('yarl__no_scroll') || document.body.classList.contains('yarl__no_scroll')) lenis.stop();
+      else lenis.start();
+    };
+    const observer = new MutationObserver(syncModalState);
+    observer.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['open', 'data-scroll-locked', 'class'] });
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    syncModalState();
+    let rafId = 0;
+    const raf = (time: number) => {
+      lenis.raf(time);
+      rafId = window.requestAnimationFrame(raf);
+    };
+    rafId = window.requestAnimationFrame(raf);
+
+    return () => {
+      observer.disconnect();
+      window.cancelAnimationFrame(rafId);
+      lenis.destroy();
+    };
+  }, [reducedMotion]);
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+  }, [currentScene]);
+
+  return <>{children}</>;
+}

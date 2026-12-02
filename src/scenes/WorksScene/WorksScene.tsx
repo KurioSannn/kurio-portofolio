@@ -5,16 +5,19 @@ import { SceneProps } from "@/types/scene";
 import { SceneTitle, ArchiveCard, DecorativeDivider, GameButton } from "@/components/ui";
 import { PROJECTS_DATA, ProjectRecord } from "@/data/projects";
 import { worksAnimation } from "./animation";
+import { SquircleCarousel } from "@/components/fx/SquircleCarousel";
 import styles from "./WorksScene.module.css";
 
 const FILTER_TABS = [
-  { id: "ALL", label: "All Works" },
-  { id: "GAME", label: "Games" },
-  { id: "FEATURED", label: "Featured ★" },
-  { id: "ILLUSTRATION", label: "Character Art" },
-  { id: "BRANDING", label: "Branding / Mascot" },
-  { id: "STORYTELLING", label: "Story Worlds" },
-  { id: "GRAPHIC DESIGN", label: "Graphic Design" },
+  { id: "ALL", label: "Semua Karya" },
+  { id: "GAME", label: "Gim" },
+  { id: "FEATURED", label: "Unggulan" },
+  { id: "ILLUSTRATION", label: "Karakter" },
+  { id: "MASTERPIECE", label: "Ilustrasi Penuh" },
+  { id: "BRANDING", label: "Merek dan Maskot" },
+  { id: "MERCHANDISE", label: "Produk Kreatif" },
+  { id: "STORYTELLING", label: "Dunia Cerita" },
+  { id: "GRAPHIC DESIGN", label: "Desain Grafis" },
 ];
 
 export function WorksScene({ isActive, onNavigate }: SceneProps) {
@@ -40,20 +43,16 @@ export function WorksScene({ isActive, onNavigate }: SceneProps) {
 
   return (
     <div ref={containerRef} className={styles.container}>
-      {/* Chapter Title Banner */}
       <SceneTitle
         align="left"
-        chapter="CHAPTER IV • THE ARCHIVE"
-        title="Worlds & Works"
-        subtitle="Games, characters, and visual stories I have brought to life. Start with Destiny Realms, then explore the art and design behind my other projects."
+        chapter="03 Karya Pilihan"
+        title="Dunia dan Karya"
+        subtitle="Gim, karakter, dan kisah visual yang pernah dikembangkan. Mulai dari Destiny Realms hingga studi kasus ilustrasi dan desain."
       />
 
-      {/* Category Filter Pills */}
-      <div className="mt-8 flex flex-wrap gap-2 items-center">
-        <span className="text-micro font-display text-[var(--color-accent-gold)] uppercase tracking-widest mr-2 flex items-center gap-1.5">
-          <span className="w-1.5 h-1.5 rotate-45 bg-[var(--color-accent-gold)]" />
-          Filter Vault:
-        </span>
+      <SquircleCarousel />
+      <div className="mt-7 flex flex-wrap gap-2 items-center">
+        <span className="text-xs font-semibold text-[#0066cc] mr-1">Kategori:</span>
         {FILTER_TABS.map((tab) => {
           const isActiveTab = activeTab === tab.id;
           return (
@@ -61,12 +60,14 @@ export function WorksScene({ isActive, onNavigate }: SceneProps) {
               key={tab.id}
               type="button"
               onClick={() => setActiveTab(tab.id)}
+              aria-pressed={isActiveTab}
               className={`
-                min-h-10 rounded-full px-4 py-2 text-xs font-sans font-semibold transition-colors duration-200 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#f0d391]
+                min-h-9 rounded-full px-4 py-1.5 text-xs font-semibold transition-all duration-200 cursor-pointer border
+                focus-visible:outline-2 focus-visible:outline-[#0066cc] focus-visible:outline-offset-2
                 ${
                   isActiveTab
-                    ? "bg-[#e9cc8b] text-[#18353a] border border-[#e9cc8b]"
-                    : "text-[#e9e9df] hover:text-white hover:bg-[#31505a] border border-[#decfa9]/25 bg-[#17343e]"
+                    ? "bg-[#0b1220] text-white border-[#0b1220] shadow-[0_8px_20px_-4px_rgba(11,18,32,0.28)]"
+                    : "bg-white/90 text-slate-600 border-slate-900/10 hover:text-[#0b1220] hover:border-[#0066cc]/30 hover:bg-white"
                 }
               `}
             >
@@ -76,13 +77,16 @@ export function WorksScene({ isActive, onNavigate }: SceneProps) {
         })}
       </div>
 
-      {/* Works Grid */}
       <div className={styles.worksGrid}>
         {filteredProjects.map((proj) => (
-          <div key={proj.slug} data-animate="work-card" className={proj.slug === "destiny-realms" ? styles.featuredProject : undefined}>
+          <div
+            key={proj.slug}
+            data-animate="work-card"
+            className={proj.slug === "destiny-realms" && activeTab === "ALL" ? styles.featuredProject : undefined}
+          >
             <ArchiveCard
               title={proj.title}
-              category={proj.categoryTag}
+              category={proj.category}
               year={proj.year}
               description={proj.overview}
               technologies={proj.technologies}
@@ -94,26 +98,21 @@ export function WorksScene({ isActive, onNavigate }: SceneProps) {
         ))}
       </div>
 
-      {/* Navigation Footer */}
       <div className="mt-12 text-center flex flex-col items-center gap-4">
-        <DecorativeDivider motif="star" size="lg" useKenneyAsset={true} />
+        <DecorativeDivider size="lg" />
 
-        <div className="flex flex-wrap items-center justify-center gap-4 mt-2">
-          <GameButton
-            variant="secondary"
-            size="md"
-            onClick={() => onNavigate?.("journey")}
-          >
-            ← Back to Expedition Route
+        <div className="flex flex-wrap items-center justify-center gap-3 mt-1">
+          <GameButton variant="secondary" size="md" onClick={() => onNavigate?.("journey")}>
+            ← Perjalanan
           </GameButton>
 
           <GameButton
             variant="primary"
             size="md"
             onClick={() => onNavigate?.("contact")}
-            rightIcon={<span>✦</span>}
+            rightIcon={<span>→</span>}
           >
-            Get in Touch →
+            Hubungi Kurio
           </GameButton>
         </div>
       </div>
