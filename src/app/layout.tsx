@@ -14,10 +14,36 @@ const inter = Inter({
   weight: ["300", "400", "500", "600", "700"],
 });
 
+const portfolioTitle = "Portofolio | Cleo Firman Ferdinand";
+const portfolioDescription =
+  "Kumpulan karya pengembangan web, kecerdasan buatan, gim, desain antarmuka, dan ilustrasi oleh Cleo Firman Ferdinand.";
+const portfolioImage = {
+  url: "/images/portofolio-preview.png",
+  width: 1917,
+  height: 970,
+  alt: "Tampilan beranda portofolio Cleo Firman Ferdinand",
+  type: "image/png",
+};
+
 export const metadata: Metadata = {
-  title: "Kurio Studio | Portofolio Cleo Firman Ferdinand",
-  description:
-    "Portofolio Liquid Glass dengan tema Matahari, Biru, dan Kosmik milik Cleo Firman Ferdinand (Kurio): pengembang gim Godot 4, Web/AI Engineer, UI/UX, dan ilustrator.",
+  metadataBase: new URL("https://www.kuriosannn.my.id"),
+  title: portfolioTitle,
+  description: portfolioDescription,
+  openGraph: {
+    type: "website",
+    locale: "id_ID",
+    siteName: "Portofolio Cleo Firman Ferdinand",
+    url: "/",
+    title: portfolioTitle,
+    description: portfolioDescription,
+    images: [portfolioImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: portfolioTitle,
+    description: portfolioDescription,
+    images: [{ url: portfolioImage.url, alt: portfolioImage.alt }],
+  },
 };
 
 const THEME_INIT_SCRIPT = `
