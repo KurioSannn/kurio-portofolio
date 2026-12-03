@@ -2,10 +2,10 @@
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, DownloadSimple, Sparkle, X } from "@phosphor-icons/react";
+import { ArrowRight, ArrowUpRight, Sparkle, X } from "@phosphor-icons/react";
 import { SceneProps } from "@/types/scene";
 import { KurioBlackHole3D, type OrbitTechSelection } from "@/components/three/KurioBlackHole3D";
-import { getProjectBySlug, PROJECTS_DATA } from "@/data/projects";
+import { getProjectBySlug } from "@/data/projects";
 import { buildAssistantReply, type AssistantAction } from "@/lib/kurioAssistant";
 import { useExperienceStore, useHydratedStore } from "@/stores";
 import styles from "./HomeScene.module.css";
@@ -42,8 +42,6 @@ const PROMPT_SAMPLES = [
   "Apa saja tech stack utama Kurio",
   "Saya ingin mengajak kolaborasi proyek",
 ] as const;
-
-const HERO_SHORTCUT = "inline-flex min-h-8 items-center gap-1.5 rounded-full border border-[var(--color-border-subtle)] bg-[var(--glass-bg-regular)] px-3 py-1 text-xs font-semibold text-[var(--color-text-primary)] transition-colors hover:border-[var(--color-google-blue-border)] hover:text-[var(--color-accent-interactive)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent-interactive)]";
 
 function HeroPromptBar({
   reducedMotion,
@@ -272,7 +270,7 @@ export function HomeScene({ onNavigate, onBlackHoleReady }: HomeSceneProps) {
       <div className={styles.heroForeground}>
         <div
           ref={heroAnchorRef}
-          className={`${styles.heroAnchorBox} md:mb-[clamp(2.5rem,7dvh,5.5rem)]`}
+          className={styles.heroAnchorBox}
           data-animate="hero-anchor"
         >
           {heroAnswer ? (
@@ -345,15 +343,6 @@ export function HomeScene({ onNavigate, onBlackHoleReady }: HomeSceneProps) {
             </div>
           ) : (
             <>
-              <p className="mb-3 inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-full border border-[var(--color-border-subtle)] bg-[var(--glass-bg-regular)] px-3 py-1.5 text-xs text-[var(--color-text-secondary)]">
-                <span
-                  aria-hidden="true"
-                  className={`size-1.5 shrink-0 rounded-full bg-[var(--color-accent-interactive)] ${reducedMotion ? "" : "motion-safe:animate-pulse"}`}
-                />
-                <span className="font-semibold text-[var(--color-text-primary)]">Kurio Studio</span>
-                <span aria-hidden="true">|</span>
-                <span>Godot 4, Web/AI &amp; UI/UX</span>
-              </p>
               <div className={styles.heroTitleFrame}>
                 <span className={styles.heroTitleCadLine} aria-hidden="true" />
                 <h1 className="font-display text-[var(--color-text-primary)]">
@@ -371,27 +360,6 @@ export function HomeScene({ onNavigate, onBlackHoleReady }: HomeSceneProps) {
           )}
 
           <HeroPromptBar reducedMotion={reducedMotion} onSubmit={handleHeroPromptSubmit} />
-          <nav aria-label="Pintasan Beranda" className="mt-2.5 flex flex-wrap gap-1.5 sm:mt-3 sm:gap-2">
-            <button
-              type="button"
-              onClick={() => onNavigate?.("works")}
-              className={`${HERO_SHORTCUT} cursor-pointer`}
-            >
-              Lihat {PROJECTS_DATA.length} Karya
-              <ArrowRight size={13} weight="bold" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigate?.("profile")}
-              className={`${HERO_SHORTCUT} cursor-pointer`}
-            >
-              Profil &amp; Stack
-            </button>
-            <a href="/files/CV-Cleo-Firman-Ferdinand.pdf" download className={HERO_SHORTCUT}>
-              <DownloadSimple size={13} weight="bold" aria-hidden="true" />
-              Unduh CV (PDF)
-            </a>
-          </nav>
         </div>
       </div>
     </section>

@@ -38,6 +38,50 @@ html[data-theme="kosmik"] .heroClouds {
   opacity: 0.88;
 }
 
+/* Soft upper-left atmosphere shares the existing hero cloud drift. */
+html:is([data-theme="light"], [data-theme="light-blue"]) .heroClouds::before {
+  content: "";
+  position: absolute;
+  top: 14%;
+  left: 0;
+  width: min(49%, 780px);
+  height: 30%;
+  transform: rotate(-8deg);
+}
+
+html[data-theme="light"] .heroClouds::before {
+  background:
+    radial-gradient(ellipse 57% 15% at 35% 40%, rgba(255, 251, 226, 0.72), transparent 84%),
+    radial-gradient(ellipse 61% 31% at 36% 51%, rgba(194, 95, 26, 0.32), rgba(232, 134, 45, 0.20) 45%, transparent 78%),
+    radial-gradient(ellipse 52% 16% at 59% 64%, rgba(220, 128, 46, 0.28), transparent 82%),
+    radial-gradient(ellipse 58% 32% at 28% 74%, rgba(255, 248, 216, 0.68), transparent 82%);
+}
+
+html[data-theme="light-blue"] .heroClouds::before {
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.95) 16%, transparent 69%) 12% 29% / 6px 6px no-repeat,
+    radial-gradient(circle, rgba(246, 253, 255, 0.95) 22%, transparent 69%) 23% 50% / 8px 8px no-repeat,
+    radial-gradient(circle, rgba(255, 255, 255, 0.88) 20%, transparent 70%) 31% 31% / 5px 5px no-repeat,
+    radial-gradient(circle, rgba(235, 251, 255, 0.9) 25%, transparent 70%) 43% 58% / 7px 7px no-repeat,
+    radial-gradient(circle, rgba(255, 255, 255, 0.92) 20%, transparent 70%) 57% 35% / 6px 6px no-repeat,
+    radial-gradient(circle, rgba(252, 254, 255, 0.84) 20%, transparent 70%) 72% 48% / 4px 4px no-repeat,
+    radial-gradient(ellipse 57% 13% at 39% 42%, rgba(186, 250, 253, 0.78), transparent 90%),
+    radial-gradient(ellipse 64% 30% at 35% 48%, rgba(77, 165, 235, 0.29), rgba(70, 207, 232, 0.20) 45%, transparent 78%),
+    radial-gradient(ellipse 55% 20% at 57% 64%, rgba(112, 192, 255, 0.26), transparent 82%);
+}
+
+@media (max-width: 767px) {
+  html:is([data-theme="light"], [data-theme="light-blue"]) .heroClouds::before {
+    top: 15%;
+    width: 70%;
+    height: 23%;
+  }
+}
+
+html:is([data-theme="light"], [data-theme="light-blue"]) :global(.scene-host[data-reduced-motion="true"]) .heroClouds {
+  animation: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .heroClouds {
     animation: none;
@@ -91,7 +135,7 @@ html[data-theme="kosmik"] .heroBlackHoleCanvas :global(.orbit-medallion) {
   outline-offset: 2px;
 }
 
-/* Foreground Left Anchor: proportional upper-left breathing space on desktop + click fallthrough */
+/* Bottom-left foreground anchor with click fallthrough */
 .heroForeground {
   position: relative;
   z-index: 20;
@@ -105,12 +149,6 @@ html[data-theme="kosmik"] .heroBlackHoleCanvas :global(.orbit-medallion) {
   flex-direction: column;
   align-items: flex-start;
   justify-content: flex-end;
-}
-
-@media (min-width: 768px) {
-  .heroForeground {
-    padding: clamp(92px, 12vh, 130px) 32px clamp(68px, 11dvh, 114px);
-  }
 }
 
 .heroAnchorBox {
@@ -206,5 +244,12 @@ html[data-theme="kosmik"] .heroBlackHoleCanvas :global(.orbit-medallion) {
 
   .heroAnswerScroll {
     max-height: min(24dvh, 175px);
+  }
+}
+
+@media (max-width: 639px) {
+  .heroForeground {
+    /* Reserve space for the compact assistant above the mobile dock. */
+    padding-bottom: calc(109px + max(10px, env(safe-area-inset-bottom)));
   }
 }
