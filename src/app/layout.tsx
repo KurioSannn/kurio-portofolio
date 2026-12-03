@@ -18,11 +18,11 @@ const portfolioTitle = "Portofolio | Cleo Firman Ferdinand";
 const portfolioDescription =
   "Kumpulan karya pengembangan web, kecerdasan buatan, gim, desain antarmuka, dan ilustrasi oleh Cleo Firman Ferdinand.";
 const portfolioImage = {
-  url: "/images/portofolio-preview.png",
+  url: "/images/portofolio-preview-whatsapp-v2.jpg",
   width: 1917,
   height: 970,
   alt: "Tampilan beranda portofolio Cleo Firman Ferdinand",
-  type: "image/png",
+  type: "image/jpeg",
 };
 
 export const metadata: Metadata = {
