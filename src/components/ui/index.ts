@@ -7,3 +7,5 @@ export * from "./SoundToggle";
 export * from "./SceneOverlay";
 export * from "./ViewportBorders";
 export * from "./EventModal";
+export * from "./AsistenKurioMascot";
+export * from "./IntroPreloader";

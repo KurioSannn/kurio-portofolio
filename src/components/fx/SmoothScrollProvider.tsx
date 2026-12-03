@@ -17,6 +17,7 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
 
   useEffect(() => {
     if (typeof window === "undefined") return;
+    if (currentScene === "home") return;
     const osReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reducedMotion || osReduced) return;
 
@@ -48,7 +49,7 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
       window.cancelAnimationFrame(rafId);
       lenis.destroy();
     };
-  }, [reducedMotion]);
+  }, [reducedMotion, currentScene]);
 
   useEffect(() => {
     if (typeof window !== "undefined") {

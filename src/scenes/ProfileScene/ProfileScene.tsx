@@ -1,329 +1,313 @@
 "use client";
 
-import React, { useRef, useEffect, useState } from "react";
+import React, { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { Code, GameController, PaintBrush, Sparkle, Trophy } from "@phosphor-icons/react";
 import { SceneProps } from "@/types/scene";
-import {
-  SceneTitle,
-  FantasyFrame,
-  GameButton,
-  DecorativeDivider,
-  EventModal,
-} from "@/components/ui";
-import { profileAnimation } from "./animation";
-import { TechStack } from "@/components/ui/TechStack";
+import { EventModal } from "@/components/ui";
+import { StudioBento } from "@/components/ui/StudioBento";
+import { CREATOR_CONTACT, CV_PATH } from "@/data/creator";
+import { PROJECTS_DATA } from "@/data/projects";
 import styles from "./ProfileScene.module.css";
 
-export function ProfileScene({ isActive, onNavigate }: SceneProps) {
-  const containerRef = useRef<HTMLDivElement>(null);
+const PROFILE_CHANNELS = CREATOR_CONTACT.filter((channel) => channel.id !== "email-studio");
+const SHORT_CHANNEL_LABELS: Partial<Record<(typeof PROFILE_CHANNELS)[number]["id"], string>> = {
+  "email-cv": "Surel",
+  "instagram-studio": "IG Studio",
+};
+
+const FEATURED_WORKS = [
+  { slug: "genbi-hub", name: "GenBI-Hub", category: "Web & CMS", cover: "/images/projects/genbi-hub.svg" },
+  { slug: "clara", name: "CLARA", category: "AI Kontrak", cover: "/images/projects/clara.svg" },
+  { slug: "unmei", name: "Unmei", category: "Ilustrasi", cover: "/images/kurio/unmei.webp" },
+] as const;
+
+const ACHIEVEMENTS = [
+  {
+    title: "GenBI Bank Indonesia 2026",
+    detail: "Penerima Beasiswa & Arsitek GenBI-Hub CMS",
+  },
+  {
+    title: "GSA 2026 Top 100",
+    detail: "Google Student Ambassador Indonesia",
+  },
+  {
+    title: "Kepala Departemen Media Kreatif",
+    detail: "Veteran Robotika UPN \"Veteran\" Jawa Timur",
+  },
+  {
+    title: "CLARA, Best Innovation Product",
+    detail: "Hackathon ExplorAItion oleh Komdigi dan Ngalup.co",
+  },
+] as const;
+
+const DISCIPLINES = [
+  { title: "Gim Godot 4", sub: "RPG & Simulasi 3D", icon: GameController },
+  { title: "Web & AI", sub: "Next.js & Python", icon: Code },
+  { title: "UI/UX & Seni", sub: "Glass & Ilustrasi", icon: PaintBrush },
+] as const;
+
+export function ProfileScene({ onNavigate }: Pick<SceneProps, "onNavigate">) {
   const [modalOpen, setModalOpen] = useState(false);
 
-  useEffect(() => {
-    if (isActive && containerRef.current) {
-      profileAnimation.enter(containerRef.current);
-    }
-  }, [isActive]);
-
   return (
-    <div ref={containerRef} className={styles.container}>
-      <SceneTitle
-        align="left"
-        chapter="01 Profil Kreator"
-        title="Mengenal Kreator"
-        subtitle="Cleo Firman Ferdinand merancang gim, karakter, dan dunia visual tempat kode dan ilustrasi berpadu."
-      />
+    <div className="bento-shell">
+      <header className="bento-tile bento-strip-header">
+        <div className="bento-strip-title-group">
+          <h1>Mengenal Kurio Studio</h1>
+          <p className="hidden lg:inline">
+            Desain UI/UX, pengembangan web, AI, dan gim Godot 4.
+          </p>
+        </div>
+      </header>
 
-      <div className={styles.profileLayout}>
-        <div data-animate="profile-card" className={styles.portraitShell}>
-          <FantasyFrame glow={true} className={`${styles.portraitCard} p-6 sm:p-7 ios-surface-solid`}>
-            <div className="w-full flex items-center justify-between pb-3 border-b border-slate-900/[0.08]">
-              <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#0066cc]">
-                Kurio Studio
-              </span>
-              <span className="text-[11px] font-medium text-slate-500">
-                Indonesia
-              </span>
+      <div className={styles.bentoGrid}>
+        <div className={styles.leftCol}>
+          <article className="bento-tile bento-tile-accent p-3.5 flex flex-col gap-2.5">
+            <div>
+              <div className="flex items-center justify-between gap-2 pb-2 mb-2.5 border-b border-[var(--color-border-subtle)]">
+                <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--color-accent-interactive)]">
+                  Identitas &amp; Studio
+                </span>
+                <span className="text-[11px] font-medium text-[var(--color-text-muted)]">
+                  Magetan (63319) &amp; Surabaya
+                </span>
+              </div>
+
+              <div className="flex items-start gap-3.5">
+                <div className={styles.portraitMedia}>
+                  <Image
+                    src="/images/kurio/PORTO.webp"
+                    alt="Potret Cleo Firman Ferdinand"
+                    fill
+                    sizes="88px"
+                    className="object-contain object-center"
+                    loading="eager"
+                  />
+                </div>
+
+                <div className="min-w-0 flex-1">
+                  <span className={styles.sparkleTag}>Kurio</span>
+                  <h2 className="mt-1.5 text-[18px] font-bold leading-tight tracking-tight text-[var(--color-text-primary)]">
+                    Cleo Firman Ferdinand
+                  </h2>
+                  <p className="mt-1 text-[12px] font-semibold text-[var(--color-accent-interactive)] leading-snug">
+                    UI/UX Designer &amp; Web Developer, Godot 4 Game Dev &amp; AI Engineer
+                  </p>
+                </div>
+              </div>
+
+              <dl className={styles.profileFacts}>
+                <div>
+                  <dt>Pendidikan</dt>
+                  <dd>S-1 Informatika</dd>
+                  <dd>UPN &ldquo;Veteran&rdquo; Jawa Timur</dd>
+                  <dd>2024 - Sekarang</dd>
+                </div>
+                <div>
+                  <dt>Pengakuan</dt>
+                  <dd>GenBI Bank Indonesia 2026</dd>
+                  <dd>GSA 2026 Top 100</dd>
+                </div>
+              </dl>
             </div>
 
-            <div className="relative w-full max-w-[280px] h-[340px] my-5 rounded-[22px] overflow-hidden border border-slate-900/[0.08] shadow-[0_16px_36px_-12px_rgba(15,35,85,0.14)] group bg-slate-50">
-              <Image
-                src="/images/kurio/PORTO.webp"
-                alt="Potret Cleo Firman Ferdinand"
-                width={280}
-                height={320}
-                className="w-full h-full object-contain object-center"
-                loading="eager"
-              />
-
+            <div className={styles.quickChannels} role="group" aria-label="Kanal kontak">
+              {PROFILE_CHANNELS.map((channel) => (
+                <a
+                  key={channel.id}
+                  href={channel.url}
+                  target={channel.url.startsWith("https:") ? "_blank" : undefined}
+                  rel="noopener noreferrer"
+                  className={styles.contactChip}
+                  title={channel.label + ": " + channel.value}
+                >
+                  {SHORT_CHANNEL_LABELS[channel.id] ?? channel.label}
+                </a>
+              ))}
             </div>
 
-            <h3 className="text-h2 font-display text-[#0b1220]">
-              Cleo Firman Ferdinand
-            </h3>
-            <p className="text-small font-semibold text-[#0066cc] mt-1">
-              Pengembang Gim dan Ilustrator
-            </p>
-
-            <div className="w-full mt-5 pt-4 border-t border-slate-900/[0.08] space-y-2.5 text-small text-left">
-              <div className="flex justify-between items-center">
-                <span className="text-slate-500">Studio</span>
-                <span className="text-[#0b1220] font-semibold">Kurio Studio</span>
-              </div>
-              <div className="flex justify-between items-center">
-                <span className="text-slate-500">Fokus</span>
-                <span className="text-[#0b1220] font-semibold">Gim dan Seni Visual</span>
-              </div>
-              <div className="flex justify-between items-center">
-                <span className="text-slate-500">Proyek Aktif</span>
-                <span className="text-[#0066cc] font-semibold">Destiny Realms</span>
-              </div>
-              <div className="flex justify-between items-center">
-                <span className="text-slate-500">Lokasi</span>
-                <span className="text-slate-700 font-medium">Indonesia</span>
-              </div>
-            </div>
-
-            <div className="w-full grid grid-cols-3 gap-2 mt-5 pt-4 border-t border-slate-900/[0.08]">
-              <a
-                href="https://www.instagram.com/kurio_sannn?igsh=bjh5c2Z0NGV0bzRs"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="py-2 px-2 rounded-xl bg-slate-100/90 hover:bg-[#0066cc]/10 border border-slate-900/[0.07] hover:border-[#0066cc]/30 text-xs font-semibold text-slate-700 hover:text-[#0066cc] text-center transition-colors"
-                title="Instagram @kurio_sannn"
-              >
-                Instagram
+            <div className="flex flex-wrap items-center gap-2">
+              <a href={CV_PATH} download className="bento-chip-btn bento-chip-btn-primary">
+                Unduh CV
               </a>
-              <a
-                href="https://wa.me/6285646458409"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="py-2 px-2 rounded-xl bg-slate-100/90 hover:bg-[#0066cc]/10 border border-slate-900/[0.07] hover:border-[#0066cc]/30 text-xs font-semibold text-slate-700 hover:text-[#0066cc] text-center transition-colors"
-                title="WhatsApp Langsung"
-              >
-                WhatsApp
-              </a>
-              <a
-                href="mailto:cleopasker@gmail.com"
-                className="py-2 px-2 rounded-xl bg-slate-100/90 hover:bg-[#0066cc]/10 border border-slate-900/[0.07] hover:border-[#0066cc]/30 text-xs font-semibold text-slate-700 hover:text-[#0066cc] text-center transition-colors"
-                title="Kirim Surel"
-              >
-                Email
-              </a>
-            </div>
-
-            <div className="w-full space-y-2.5 mt-5">
-              <GameButton
-                variant="primary"
-                size="md"
-                className="w-full"
-                onClick={() => setModalOpen(true)}
-                rightIcon={<span>→</span>}
-              >
+              <button type="button" onClick={() => setModalOpen(true)} className="bento-chip-btn">
                 Alur Komisi
-              </GameButton>
-
-              <GameButton
-                variant="secondary"
-                size="md"
-                className="w-full"
-                onClick={() => onNavigate?.("works")}
-              >
-                Jelajahi Semua Karya
-              </GameButton>
+              </button>
             </div>
-          </FantasyFrame>
+          </article>
+
+          <article className="bento-tile p-3.5 space-y-2.5">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--color-accent-interactive)]">
+                Disiplin &amp; Pintasan
+              </span>
+              <span className="text-[11px] text-[var(--color-text-muted)]">3 Pilar Aktif</span>
+            </div>
+
+            <div className={styles.disciplinesGrid}>
+              {DISCIPLINES.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <div
+                    key={item.title}
+                    className="p-2 rounded-[13px] bg-[var(--color-bg-subpanel)] border border-[var(--color-border-subtle)]"
+                  >
+                    <Icon size={16} className="text-[var(--color-accent-interactive)] mb-1" aria-hidden="true" />
+                    <strong className="block text-[11.5px] font-semibold text-[var(--color-text-primary)] leading-tight">
+                      {item.title}
+                    </strong>
+                    <span className="block text-[10px] text-[var(--color-text-muted)] leading-tight mt-0.5">
+                      {item.sub}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className={styles.statsGrid}>
+              <button
+                type="button"
+                onClick={() => onNavigate?.("works")}
+                className="p-2 rounded-[13px] bg-[var(--color-google-blue-tint)] border border-[var(--color-google-blue-border)] hover:border-[var(--color-accent-interactive)] text-left cursor-pointer transition-colors"
+              >
+                <strong className="block text-[15px] font-bold text-[var(--color-accent-interactive)] leading-none">
+                  {PROJECTS_DATA.length}
+                </strong>
+                <span className="block text-[10.5px] font-semibold text-[var(--color-text-primary)] mt-1">
+                  Karya →
+                </span>
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigate?.("journey")}
+                className="p-2 rounded-[13px] bg-[var(--color-bg-subpanel)] border border-[var(--color-border-subtle)] hover:border-[var(--color-border-bold)] text-left cursor-pointer transition-colors"
+              >
+                <strong className="block text-[15px] font-bold text-[var(--color-text-primary)] leading-none">
+                  6
+                </strong>
+                <span className="block text-[10.5px] font-semibold text-[var(--color-text-secondary)] mt-1">
+                  Babak →
+                </span>
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigate?.("contact")}
+                className="p-2 rounded-[13px] bg-[var(--color-bg-subpanel)] border border-[var(--color-border-subtle)] hover:border-[var(--color-border-bold)] text-left cursor-pointer transition-colors"
+              >
+                <strong className="block text-[15px] font-bold text-[var(--color-text-primary)] leading-none">
+                  24j
+                </strong>
+                <span className="block text-[10.5px] font-semibold text-[var(--color-text-secondary)] mt-1">
+                  Hubungi →
+                </span>
+              </button>
+            </div>
+          </article>
         </div>
 
-        <div className={styles.detailsPanel}>
-          <FantasyFrame className="p-6 sm:p-8 ios-surface-solid"><div className="studio-section-heading"><div><span className="studio-eyebrow">Perangkat kreatif</span><h3>Dari ide menjadi pengalaman.</h3></div></div><TechStack compact /></FantasyFrame>
-          <div data-animate="profile-card">
-            <FantasyFrame className="p-6 sm:p-8 ios-surface-solid">
-              <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#0066cc]">
-                  Latar Belakang
-                </span>
-                <span className="text-xs font-medium text-slate-500">Arahan Kreatif</span>
+        <div className={styles.rightCol}>
+          <div className={styles.rightUpperSplit}>
+            <article className="bento-tile p-3.5 flex flex-col gap-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+                <h2 className="studio-eyebrow">
+                  <Sparkle size={14} weight="fill" aria-hidden="true" /> Filosofi Karya
+                </h2>
+                <span className="text-[11px] font-medium text-[var(--color-text-muted)]">Rekayasa &amp; Seni</span>
               </div>
 
-              <h4 className="text-h2 font-display text-[#0b1220] mb-3">
-                &ldquo;Membangun dunia yang bisa dijelajahi&rdquo;
-              </h4>
-
-              <p className="text-body text-slate-600 leading-relaxed mb-4">
-                Saya <strong className="text-[#0b1220]">Cleo Firman Ferdinand (Kurio)</strong>. Saya menggabungkan pengembangan gim, ilustrasi karakter, dan desain visual untuk membangun pengalaman yang punya cerita dan karakter yang kuat.
+              <p className="text-[17px] font-bold leading-snug tracking-tight text-[var(--color-text-primary)]">
+                &ldquo;Menyatukan rekayasa perangkat lunak, kecerdasan buatan, dan rasa seni visual&rdquo;
               </p>
 
-              <p className="text-body text-slate-600 leading-relaxed">
-                <em>Destiny Realms</em> adalah salah satu proyek gim yang saya kembangkan di Godot. Di luar gim, saya juga memproduksi ilustrasi karakter anime, identitas visual merek, dan karya desain komersial.
+              <p className="text-[12.5px] text-[var(--color-text-secondary)] leading-relaxed">
+                Mengembangkan <em>ARCANA</em> dan <em>E-Library &amp; LMS</em> di BUMN PTPN I Regional 5.
+                Pengalaman lainnya mencakup dukungan IT di PT Mijiale Sukses Indonesia serta pengembangan <em>Kurio Studio</em> dan gim <em>Dear, Tomorrow.</em>
               </p>
 
-              <div className="mt-5 pt-4 border-t border-slate-900/[0.08] flex flex-wrap gap-2">
-                {[
-                  "Desain Karakter",
-                  "Pengembangan Gim",
-                  "Identitas Merek",
-                  "Visual Utama Anime",
-                  "Desain Komersial",
-                ].map((tag) => (
-                  <span key={tag} className={styles.sparkleTag}>
-                    {tag}
-                  </span>
+              <ul className={styles.featuredWorks} aria-label="Karya pilihan">
+                {FEATURED_WORKS.map((work) => (
+                  <li key={work.slug}>
+                    <Link href={"/works/" + work.slug} className={styles.featuredWork}>
+                      <div className={styles.featuredMedia}>
+                        <Image
+                          src={work.cover}
+                          alt=""
+                          fill
+                          sizes="(max-width: 1023px) 32vw, 125px"
+                          unoptimized={work.cover.endsWith(".svg")}
+                          className="object-cover"
+                        />
+                      </div>
+                      <div className={styles.featuredCaption}>
+                        <strong>{work.name}</strong>
+                        <span>{work.category}</span>
+                      </div>
+                    </Link>
+                  </li>
                 ))}
+              </ul>
+            </article>
+
+            <article className="bento-tile p-3.5 flex flex-col gap-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+                <h2 className="studio-eyebrow">
+                  <Trophy size={14} weight="fill" aria-hidden="true" /> Sorotan &amp; Pencapaian
+                </h2>
+                <span className="text-[11px] font-medium text-[var(--color-text-muted)]">2026</span>
               </div>
-            </FantasyFrame>
+
+              <ul className={styles.achievementsList}>
+                {ACHIEVEMENTS.map((item) => (
+                  <li key={item.title} className={styles.achievement}>
+                    <strong className="block text-[12px] font-semibold text-[var(--color-text-primary)] leading-tight">
+                      {item.title}
+                    </strong>
+                    <span className="block text-[11px] text-[var(--color-text-secondary)] leading-tight mt-0.5">
+                      {item.detail}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </article>
           </div>
 
-          <div data-animate="profile-card">
-            <FantasyFrame className="p-6 sm:p-8 ios-surface-solid">
-              <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
-                <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#0066cc]">
-                  Keahlian Utama
-                </span>
-                <span className="text-xs font-medium text-slate-500">3 Pilar</span>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div className="p-4 rounded-[18px] bg-[#f8fbff] border border-slate-900/[0.07] hover:border-[#0066cc]/30 transition-colors">
-                  <h5 className="text-small font-semibold text-[#0066cc] mb-2.5">
-                    Ilustrasi
-                  </h5>
-                  <ul className="text-small text-slate-600 space-y-1.5 leading-relaxed">
-                    <li>Ilustrasi Karakter Penuh</li>
-                    <li>Pose Dinamis dan Anatomi</li>
-                    <li>Pencahayaan Dramatis</li>
-                    <li>Gaya Anime Ekspresif</li>
-                  </ul>
-                </div>
-
-                <div className="p-4 rounded-[18px] bg-[#f8fbff] border border-slate-900/[0.07] hover:border-[#0066cc]/30 transition-colors">
-                  <h5 className="text-small font-semibold text-[#0066cc] mb-2.5">
-                    Desain Grafis
-                  </h5>
-                  <ul className="text-small text-slate-600 space-y-1.5 leading-relaxed">
-                    <li>Identitas Merek dan Logo</li>
-                    <li>Poster Acara dan Spanduk</li>
-                    <li>Komposisi Tipografi</li>
-                    <li>Aset Produk Kreatif</li>
-                  </ul>
-                </div>
-
-                <div className="p-4 rounded-[18px] bg-[#f8fbff] border border-slate-900/[0.07] hover:border-[#0066cc]/30 transition-colors">
-                  <h5 className="text-small font-semibold text-[#0066cc] mb-2.5">
-                    Perangkat Digital
-                  </h5>
-                  <ul className="text-small text-slate-600 space-y-1.5 leading-relaxed">
-                    <li>Ibis Paint X</li>
-                    <li>Clip Studio Paint</li>
-                    <li>Adobe Photoshop</li>
-                    <li>Godot 4 dan GDScript</li>
-                  </ul>
-                </div>
-              </div>
-            </FantasyFrame>
-          </div>
-
-          <div data-animate="profile-card">
-            <FantasyFrame className="p-6 sm:p-8 ios-surface-solid">
-              <div className="flex items-center justify-between gap-2 mb-5">
-                <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#0066cc]">
-                  Karya Pilihan
-                </span>
-                <button
-                  type="button"
-                  onClick={() => onNavigate?.("works")}
-                  className="text-xs font-semibold text-[#0066cc] hover:text-[#0b1220] transition-colors cursor-pointer"
-                >
-                  Buka Karya →
-                </button>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <button
-                  type="button"
-                  onClick={() => onNavigate?.("works")}
-                  className="group text-left rounded-[18px] overflow-hidden border border-slate-900/[0.08] hover:border-[#0066cc]/35 transition-all cursor-pointer bg-white"
-                >
-                  <div className="h-44 overflow-hidden bg-slate-100">
-                    <Image
-                      src="/images/kurio/takashi.webp"
-                      alt="Karya karakter Takashi"
-                      width={380}
-                      height={180}
-                      className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                    />
-                  </div>
-                  <div className="p-3.5">
-                    <div className="text-[11px] text-[#0066cc] font-semibold uppercase tracking-wide">
-                      Seni Karakter
-                    </div>
-                    <div className="text-small font-semibold text-[#0b1220] mt-0.5">
-                      Takashi
-                    </div>
-                  </div>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => onNavigate?.("works")}
-                  className="group text-left rounded-[18px] overflow-hidden border border-slate-900/[0.08] hover:border-[#0066cc]/35 transition-all cursor-pointer bg-white"
-                >
-                  <div className="h-44 overflow-hidden bg-slate-100">
-                    <Image
-                      src="/images/kurio/unmei.webp"
-                      alt="Ilustrasi penuh Unmei"
-                      width={380}
-                      height={180}
-                      className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                    />
-                  </div>
-                  <div className="p-3.5">
-                    <div className="text-[11px] text-[#0066cc] font-semibold uppercase tracking-wide">
-                      Ilustrasi Penuh
-                    </div>
-                    <div className="text-small font-semibold text-[#0b1220] mt-0.5">
-                      Unmei
-                    </div>
-                  </div>
-                </button>
-              </div>
-            </FantasyFrame>
-          </div>
+          <StudioBento ctaLabel="Buka Karya" ctaScene="works" onNavigate={onNavigate} />
         </div>
       </div>
-
-      <DecorativeDivider size="lg" className="mt-10" />
 
       <EventModal
         isOpen={modalOpen}
         onClose={() => setModalOpen(false)}
-        category="Panduan Komisi"
-        title="Ketentuan dan Alur Komisi"
+        category="Panduan Komisi & Kolaborasi"
+        title="Ketentuan dan Alur Kolaborasi"
         subtitle="Cleo Firman Ferdinand (Kurio) Studio"
         confirmText="Hubungi melalui WhatsApp"
         onConfirm={() => {
-          window.open("https://wa.me/6285646458409", "_blank");
+          window.open("https://wa.me/6285646458409", "_blank", "noopener,noreferrer");
           setModalOpen(false);
         }}
       >
-        <div className="space-y-4 text-small text-slate-600 leading-relaxed">
-          <div className="p-4 rounded-[18px] bg-[#f8fbff] border border-slate-900/[0.08]">
-            <h5 className="font-semibold text-[#0066cc] text-small mb-2">
+        <div className="space-y-4 text-small text-[var(--color-text-secondary)] leading-relaxed">
+          <div className="p-4 rounded-[18px] bg-[var(--color-bg-subpanel)] border border-[var(--color-border-subtle)]">
+            <h5 className="font-semibold text-[var(--color-accent-interactive)] text-small mb-2">
               Tahapan Produksi
             </h5>
-            <ol className="list-decimal list-inside space-y-1.5 text-small text-[#0b1220]">
-              <li><strong>Arahan dan Konsep:</strong> Penyerahan referensi karakter, pose, dan suasana.</li>
-              <li><strong>Sketsa Kasar:</strong> 1 sampai 2 opsi sketsa untuk validasi komposisi.</li>
-              <li><strong>Garis dan Warna Dasar:</strong> Pengecekan palet warna sebelum penyelesaian akhir.</li>
-              <li><strong>Penyelesaian Akhir:</strong> Penyerahan berkas resolusi tinggi (PNG, JPG, PSD).</li>
+            <ol className="list-decimal list-inside space-y-1.5 text-small text-[var(--color-text-primary)]">
+              <li><strong>Arahan dan Konsep:</strong> Penyerahan referensi, kebutuhan teknis, dan tujuan proyek.</li>
+              <li><strong>Sketsa atau Purwarupa:</strong> Validasi komposisi visual maupun arsitektur alur pengguna.</li>
+              <li><strong>Implementasi &amp; Iterasi:</strong> Pembangunan kode produksi atau pewarnaan detail berlapis.</li>
+              <li><strong>Serah Terima Akhir:</strong> Penyerahan repositori teruji atau berkas desain resolusi tinggi.</li>
             </ol>
           </div>
 
           <div>
-            <h5 className="font-semibold text-[#0b1220] text-small mb-1">
+            <h5 className="font-semibold text-[var(--color-text-primary)] text-small mb-1">
               Saluran Kontak Langsung
             </h5>
             <p>
-              Hubungi langsung melalui <strong className="text-[#0b1220]">WhatsApp (+62 856-4645-8409)</strong> atau kirim pesan ke <strong className="text-[#0b1220]">Instagram @kurio_sannn</strong> untuk mengecek ketersediaan slot.
+              Hubungi langsung melalui <strong className="text-[var(--color-text-primary)]">WhatsApp (+62 856-4645-8409)</strong>, lihat kode sumber di <strong className="text-[var(--color-text-primary)]">GitHub @KurioSannn</strong>, atau kirim pesan ke <strong className="text-[var(--color-text-primary)]">Instagram @kurio_sannn</strong>.
             </p>
           </div>
         </div>
