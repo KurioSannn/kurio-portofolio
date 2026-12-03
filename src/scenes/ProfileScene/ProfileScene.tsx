@@ -233,6 +233,7 @@ export function ProfileScene({ onNavigate }: Pick<SceneProps, "onNavigate">) {
                           alt=""
                           fill
                           sizes="(max-width: 1023px) 32vw, 125px"
+                          loading="eager"
                           unoptimized={work.cover.endsWith(".svg")}
                           className="object-cover"
                         />

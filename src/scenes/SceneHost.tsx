@@ -78,6 +78,20 @@ const VALID_SCENES: readonly SceneId[] = [
   "contact",
 ];
 
+const SCENE_PREFETCH = {
+  profile: () => import("./ProfileScene/ProfileScene"),
+  journey: () => import("./JourneyScene/JourneyScene"),
+  works: () => import("./WorksScene/WorksScene"),
+  gallery: () => import("./GalleryScene/GalleryScene"),
+  contact: () => import("./ContactScene/ContactScene"),
+};
+const prefetchedScenes = new Set<SceneId>();
+function prefetchScene(scene: SceneId) {
+  if (scene === "home" || prefetchedScenes.has(scene)) return;
+  prefetchedScenes.add(scene);
+  void SCENE_PREFETCH[scene]().catch(() => prefetchedScenes.delete(scene));
+}
+
 function isValidScene(id: string | null | undefined): id is SceneId {
   return typeof id === "string" && (VALID_SCENES as readonly string[]).includes(id);
 }
@@ -103,6 +117,7 @@ export function SceneHost() {
   const [quickTravelOpen, setQuickTravelOpen] = useState(false);
   const [showIntro, setShowIntro] = useState(() => !introCompletedThisLoad);
   const [heroReady, setHeroReady] = useState(false);
+  const [sceneLocationReady, setSceneLocationReady] = useState(false);
 
   const handleBlackHoleReady = useCallback(() => {
     setHeroReady(true);
@@ -178,9 +193,12 @@ export function SceneHost() {
       if (target) selectScene(target, false);
     };
 
+    const readyFrame = requestAnimationFrame(() => setSceneLocationReady(true));
+
     window.addEventListener("popstate", handleLocationChange);
     window.addEventListener("hashchange", handleLocationChange);
     return () => {
+      cancelAnimationFrame(readyFrame);
       window.removeEventListener("popstate", handleLocationChange);
       window.removeEventListener("hashchange", handleLocationChange);
     };
@@ -192,6 +210,7 @@ export function SceneHost() {
         <SceneNav
           currentScene={currentScene}
           onSelectScene={selectScene}
+          onIntentScene={prefetchScene}
           onOpenQuickTravel={() => setQuickTravelOpen(true)}
         />
 
@@ -210,6 +229,7 @@ export function SceneHost() {
                 status="active"
                 onNavigate={selectScene}
                 onBlackHoleReady={handleBlackHoleReady}
+                load3D={sceneLocationReady}
               />
             )}
             {currentScene === "profile" && <ProfileScene onNavigate={selectScene} />}

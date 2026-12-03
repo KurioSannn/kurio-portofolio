@@ -18,6 +18,7 @@ import { ThemeSwitcher } from "@/components/ui/ThemeSwitcher";
 export interface SceneNavProps {
   currentScene: SceneId;
   onSelectScene: (scene: SceneId) => void;
+  onIntentScene?: (scene: SceneId) => void;
   onOpenQuickTravel: () => void;
   className?: string;
 }
@@ -46,6 +47,7 @@ function renderSceneIcon(id: SceneId, active: boolean) {
 export function SceneNav({
   currentScene,
   onSelectScene,
+  onIntentScene,
   onOpenQuickTravel,
   className = "",
 }: SceneNavProps) {
@@ -106,6 +108,9 @@ export function SceneNav({
                     aria-controls={`scene-${id}`}
                     tabIndex={active ? 0 : -1}
                     onClick={() => onSelectScene(id)}
+                    onPointerEnter={() => onIntentScene?.(id)}
+                    onPointerDown={() => onIntentScene?.(id)}
+                    onFocus={() => onIntentScene?.(id)}
                     onKeyDown={(event) => keyboard(event, index)}
                   >
                     {SCENE_METADATA[id].label}
@@ -143,6 +148,9 @@ export function SceneNav({
                 aria-label={SCENE_METADATA[id].label}
                 aria-current={active ? "page" : undefined}
                 onClick={() => onSelectScene(id)}
+                onPointerEnter={() => onIntentScene?.(id)}
+                onPointerDown={() => onIntentScene?.(id)}
+                onFocus={() => onIntentScene?.(id)}
                 className="ios-mobile-tab"
               >
                 <span className="ios-mobile-tab-icon">{renderSceneIcon(id, active)}</span>

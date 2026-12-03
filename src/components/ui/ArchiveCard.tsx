@@ -11,6 +11,7 @@ export interface ArchiveCardProps {
   href?: string;
   coverUrl?: string;
   featured?: boolean;
+  eager?: boolean;
   wideLayout?: boolean;
   onSelect?: () => void;
   className?: string;
@@ -25,6 +26,7 @@ export function ArchiveCard({
   href,
   coverUrl,
   featured = false,
+  eager = false,
   wideLayout = false,
   onSelect,
   className = "",
@@ -51,7 +53,7 @@ export function ArchiveCard({
             alt=""
             fill
             sizes={wideLayout ? "(max-width: 768px) 100vw, 480px" : "(max-width: 768px) 100vw, 380px"}
-            loading={featured ? "eager" : "lazy"}
+            loading={eager ? "eager" : "lazy"}
             unoptimized
             className="object-contain transition-transform duration-500 ease-out group-hover:scale-[1.02]"
           />

@@ -2,14 +2,32 @@
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { ArrowRight, ArrowUpRight, Sparkle, X } from "@phosphor-icons/react";
 import { SceneProps } from "@/types/scene";
-import { KurioBlackHole3D, type OrbitTechSelection } from "@/components/three/KurioBlackHole3D";
+import type { OrbitTechSelection } from "@/components/three/KurioBlackHole3D";
+import { KURIO_K_SVG_PATH } from "@/lib/kurioMark";
 import { getProjectBySlug } from "@/data/projects";
 import { getProjectDestination } from "@/lib/projectLinks";
 import { buildAssistantReply, type AssistantAction } from "@/lib/kurioAssistant";
 import { useExperienceStore, useHydratedStore } from "@/stores";
 import styles from "./HomeScene.module.css";
+
+function HeroPlaceholder() {
+  return (
+    <div className={styles.heroBlackHolePlaceholder} aria-hidden="true">
+      <svg viewBox="-2 -2 90 97"><path d={KURIO_K_SVG_PATH} fill="currentColor" /></svg>
+    </div>
+  );
+}
+
+const KurioBlackHole3D = dynamic(
+  () => import("@/components/three/KurioBlackHole3D").then((module) => module.KurioBlackHole3D),
+  {
+    ssr: false,
+    loading: HeroPlaceholder,
+  }
+);
 
 interface HeroAnswerState {
   question: string;
@@ -207,9 +225,10 @@ function HeroPromptBar({
 
 export interface HomeSceneProps extends SceneProps {
   onBlackHoleReady?: () => void;
+  load3D?: boolean;
 }
 
-export function HomeScene({ onNavigate, onBlackHoleReady }: HomeSceneProps) {
+export function HomeScene({ onNavigate, onBlackHoleReady, load3D = true }: HomeSceneProps) {
   const heroAnchorRef = useRef<HTMLDivElement>(null);
 
   const reducedMotion = useExperienceStore((s) => s.reducedMotion);
@@ -258,14 +277,14 @@ export function HomeScene({ onNavigate, onBlackHoleReady }: HomeSceneProps) {
       <div className={styles.heroClouds} aria-hidden="true" />
 
       {/* Full-Viewport 100vw x 100dvh 3D Black Hole + K Monogram + 16 Stack Dual Orbit */}
-      <KurioBlackHole3D
+      {load3D ? <KurioBlackHole3D
         theme={theme}
         reducedMotion={reducedMotion}
         className={styles.heroBlackHoleCanvas}
         onReady={onBlackHoleReady}
         onTechSelect={handleOrbitTechSelect}
         orbitExclusionRef={heroAnchorRef}
-      />
+      /> : <HeroPlaceholder />}
 
       {/* Foreground anchor for the headline, answers, and prompt */}
       <div className={styles.heroForeground}>

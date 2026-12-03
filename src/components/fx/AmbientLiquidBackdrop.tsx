@@ -1,24 +1,9 @@
 "use client";
 
-import React, { useEffect, useRef, useSyncExternalStore } from "react";
+import React, { useEffect, useRef } from "react";
 import { useReducedMotion } from "motion/react";
-import { MeshGradient } from "@paper-design/shaders-react";
 import { useExperienceStore, useHydratedStore } from "@/stores";
-import { getWebGLSupport } from "./webglSupport";
 
-const emptySubscribe = () => () => {};
-
-function useCanMountWebGLShader(): boolean {
-  return useSyncExternalStore(
-    emptySubscribe,
-    getWebGLSupport,
-    () => false
-  );
-}
-
-const SKY_CLOUD_COLORS = ["#FFFDF7", "#FEF3C7", "#FDE68A", "#F59E0B"];
-const LIGHT_BLUE_CLOUD_COLORS = ["#FFFFFF", "#F0F9FF", "#E0F2FE", "#BAE6FD"];
-const KOSMIK_CLOUD_COLORS = ["#000000", "#050b18", "#10285a", "#09152e"];
 const KOSMIK_STARS = ["248, 250, 252", "125, 211, 252", "254, 243, 199"];
 
 const LIGHT_SOLAR_BASE_GRADIENT =
@@ -30,7 +15,7 @@ const LIGHT_BLUE_BASE_GRADIENT =
 const LIGHT_COPY_MASK =
   "radial-gradient(ellipse 46% 35% at 18% 80%, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.76) 58%, #000 100%)";
 
-const CANVAS_FRAME_MS = 1000 / 36;
+const CANVAS_FRAME_MS = 1000 / 30;
 const BH_ORBIT_TILT = -0.14;
 
 function seededUnit(index: number, channel: number): number {
@@ -238,7 +223,7 @@ interface AtmosphericSpriteBank {
   kosmikGlint: HTMLCanvasElement;
 }
 
-let cachedSprites: AtmosphericSpriteBank | null = null;
+const cachedSprites: Partial<AtmosphericSpriteBank> = {};
 
 function createOffscreenCanvas(size: number): [HTMLCanvasElement, CanvasRenderingContext2D | null] {
   const c = document.createElement("canvas");
@@ -518,19 +503,15 @@ function bakeKosmikGlintSprite(): HTMLCanvasElement {
   return canvas;
 }
 
-function getAtmosphericSprites(): AtmosphericSpriteBank {
-  if (!cachedSprites) {
-    cachedSprites = {
-      jovianOuterSwirl: bakeJovianSwirlSprite(288, 2.8, 1.4, 14.5),
-      jovianInnerSwirl: bakeJovianSwirlSprite(256, -3.4, 4.9, 17.5),
-      jovianEddies: [bakeJovianEddyWisp(1.2), bakeJovianEddyWisp(3.8)],
-      snowPuffs: [bakeSnowPuffSprite(0), bakeSnowPuffSprite(1)],
-      iceCrystals: [bakeIceCrystalSprite(0), bakeIceCrystalSprite(1), bakeIceCrystalSprite(2)],
-      kosmikGlint: bakeKosmikGlintSprite(),
-    };
-  }
-  return cachedSprites;
-}
+// Bake only the active theme's sprites when they are first drawn.
+const atmosphericSprites: AtmosphericSpriteBank = {
+  get jovianOuterSwirl() { return cachedSprites.jovianOuterSwirl ??= bakeJovianSwirlSprite(288, 2.8, 1.4, 14.5); },
+  get jovianInnerSwirl() { return cachedSprites.jovianInnerSwirl ??= bakeJovianSwirlSprite(256, -3.4, 4.9, 17.5); },
+  get jovianEddies() { return cachedSprites.jovianEddies ??= [bakeJovianEddyWisp(1.2), bakeJovianEddyWisp(3.8)]; },
+  get snowPuffs() { return cachedSprites.snowPuffs ??= [bakeSnowPuffSprite(0), bakeSnowPuffSprite(1)]; },
+  get iceCrystals() { return cachedSprites.iceCrystals ??= [bakeIceCrystalSprite(0), bakeIceCrystalSprite(1), bakeIceCrystalSprite(2)]; },
+  get kosmikGlint() { return cachedSprites.kosmikGlint ??= bakeKosmikGlintSprite(); },
+};
 
 function isLightBlueTheme(mode: string): boolean {
   return mode === "light-blue";
@@ -542,10 +523,9 @@ function isLightBlueTheme(mode: string): boolean {
  * - light-blue: Langit putih-biru es terang + butiran putih salju & kristal es heksagonal yang mengitari Black Hole.
  * - kosmik: Langit malam penuh bintang edge-to-edge 100% viewport.
  */
-export function AmbientLiquidBackdrop() {
+export function AmbientLiquidBackdrop({ hero = false }: { hero?: boolean }) {
   const reducedMotion = useExperienceStore((s) => s.reducedMotion);
   const theme = useHydratedStore((s) => s.theme, "light");
-  const canRenderWebGL = useCanMountWebGLShader();
   const systemReduced = useReducedMotion();
   const isKosmik = theme === "kosmik";
   const isLightBlue = isLightBlueTheme(theme);
@@ -558,6 +538,7 @@ export function AmbientLiquidBackdrop() {
 
   useEffect(() => {
     const el = parallaxRef.current;
+    if (hero) return;
     if (minimal) {
       pointerTargetRef.current = { x: 0, y: 0 };
       pointerCurrentRef.current = { x: 0, y: 0 };
@@ -576,15 +557,16 @@ export function AmbientLiquidBackdrop() {
     return () => {
       window.removeEventListener("pointermove", onPointerMove);
     };
-  }, [minimal]);
+  }, [hero, minimal]);
 
   useEffect(() => {
+    if (hero) return;
     const canvas = twinkleCanvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const sprites = getAtmosphericSprites();
+    const sprites = atmosphericSprites;
     let width = window.innerWidth || 1440;
     let height = window.innerHeight || 900;
     let starCount = 0;
@@ -826,7 +808,7 @@ export function AmbientLiquidBackdrop() {
       window.removeEventListener("resize", resize);
       window.cancelAnimationFrame(rafId);
     };
-  }, [isKosmik, isLightBlue, minimal]);
+  }, [hero, isKosmik, isLightBlue, minimal]);
 
   const resolveKosmikStarColor = (tone: StarPoint["tone"]) => {
     if (tone === "warm") return "#fde68a";
@@ -834,11 +816,6 @@ export function AmbientLiquidBackdrop() {
     return "#f8fafc";
   };
 
-  const meshColors = isKosmik
-    ? KOSMIK_CLOUD_COLORS
-    : isLightBlue
-      ? LIGHT_BLUE_CLOUD_COLORS
-      : SKY_CLOUD_COLORS;
 
   return (
     <div
@@ -853,25 +830,6 @@ export function AmbientLiquidBackdrop() {
       }}
       aria-hidden="true"
     >
-      {canRenderWebGL && (
-        <MeshGradient
-          colors={meshColors}
-          speed={minimal ? 0 : 0.22}
-          distortion={isKosmik ? 0.68 : isLightBlue ? 0.62 : 0.68}
-          swirl={isKosmik ? 0.22 : 0.28}
-          grainMixer={isKosmik ? 0.015 : isLightBlue ? 0.008 : 0.016}
-          grainOverlay={isKosmik ? 0.01 : isLightBlue ? 0.008 : 0.014}
-          minPixelRatio={0.75}
-          maxPixelCount={1280 * 720}
-          style={{
-            position: "absolute",
-            inset: 0,
-            width: "100%",
-            height: "100%",
-            opacity: isKosmik ? 0.88 : isLightBlue ? 0.78 : 0.7,
-          }}
-        />
-      )}
 
       <div ref={parallaxRef} className="ios-ambient-parallax">
         <div className="ios-ambient-aurora" />
@@ -975,6 +933,7 @@ export function AmbientLiquidBackdrop() {
 
       <div className="ios-ambient-softfade" />
 
+      {!hero && (
       <canvas
         ref={twinkleCanvasRef}
         style={{
@@ -987,6 +946,7 @@ export function AmbientLiquidBackdrop() {
           maskImage: isKosmik ? "none" : LIGHT_COPY_MASK,
         }}
       />
+      )}
     </div>
   );
 }

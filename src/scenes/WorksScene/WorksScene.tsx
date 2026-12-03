@@ -78,7 +78,7 @@ export function WorksScene() {
       </div>
 
       <div className={styles.worksGrid}>
-        {filteredProjects.map((proj) => {
+        {filteredProjects.map((proj, index) => {
           const isFeaturedWide = proj.slug === "destiny-realms" && activeTab === "ALL";
           return (
             <div
@@ -92,6 +92,7 @@ export function WorksScene() {
                 description={proj.overview}
                 technologies={proj.technologies}
                 featured={proj.featured}
+                eager={index < 2}
                 wideLayout={isFeaturedWide}
                 coverUrl={proj.coverImage}
                 href={getProjectDestination(proj.slug).href}

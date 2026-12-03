@@ -3,7 +3,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { useReducedMotion } from "motion/react";
-import { getWebGLSupport } from "@/components/fx/webglSupport";
 import { triggerFrostEdge } from "@/lib/frostEdge";
 import { triggerPageShake } from "@/lib/shakeEffect";
 import { createKurioKExtrudeGeometry } from "./kurioKShape";
@@ -471,11 +470,40 @@ const DUST_FRAGMENT_SHADER = /* glsl */ `
   }
 `;
 
+const FRACTURE_SHADER = /* glsl */ `
+  uniform float uFracture;
+  uniform float uCrackGrowth;
+  varying vec2 vCrackCoord;
+
+  float iceFracture(vec2 p) {
+    p -= vec2(0.13, -0.07);
+    float radius = length(p);
+    float angle = atan(p.y, p.x);
+    float jag = sin(radius * 33.0 + angle * 2.0) * 0.12 + sin(radius * 69.0) * 0.035;
+    float spoke = abs(sin(angle * 3.5 + jag)) * max(radius, 0.03);
+    float split = abs(sin(angle * 6.5 - radius * 4.0 + jag * 1.7)) * max(radius, 0.03);
+    float line = 1.0 - smoothstep(0.002, 0.008, spoke);
+    float branch = (1.0 - smoothstep(0.001, 0.0045, split)) * smoothstep(0.22, 0.40, radius) * 0.7;
+    float reveal = 1.0 - smoothstep(uCrackGrowth * 1.6 - 0.10, uCrackGrowth * 1.6, radius);
+    return max(line, branch) * reveal;
+  }
+
+  vec3 fracturedGlass(vec3 color) {
+    if (uFracture <= 0.001) return color;
+    float darkEdge = iceFracture(vCrackCoord + vec2(0.008, -0.006));
+    float brightEdge = iceFracture(vCrackCoord);
+    color = mix(color, color * 0.24, darkEdge * uFracture * 0.8);
+    return mix(color, vec3(0.80, 0.97, 1.0), brightEdge * uFracture);
+  }
+`;
+
 const HORIZON_VERTEX_SHADER = /* glsl */ `
+  varying vec2 vCrackCoord;
   varying vec3 vNormal;
   varying vec3 vViewDir;
 
   void main() {
+    vCrackCoord = position.xy;
     vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
     vNormal = normalMatrix * normal;
     vViewDir = -mvPos.xyz;
@@ -484,6 +512,7 @@ const HORIZON_VERTEX_SHADER = /* glsl */ `
 `;
 
 const HORIZON_FRAGMENT_SHADER = /* glsl */ `
+  ${FRACTURE_SHADER}
   ${SOLAR_PALETTE}
   ${AZURE_PALETTE}
   uniform vec3 uThemeWeights;
@@ -510,7 +539,7 @@ const HORIZON_FRAGMENT_SHADER = /* glsl */ `
     warm = mix(warm, warmTint, shoulder * (0.12 + highlightSide * 0.20) + rim * (0.30 + uBurst * 0.20));
     blue = mix(blue, blueTint, shoulder * (0.23 + highlightSide * 0.17) + rim * (0.21 + uBurst * 0.23));
 
-    gl_FragColor = vec4(warm * uThemeWeights.x + blue * uThemeWeights.y, 1.0);
+    gl_FragColor = vec4(fracturedGlass(warm * uThemeWeights.x + blue * uThemeWeights.y), 1.0);
   }
 `;
 
@@ -542,11 +571,13 @@ const K_AURA_FRAGMENT_SHADER = /* glsl */ `
 `;
 
 const K_VERTEX_SHADER = /* glsl */ `
+  varying vec2 vCrackCoord;
   varying vec3 vNormal;
   varying vec3 vViewDir;
   varying float vGradCoord;
   varying float vFaceWeight;
   void main() {
+    vCrackCoord = position.xy;
     vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
     vNormal = normalize(normalMatrix * normal);
     vViewDir = normalize(-mvPos.xyz);
@@ -557,6 +588,7 @@ const K_VERTEX_SHADER = /* glsl */ `
 `;
 
 const K_FRAGMENT_SHADER = /* glsl */ `
+  ${FRACTURE_SHADER}
   ${SOLAR_PALETTE}
   ${AZURE_PALETTE}
   uniform vec3 uThemeWeights;
@@ -601,22 +633,22 @@ const K_FRAGMENT_SHADER = /* glsl */ `
     vec3 brightBlue = vec3(37.0, 99.0, 235.0) / 255.0;
     vec3 electricBlue = vec3(14.0, 165.0, 233.0) / 255.0;
     vec3 skyCyan = vec3(56.0, 189.0, 248.0) / 255.0;
-    vec3 iceBlue = vec3(186.0, 230.0, 253.0) / 255.0;
+    vec3 iceBlue = vec3(92.0, 193.0, 248.0) / 255.0;
     vec3 blueFace = mix(cobalt, brightBlue, smoothstep(0.04, 0.33, vGradCoord));
     blueFace = mix(blueFace, electricBlue, smoothstep(0.27, 0.61, vGradCoord));
     blueFace = mix(blueFace, skyCyan, smoothstep(0.51, 0.79, vGradCoord));
-    blueFace = mix(blueFace, iceBlue, smoothstep(0.74, 1.0, vGradCoord));
+    blueFace = mix(blueFace, iceBlue, smoothstep(0.74, 1.0, vGradCoord) * 0.68);
 
     vec3 bevelLow = vec3(30.0, 64.0, 175.0) / 255.0;
     vec3 bevelHigh = vec3(2.0, 132.0, 199.0) / 255.0;
     vec3 blueBevel = mix(bevelLow, bevelHigh, smoothstep(0.05, 0.92, vGradCoord));
     vec3 blueColor = mix(blueBevel, blueFace, vFaceWeight) * (0.89 + keyDiff * 0.17 + fillDiff * 0.07);
-    float iceGlint = clamp(specular * 0.86 + fresnel * (0.16 + vGradCoord * 0.13) + burstLight * 0.45, 0.0, 0.94);
+    float iceGlint = clamp(specular * 0.42 + fresnel * (0.10 + vGradCoord * 0.08) + burstLight * 0.22, 0.0, 0.48);
     blueColor = mix(blueColor, AZURE_WHITE, iceGlint);
 
     vec3 kosmikColor = kosmikGrad * faceLight + vec3(0.92, 0.98, 1.0) * (fresnel * 0.72 + specular)
                      + vec3(0.82, 0.97, 1.0) * burstLight;
-    gl_FragColor = vec4(lightColor * uThemeWeights.x + blueColor * uThemeWeights.y + kosmikColor * uThemeWeights.z, 1.0);
+    gl_FragColor = vec4(fracturedGlass(lightColor * uThemeWeights.x + blueColor * uThemeWeights.y + kosmikColor * uThemeWeights.z), 1.0);
   }
 `;
 
@@ -1097,6 +1129,16 @@ export function KurioBlackHole3D({
     anchor: null,
   });
   const [webglFailed, setWebglFailed] = useState(false);
+  const [canvasReady, setCanvasReady] = useState(false);
+  const [bootAllowed, setBootAllowed] = useState(false);
+
+  // Give the lightweight K screen a painted frame before creating the GPU scene.
+  useEffect(() => {
+    let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() => setBootAllowed(true));
+    });
+    return () => cancelAnimationFrame(frame);
+  }, []);
 
   const themeRef = useRef<ExtendedThemeMode>(theme);
   const reducedRef = useRef<boolean>(reducedMotion);
@@ -1180,19 +1222,16 @@ export function KurioBlackHole3D({
 
   // Native Three.js scene lifecycle
   useEffect(() => {
-    if (!getWebGLSupport()) {
-      queueMicrotask(() => {
-        setWebglFailed(true);
-        onReadyRef.current?.();
-      });
-      return;
-    }
+    if (!bootAllowed) return;
+    performance.mark("kurio:hero-init");
 
     const host = canvasHostRef.current;
     if (!host) return;
 
     const devicePixelRatio = window.devicePixelRatio || 1;
-    const pixelRatio = THREE.MathUtils.clamp(devicePixelRatio, 1, 1.1);
+    const resolvePixelRatio = (width: number, height: number) =>
+      Math.min(devicePixelRatio, 1.35, Math.sqrt(1_100_000 / Math.max(1, width * height)));
+    let pixelRatio = resolvePixelRatio(window.innerWidth, window.innerHeight);
     let renderer: THREE.WebGLRenderer;
     try {
       renderer = new THREE.WebGLRenderer({
@@ -1216,6 +1255,8 @@ export function KurioBlackHole3D({
     renderer.domElement.style.width = "100%";
     renderer.domElement.style.height = "100%";
     renderer.domElement.style.display = "block";
+    renderer.domElement.style.opacity = "0";
+    renderer.domElement.style.transition = "opacity 220ms ease";
     host.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
@@ -1393,6 +1434,8 @@ export function KurioBlackHole3D({
       uniforms: {
         uThemeWeights: { value: initialWeights.clone() },
         uBurst: { value: 0 },
+        uFracture: { value: 0 },
+        uCrackGrowth: { value: 0 },
       },
       toneMapped: false,
     });
@@ -1511,6 +1554,8 @@ export function KurioBlackHole3D({
       uniforms: {
         uThemeWeights: { value: initialWeights.clone() },
         uBurst: { value: 0 },
+        uFracture: { value: 0 },
+        uCrackGrowth: { value: 0 },
       },
     });
     const kMesh = new THREE.Mesh(kGeom, kMat);
@@ -1527,6 +1572,9 @@ export function KurioBlackHole3D({
       renderedHeight = h;
       const layout = computeBlackHoleLayout(w, h);
 
+      pixelRatio = resolvePixelRatio(w, h);
+      renderer.setPixelRatio(pixelRatio);
+      bgStarMat.uniforms.uPixelRatio.value = pixelRatio;
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
       camera.position.set(0, 0, layout.cameraZ);
@@ -1588,7 +1636,7 @@ export function KurioBlackHole3D({
       wireMat.color.setHex(0xffffff);
       wireMat.opacity =
         currentWeights.x * 0.46 +
-        currentWeights.y * 0.50 +
+        currentWeights.y * 0.28 +
         currentWeights.z * 0.28 +
         burstLevel * 0.24;
 
@@ -1627,16 +1675,13 @@ export function KurioBlackHole3D({
       jetElapsed = 0;
     };
 
-    // Render initial frame synchronously & notify preloader immediately
-    applyMaterialsForTheme(themeRef.current, 0.016, true, 0);
-    renderer.render(scene, camera);
-    // Prime the inactive jet shaders on the initial frame, then skip the group until a click.
+    let disposed = false;
+    let readyFrame = 0;
     jetGroup.visible = false;
-    onReadyRef.current?.();
 
     const renderLoop = (timestamp: number) => {
       rafId = window.requestAnimationFrame(renderLoop);
-      if (!inViewRef.current) return;
+      if (!inViewRef.current || document.visibilityState === "hidden") return;
 
       timer.update(timestamp);
       const dt = Math.min(timer.getDelta(), 0.05) || 0.016;
@@ -1676,6 +1721,16 @@ export function KurioBlackHole3D({
       sphereMat.uniforms.uBurst.value = pulse;
       kMat.uniforms.uBurst.value = pulse;
       kAuraMat.uniforms.uBurst.value = pulse;
+      const fracture = !minimal && activeTheme !== "light" && jetGroup.visible
+        ? Math.min(1, jetElapsed / 0.18) * (1 - THREE.MathUtils.smoothstep(jetElapsed, 1.4, jetDuration))
+        : 0;
+      sphereMat.uniforms.uFracture.value = fracture;
+      kMat.uniforms.uFracture.value = fracture;
+      const crackGrowth = Math.min(1, jetElapsed / 0.62);
+      sphereMat.uniforms.uCrackGrowth.value = crackGrowth;
+      kMat.uniforms.uCrackGrowth.value = crackGrowth;
+      const fractureState = fracture > 0.02 ? "active" : "idle";
+      if (host.dataset.fracture !== fractureState) host.dataset.fracture = fractureState;
       jetBeamMat.uniforms.uBurst.value = minimal ? burstLevel * 0.5 : burstLevel;
 
       jetMat.uniforms.uJetTime.value = jetElapsed;
@@ -1728,9 +1783,32 @@ export function KurioBlackHole3D({
       renderer.render(scene, camera);
     };
 
-    rafId = window.requestAnimationFrame(renderLoop);
+    // KHR_parallel_shader_compile lets the loader keep moving while programs link.
+    void renderer.compileAsync(scene, camera).then(() => {
+      if (disposed) return;
+      applyMaterialsForTheme(themeRef.current, 0.016, true, 0);
+      renderer.render(scene, camera);
+      readyFrame = requestAnimationFrame(() => {
+        if (disposed) return;
+        renderer.domElement.style.opacity = "1";
+        host.dataset.ready = "true";
+        setCanvasReady(true);
+        performance.mark("kurio:hero-ready");
+        performance.measure("kurio:hero-boot", "kurio:hero-init", "kurio:hero-ready");
+        onReadyRef.current?.();
+        rafId = requestAnimationFrame(renderLoop);
+      });
+    }).catch(() => {
+      if (!disposed) {
+        setWebglFailed(true);
+        onReadyRef.current?.();
+      }
+    });
 
     return () => {
+      disposed = true;
+      cancelAnimationFrame(readyFrame);
+      delete host.dataset.ready;
       burstTriggerRef.current = null;
       window.cancelAnimationFrame(rafId);
       ro.disconnect();
@@ -1767,7 +1845,7 @@ export function KurioBlackHole3D({
         host.removeChild(renderer.domElement);
       }
     };
-  }, []);
+  }, [bootAllowed]);
 
   const layout = useMemo(
     () => computeBlackHoleLayout(stageBounds.w, stageBounds.h),
@@ -1856,7 +1934,7 @@ export function KurioBlackHole3D({
     };
 
     const tick = (now: number) => {
-      if (hoveredTechId && !selectionRef.current) {
+      if (document.visibilityState === "hidden" || (hoveredTechId && !selectionRef.current)) {
         previousTime = now;
       } else {
         updateOrbit(now);
@@ -1920,6 +1998,12 @@ export function KurioBlackHole3D({
     interactionRef.current.rotX = THREE.MathUtils.clamp(interactionRef.current.rotX + interactionRef.current.velX, -0.35, 0.35);
   };
 
+  const activateCore = () => {
+    burstTriggerRef.current?.();
+    if (theme === "light-blue" && !reducedRef.current) triggerFrostEdge();
+    if (theme === "light" && !reducedRef.current) triggerPageShake();
+  };
+
   const handlePointerUp = (event: React.PointerEvent<HTMLDivElement>) => {
     const wasDragging = interactionRef.current.dragging;
     interactionRef.current.dragging = false;
@@ -1938,9 +2022,7 @@ export function KurioBlackHole3D({
       const { offsetX, offsetY } = event.nativeEvent;
       const distCenter = Math.hypot(offsetX - layout.centerX, offsetY - layout.centerY);
       if (distCenter <= Math.max(layout.rxOuter * 1.45, layout.targetUnitPx * 3.4)) {
-        burstTriggerRef.current?.();
-        if (theme === "light-blue" && !reducedRef.current) triggerFrostEdge();
-        if (theme === "light" && !reducedRef.current) triggerPageShake();
+        activateCore();
       }
     }
   };
@@ -1991,7 +2073,7 @@ export function KurioBlackHole3D({
         />
 
         <div ref={canvasHostRef} className="pointer-events-none absolute inset-0 z-10">
-          {webglFailed && (
+          {(!canvasReady || webglFailed) && (
             <BlackHoleFallback
               theme={theme}
               centerX={layout.centerX}
@@ -2001,6 +2083,14 @@ export function KurioBlackHole3D({
             />
           )}
         </div>
+
+        <button
+          type="button"
+          aria-label="Aktifkan monogram K dan efek kaca"
+          onClick={activateCore}
+          className="pointer-events-none absolute z-20 rounded-full bg-transparent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-accent-interactive)]"
+          style={{ left: layout.centerX - layout.horizonRadius, top: layout.centerY - layout.horizonRadius, width: layout.horizonRadius * 2, height: layout.horizonRadius * 2 }}
+        />
 
         {ORBIT_TECH_STACK.map((item, index) => {
           const svgSrc = `/images/tech/${isKosmik ? item.kosmikFile : item.lightFile}`;

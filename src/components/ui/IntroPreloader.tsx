@@ -1,13 +1,37 @@
 "use client";
 
 import React, { useEffect, useId, useRef, useState } from "react";
-import { KURIO_K_SVG_PATH } from "@/components/three/kurioKShape";
+import { KURIO_K_SVG_PATH } from "@/lib/kurioMark";
 
 export interface IntroPreloaderProps {
   sceneReady: boolean;
   reducedMotion?: boolean;
   onDone: () => void;
 }
+
+const IntroAtmosphere = React.memo(function IntroAtmosphere() {
+  return (
+    <div className="ios-preloader-atmosphere" aria-hidden="true">
+      <div className="ios-preloader-nebula" />
+      <div className="ios-preloader-horizon" />
+      <svg className="ios-preloader-orbits" viewBox="0 0 1000 600" fill="none">
+        <g transform="rotate(-19 500 300)">
+          <ellipse cx="500" cy="300" rx="380" ry="122" />
+          <ellipse cx="500" cy="300" rx="329" ry="99" />
+          <ellipse cx="500" cy="300" rx="277" ry="78" />
+          <path d="M138 300C268 130 731 130 862 300" />
+        </g>
+      </svg>
+      {Array.from({ length: 18 }, (_, index) => (
+        <span
+          key={index}
+          className="ios-preloader-star"
+          style={{ left: `${(index * 47 + 7) % 96 + 2}%`, top: `${(index * 31 + 11) % 88 + 6}%`, animationDelay: `${index * -.37}s` }}
+        />
+      ))}
+    </div>
+  );
+});
 
 /**
  * Layar pembuka "K mengisi K" (0 -> 100) tanpa kotak card:
@@ -42,8 +66,8 @@ export function IntroPreloader({
 
     const startTime = performance.now();
     let readyAt: number | null = null;
-    const baseDuration = reducedMotion ? 140 : 1120;
-    const rampDuration = reducedMotion ? 45 : 180;
+    const baseDuration = reducedMotion ? 100 : 680;
+    const rampDuration = reducedMotion ? 35 : 140;
     const maxWaitDuration = reducedMotion ? 420 : 2500;
 
     const tick = (now: number) => {
@@ -74,8 +98,8 @@ export function IntroPreloader({
           setExiting(true);
           exitTimer = window.setTimeout(() => {
             onDoneRef.current();
-          }, reducedMotion ? 90 : 420);
-        }, reducedMotion ? 30 : 130);
+          }, reducedMotion ? 90 : 280);
+        }, reducedMotion ? 20 : 70);
         return;
       }
 
@@ -110,6 +134,7 @@ export function IntroPreloader({
       data-reduced-motion={reducedMotion ? "true" : "false"}
       className="ios-preloader"
     >
+      <IntroAtmosphere />
       <div
         role="progressbar"
         aria-label="Progres pemuatan Kurio Studio"

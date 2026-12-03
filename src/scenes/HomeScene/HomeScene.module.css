@@ -105,6 +105,22 @@ html:is([data-theme="light"], [data-theme="light-blue"]) :global(.scene-host[dat
   z-index: 2;
 }
 
+.heroBlackHolePlaceholder {
+  position: absolute;
+  left: 62.5%;
+  top: 39%;
+  width: clamp(90px, 16vw, 225px);
+  transform: translate(-50%, -50%);
+  color: var(--color-accent-interactive);
+  opacity: .55;
+}
+
+.heroBlackHolePlaceholder svg { display: block; width: 100%; height: auto; }
+
+@media (max-width: 767px) {
+  .heroBlackHolePlaceholder { left: 50%; top: 32%; width: 110px; }
+}
+
 .heroBlackHoleCanvas :global(.orbit-medallion) {
   visibility: hidden;
   width: 36px;

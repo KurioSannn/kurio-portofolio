@@ -653,6 +653,9 @@ html[data-theme="kosmik"] .orbit-medallion {
 
 /* SLX + Apple Liquid Glass "K mengisi K" Intro Preloader (0 -> 100, cardless) */
 .ios-preloader {
+  --intro-light: rgba(245, 158, 11, .32);
+  --intro-line: rgba(194, 109, 28, .28);
+  --intro-star: #e7ad49;
   position: fixed;
   inset: 0;
   z-index: 200;
@@ -667,13 +670,33 @@ html[data-theme="kosmik"] .orbit-medallion {
     var(--color-bg-primary);
   opacity: 1;
   transform: scale(1);
-  transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+html[data-theme="light-blue"] .ios-preloader {
+  --intro-light: rgba(14, 165, 233, .24);
+  --intro-line: rgba(37, 99, 235, .30);
+  --intro-star: #38bdf8;
+  background: radial-gradient(ellipse at 50% 44%, #ffffff 0%, #f0faff 28%, #e3f2ff 62%, #d8ecfb 100%);
 }
 html[data-theme="kosmik"] .ios-preloader {
+  --intro-light: rgba(56, 189, 248, .22);
+  --intro-line: rgba(125, 211, 252, .46);
+  --intro-star: #c8efff;
   background:
-    radial-gradient(640px circle at 50% 45%, rgba(37, 99, 235, 0.24), rgba(15, 23, 42, 0.22) 48%, transparent 76%),
-    var(--color-bg-primary);
+    radial-gradient(ellipse 80% 70% at 50% 46%, #102d50 0%, #08182e 45%, #040a15 90%);
 }
+.ios-preloader-atmosphere { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.ios-preloader-nebula { position: absolute; inset: -15%; background: radial-gradient(ellipse 36% 18% at 30% 38%, var(--intro-light), transparent 78%), radial-gradient(ellipse 35% 20% at 70% 63%, var(--intro-light), transparent 80%); transform: rotate(-17deg); animation: intro-nebula-drift 9s ease-in-out infinite alternate; }
+.ios-preloader-horizon { position: absolute; left: 50%; top: 50%; width: min(52vw, 660px); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle, transparent 28%, var(--intro-light) 47%, transparent 68%); opacity: .62; }
+.ios-preloader-orbits { position: absolute; inset: 0; width: 100%; height: 100%; stroke: var(--intro-line); stroke-width: .7; opacity: .65; }
+.ios-preloader-orbits ellipse:nth-child(2) { opacity: .52; }
+.ios-preloader-orbits ellipse:nth-child(3) { opacity: .26; }
+.ios-preloader-orbits path { stroke-width: 1.4; opacity: .5; }
+.ios-preloader-star { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: var(--intro-star); box-shadow: 0 0 9px var(--intro-star); animation: intro-star-breathe 3.2s ease-in-out infinite alternate; }
+.ios-preloader-star:nth-of-type(4n) { width: 3px; height: 3px; }
+.ios-preloader[data-reduced-motion="true"] .ios-preloader-atmosphere * { animation: none; }
+@keyframes intro-nebula-drift { from { transform: rotate(-17deg) translate3d(-1%, -1%, 0); opacity: .65; } to { transform: rotate(-13deg) translate3d(1%, 1%, 0); opacity: 1; } }
+@keyframes intro-star-breathe { from { opacity: .22; transform: scale(.8); } to { opacity: .85; transform: scale(1.15); } }
 .ios-preloader[data-exiting="true"] {
   opacity: 0;
   transform: scale(1.025);
@@ -714,8 +737,8 @@ html[data-theme="kosmik"] .ios-preloader-k-wrap {
   stroke: var(--color-google-blue-border);
 }
 html[data-theme="kosmik"] .ios-preloader-k-empty {
-  fill: rgba(125, 211, 252, 0.08);
-  stroke: rgba(186, 230, 253, 0.34);
+  fill: rgba(125, 211, 252, 0.11);
+  stroke: rgba(186, 230, 253, 0.62);
 }
 .ios-preloader-grad-start { stop-color: var(--color-google-blue); }
 .ios-preloader-grad-mid { stop-color: var(--color-google-blue-soft); }
