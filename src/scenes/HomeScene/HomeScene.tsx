@@ -6,6 +6,7 @@ import { ArrowRight, ArrowUpRight, Sparkle, X } from "@phosphor-icons/react";
 import { SceneProps } from "@/types/scene";
 import { KurioBlackHole3D, type OrbitTechSelection } from "@/components/three/KurioBlackHole3D";
 import { getProjectBySlug } from "@/data/projects";
+import { getProjectDestination } from "@/lib/projectLinks";
 import { buildAssistantReply, type AssistantAction } from "@/lib/kurioAssistant";
 import { useExperienceStore, useHydratedStore } from "@/stores";
 import styles from "./HomeScene.module.css";
@@ -236,7 +237,7 @@ export function HomeScene({ onNavigate, onBlackHoleReady }: HomeSceneProps) {
       question: item.name,
       projectTitle: project.title,
       answer: "detail" in match ? match.detail : project.subtitle,
-      actions: [{ label: "Buka Karya", href: `/works/${project.slug}` }],
+      actions: [getProjectDestination(project.slug)],
     });
   }, []);
 

@@ -8,6 +8,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight, CaretLeft, CaretRight, CornersOut } from "@phosphor-icons/react";
 import { EventModal } from "@/components/ui/EventModal";
 import { getProjectBySlug } from "@/data/projects";
+import { getProjectDestination } from "@/lib/projectLinks";
 import type { SceneId } from "@/types/scene";
 
 const PROJECT_SPOTLIGHTS = ["clara", "arcana-ptpn", "elibrary-lms"].flatMap((slug) => {
@@ -104,6 +105,7 @@ export function SquircleCarousel({ reducedMotion = false }: SquircleCarouselProp
   const router = useRouter();
   const total = WORKS.length;
   const item = WORKS[active];
+  const destination = getProjectDestination(item.id);
   const go = (index: number) => setActive((index + total) % total);
 
   return (
@@ -241,10 +243,10 @@ export function SquircleCarousel({ reducedMotion = false }: SquircleCarouselProp
               <CornersOut size={14} aria-hidden="true" /> Pratinjau
             </button>
             <Link
-              href={`/works/${item.id}`}
+              href={destination.href}
               className="bento-chip-btn bento-chip-btn-primary"
             >
-              Studi Kasus <ArrowUpRight size={13} weight="bold" aria-hidden="true" />
+              {destination.label} <ArrowUpRight size={13} weight="bold" aria-hidden="true" />
             </Link>
           </div>
         </div>
@@ -256,10 +258,11 @@ export function SquircleCarousel({ reducedMotion = false }: SquircleCarouselProp
         title={item.title}
         category={item.category}
         subtitle={item.description}
-        confirmText="Buka studi kasus"
+        confirmText={destination.label}
         onConfirm={() => {
           setPreviewOpen(false);
-          router.push(`/works/${item.id}`);
+          if (destination.external) window.location.assign(destination.href);
+          else router.push(destination.href);
         }}
       >
         <div className="studio-preview-art" data-kind={item.landscape ? "landscape" : "portrait"}>

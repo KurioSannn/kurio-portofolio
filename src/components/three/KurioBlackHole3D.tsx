@@ -4,6 +4,8 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import * as THREE from "three";
 import { useReducedMotion } from "motion/react";
 import { getWebGLSupport } from "@/components/fx/webglSupport";
+import { triggerFrostEdge } from "@/lib/frostEdge";
+import { triggerPageShake } from "@/lib/shakeEffect";
 import { createKurioKExtrudeGeometry } from "./kurioKShape";
 import type { ThemeMode } from "@/types/scene";
 
@@ -1937,6 +1939,8 @@ export function KurioBlackHole3D({
       const distCenter = Math.hypot(offsetX - layout.centerX, offsetY - layout.centerY);
       if (distCenter <= Math.max(layout.rxOuter * 1.45, layout.targetUnitPx * 3.4)) {
         burstTriggerRef.current?.();
+        if (theme === "light-blue" && !reducedRef.current) triggerFrostEdge();
+        if (theme === "light" && !reducedRef.current) triggerPageShake();
       }
     }
   };

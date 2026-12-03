@@ -4,6 +4,7 @@ import React, { useState, useMemo } from "react";
 import { ArchiveCard } from "@/components/ui";
 import { PROJECTS_DATA, ProjectRecord } from "@/data/projects";
 import { SquircleCarousel } from "@/components/fx/SquircleCarousel";
+import { getProjectDestination } from "@/lib/projectLinks";
 import styles from "./WorksScene.module.css";
 
 const FILTER_TABS = [
@@ -47,9 +48,6 @@ export function WorksScene() {
       <header className="bento-tile bento-strip-header">
         <div className="bento-strip-title-group">
           <h1>Dunia dan Karya</h1>
-          <p>
-            {PROJECTS_DATA.length} Karya web, AI, gim Godot, dan ilustrasi Kurio Studio.
-          </p>
         </div>
       </header>
 
@@ -96,7 +94,7 @@ export function WorksScene() {
                 featured={proj.featured}
                 wideLayout={isFeaturedWide}
                 coverUrl={proj.coverImage}
-                href={`/works/${proj.slug}`}
+                href={getProjectDestination(proj.slug).href}
               />
             </div>
           );

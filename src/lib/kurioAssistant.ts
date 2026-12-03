@@ -1,5 +1,6 @@
 import { CREATOR_CONTACT, CV_PATH } from "@/data/creator";
 import { PROJECTS_DATA } from "@/data/projects";
+import { getProjectDestination } from "@/lib/projectLinks";
 import type { SceneId } from "@/types/scene";
 
 export interface AssistantAction {
@@ -13,6 +14,11 @@ export interface AssistantMessage {
   sender: "user" | "assistant";
   text: string;
   actions?: AssistantAction[];
+}
+
+function projectAction(slug: string, name: string): AssistantAction {
+  const destination = getProjectDestination(slug);
+  return { label: `${destination.label}: ${name}`, href: destination.href };
 }
 
 const PROJECT_ALIASES: Record<string, string[]> = {
@@ -58,7 +64,7 @@ export function buildAssistantReply(rawQuery: string): {
       return {
         text: `${project.title} (${project.year}) adalah proyek ${project.category.toLowerCase()}. ${project.overview}`,
         actions: [
-          { label: `Buka Studi Kasus ${project.title.split(":")[0]}`, href: `/works/${project.slug}` },
+          projectAction(project.slug, project.title.split(":")[0]),
           { label: "Jelajahi Semua Karya", scene: "works" },
         ],
       };
@@ -71,8 +77,8 @@ export function buildAssistantReply(rawQuery: string): {
       text: `Portofolio Kurio mencakup ${PROJECTS_DATA.length} karya, termasuk CLARA, ARCANA, E-Library & LMS, GenBI-Hub, Kurio Studio, PACUL, Lingoland, NusaTales, dan gim Godot Dear, Tomorrow.`,
       actions: [
         { label: "Jelajahi Semua Karya", scene: "works" },
-        { label: "Studi Kasus GenBI-Hub", href: "/works/genbi-hub" },
-        { label: "Studi Kasus SILATARA", href: "/works/silatara" },
+        projectAction("genbi-hub", "GenBI-Hub"),
+        projectAction("silatara", "SILATARA"),
       ],
     };
   }
@@ -83,7 +89,7 @@ export function buildAssistantReply(rawQuery: string): {
       text: "Kurio memadukan rekayasa web, AI, gim, dan desain visual: Next.js, React 19, TypeScript, Tailwind CSS, Python, Laravel, Supabase, dan PostgreSQL untuk sistem web serta AI; Godot 4, GDScript, dan Three.js untuk gim dan dunia 3D; serta Figma, Ibis Paint X, Canva, Git, dan Vercel.",
       actions: [
         { label: "Lihat Profil & Stack", scene: "profile" },
-        { label: "Buka Studi Kasus Kurio Studio", href: "/works/kurio-studio" },
+        projectAction("kurio-studio", "Kurio Studio"),
       ],
     };
   }
@@ -103,7 +109,7 @@ export function buildAssistantReply(rawQuery: string): {
   // 5. Match creator profile / achievements queries
   if (/(profil|cleo|kurio|siapa|tentang|kreator|gsa|upn|informatika|robotics)/.test(q)) {
     return {
-      text: "Cleo Firman Ferdinand (Kurio) adalah UI/UX Designer, Web Developer, Game Dev Godot 4, dan AI Engineer. Ia menempuh S-1 Informatika di UPN \"Veteran\" Jawa Timur sejak 2024, berdomisili di Magetan dan Surabaya, menerima beasiswa GenBI Bank Indonesia 2026, dan masuk GSA 2026 Top 100.",
+      text: "Cleo Firman Ferdinand (Kurio) adalah UI/UX Designer, Web Developer, Game Dev Godot 4, dan AI Engineer. Ia menempuh S-1 Informatika di UPN \"Veteran\" Jawa Timur sejak 2024, berdomisili di Surabaya, menerima beasiswa GenBI Bank Indonesia 2026, dan masuk GSA 2026.",
       actions: [
         { label: "Buka Profil Lengkap", scene: "profile" },
         { label: "Lihat Jejak Perjalanan", scene: "journey" },
@@ -117,7 +123,7 @@ export function buildAssistantReply(rawQuery: string): {
       text: "Galeri Kurio menyimpan 10 karya ilustrasi dan desain terkurasi termasuk Unmei, Takashi, Nusatales, Grinbuds, dan Donyard lengkap dengan tampilan layar penuh beresolusi tinggi.",
       actions: [
         { label: "Buka Galeri Ilustrasi", scene: "gallery" },
-        { label: "Buka Karya Unmei", href: "/works/unmei" },
+        projectAction("unmei", "Unmei"),
       ],
     };
   }
@@ -137,7 +143,7 @@ export function buildAssistantReply(rawQuery: string): {
     text: "Kurio Studio menyatukan rekayasa web modern, AI, pengembangan gim Godot 4, UI/UX, dan ilustrasi orisinal. Kamu dapat bertanya tentang GenBI-Hub, SILATARA, Dear, Tomorrow, Kurio Studio, Destiny Realms, tech stack, atau ajakan kolaborasi.",
     actions: [
       { label: "Lihat Semua Karya", scene: "works" },
-      { label: "Buka GenBI-Hub", href: "/works/genbi-hub" },
+      projectAction("genbi-hub", "GenBI-Hub"),
       { label: "Hubungi Kurio", scene: "contact" },
     ],
   };

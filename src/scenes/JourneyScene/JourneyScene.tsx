@@ -4,6 +4,7 @@ import React, { useState, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, CaretLeft, CaretRight, VideoCamera } from "@phosphor-icons/react";
+import { getProjectDestination } from "@/lib/projectLinks";
 import styles from "./JourneyScene.module.css";
 
 type JourneyCategory = "all" | "work" | "milestone" | "education" | "organization";
@@ -94,8 +95,8 @@ const WAYPOINTS: JourneyWaypoint[] = [
     category: "milestone",
     categoryLabel: "Seleksi & Beasiswa",
     summary:
-      "NusaTales dan LINGOLAND lolos seleksi PMW dan INBIS UPNVJT. Menerima Beasiswa GenBI Bank Indonesia 2026, mengembangkan COMPRO GENBI, dan masuk GSA 2026 Top 100.",
-    highlights: ["Lolos PMW & INBIS UPNVJT", "Beasiswa GenBI BI 2026", "GSA 2026 Top 100"],
+      "NusaTales dan LINGOLAND lolos seleksi PMW dan INBIS UPNVJT. Menerima Beasiswa GenBI Bank Indonesia 2026, mengembangkan COMPRO GENBI, dan masuk GSA 2026.",
+    highlights: ["Lolos PMW & INBIS UPNVJT", "Beasiswa GenBI BI 2026", "GSA 2026"],
     stack: ["UI/UX", "Frontend", "CMS"],
     works: [
       { slug: "nusatales", label: "NusaTales" },
@@ -169,7 +170,6 @@ export function JourneyScene() {
       <header className="bento-tile bento-strip-header">
         <div className="bento-strip-title-group">
           <h1>Jejak Perjalanan</h1>
-          <p>Pendidikan, pengalaman kerja, dan pencapaian.</p>
         </div>
       </header>
 
@@ -333,7 +333,7 @@ export function JourneyScene() {
             {activeWp.works && (
               <div className="flex flex-wrap gap-1.5">
                 {activeWp.works.map(({ slug, label }) => (
-                  <Link href={`/works/${slug}`} className="bento-chip-btn" key={slug}>
+                  <Link href={getProjectDestination(slug).href} className="bento-chip-btn" key={slug}>
                     {label} <ArrowUpRight size={13} weight="bold" aria-hidden="true" />
                   </Link>
                 ))}

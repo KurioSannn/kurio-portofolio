@@ -199,6 +199,9 @@ export const PROJECTS_DATA: ProjectRecord[] = [
       "Sistem kalender, cuaca, dan kondisi narasi",
       "Sistem inventori, lemari transfer, dan Tool Pouch",
     ],
+    externalLinks: [
+      { label: "Mainkan di itch.io", url: "https://kuriosannn.itch.io/dear-tomorrow" },
+    ],
   },
   {
     slug: "kurio-studio",

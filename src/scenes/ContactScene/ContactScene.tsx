@@ -60,9 +60,6 @@ export function ContactScene() {
       <header className="bento-tile bento-strip-header">
         <div className="bento-strip-title-group">
           <h1>Kirim Pesan &amp; Kolaborasi</h1>
-          <p className="hidden lg:inline">
-            Diskusi proyek web, AI, gim Godot 4, UI/UX, atau komisi ilustrasi langsung via kanal resmi.
-          </p>
         </div>
       </header>
 
@@ -108,7 +105,7 @@ export function ContactScene() {
                 </h2>
               </div>
               <span className="px-2.5 py-1 rounded-full bg-[var(--color-google-blue-tint)] border border-[var(--color-google-blue-border)] text-[11px] font-semibold text-[var(--color-accent-interactive)]">
-                Magetan (63319) &amp; Surabaya
+                Surabaya
               </span>
             </div>
 

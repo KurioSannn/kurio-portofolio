@@ -9,6 +9,7 @@ import { EventModal } from "@/components/ui";
 import { StudioBento } from "@/components/ui/StudioBento";
 import { CREATOR_CONTACT, CV_PATH } from "@/data/creator";
 import { PROJECTS_DATA } from "@/data/projects";
+import { getProjectDestination } from "@/lib/projectLinks";
 import styles from "./ProfileScene.module.css";
 
 const PROFILE_CHANNELS = CREATOR_CONTACT.filter((channel) => channel.id !== "email-studio");
@@ -18,9 +19,9 @@ const SHORT_CHANNEL_LABELS: Partial<Record<(typeof PROFILE_CHANNELS)[number]["id
 };
 
 const FEATURED_WORKS = [
-  { slug: "genbi-hub", name: "GenBI-Hub", category: "Web & CMS", cover: "/images/projects/genbi-hub.svg" },
-  { slug: "clara", name: "CLARA", category: "AI Kontrak", cover: "/images/projects/clara.svg" },
-  { slug: "unmei", name: "Unmei", category: "Ilustrasi", cover: "/images/kurio/unmei.webp" },
+  { slug: "dear-tomorrow", name: "Dear, Tomorrow", category: "Gim 3D", cover: "/images/projects/dear-tomorrow.svg" },
+  { slug: "takashi", name: "Takashi", category: "Gambar", cover: "/images/kurio/takashi.webp" },
+  { slug: "kurio-brain", name: "Kurio Brain", category: "AI", cover: "/images/projects/kurio-brain.svg" },
 ] as const;
 
 const ACHIEVEMENTS = [
@@ -29,7 +30,7 @@ const ACHIEVEMENTS = [
     detail: "Penerima Beasiswa & Arsitek GenBI-Hub CMS",
   },
   {
-    title: "GSA 2026 Top 100",
+    title: "GSA 2026",
     detail: "Google Student Ambassador Indonesia",
   },
   {
@@ -56,9 +57,6 @@ export function ProfileScene({ onNavigate }: Pick<SceneProps, "onNavigate">) {
       <header className="bento-tile bento-strip-header">
         <div className="bento-strip-title-group">
           <h1>Mengenal Kurio Studio</h1>
-          <p className="hidden lg:inline">
-            Desain UI/UX, pengembangan web, AI, dan gim Godot 4.
-          </p>
         </div>
       </header>
 
@@ -71,7 +69,7 @@ export function ProfileScene({ onNavigate }: Pick<SceneProps, "onNavigate">) {
                   Identitas &amp; Studio
                 </span>
                 <span className="text-[11px] font-medium text-[var(--color-text-muted)]">
-                  Magetan (63319) &amp; Surabaya
+                  Surabaya
                 </span>
               </div>
 
@@ -108,7 +106,7 @@ export function ProfileScene({ onNavigate }: Pick<SceneProps, "onNavigate">) {
                 <div>
                   <dt>Pengakuan</dt>
                   <dd>GenBI Bank Indonesia 2026</dd>
-                  <dd>GSA 2026 Top 100</dd>
+                  <dd>GSA 2026</dd>
                 </div>
               </dl>
             </div>
@@ -214,22 +212,21 @@ export function ProfileScene({ onNavigate }: Pick<SceneProps, "onNavigate">) {
                 <h2 className="studio-eyebrow">
                   <Sparkle size={14} weight="fill" aria-hidden="true" /> Filosofi Karya
                 </h2>
-                <span className="text-[11px] font-medium text-[var(--color-text-muted)]">Rekayasa &amp; Seni</span>
+                <span className="text-[11px] font-medium text-[var(--color-text-muted)]">Imajinasi &amp; Teknologi</span>
               </div>
 
               <p className="text-[17px] font-bold leading-snug tracking-tight text-[var(--color-text-primary)]">
-                &ldquo;Menyatukan rekayasa perangkat lunak, kecerdasan buatan, dan rasa seni visual&rdquo;
+                &ldquo;Dari imajinasi menjadi dunia yang dapat dimainkan&rdquo;
               </p>
 
               <p className="text-[12.5px] text-[var(--color-text-secondary)] leading-relaxed">
-                Mengembangkan <em>ARCANA</em> dan <em>E-Library &amp; LMS</em> di BUMN PTPN I Regional 5.
-                Pengalaman lainnya mencakup dukungan IT di PT Mijiale Sukses Indonesia serta pengembangan <em>Kurio Studio</em> dan gim <em>Dear, Tomorrow.</em>
+                Saya sangat tertarik pada AI dan dunia kreatif, lalu mewujudkannya menjadi game. Dari ilustrasi, sistem cerdas, sampai dunia yang bisa dimainkan, semuanya saya bangun dari satu cerita.
               </p>
 
               <ul className={styles.featuredWorks} aria-label="Karya pilihan">
                 {FEATURED_WORKS.map((work) => (
                   <li key={work.slug}>
-                    <Link href={"/works/" + work.slug} className={styles.featuredWork}>
+                    <Link href={getProjectDestination(work.slug).href} className={styles.featuredWork}>
                       <div className={styles.featuredMedia}>
                         <Image
                           src={work.cover}

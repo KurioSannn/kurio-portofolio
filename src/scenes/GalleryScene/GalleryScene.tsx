@@ -181,9 +181,6 @@ export function GalleryScene() {
       <header className="bento-tile bento-strip-header">
         <div className="bento-strip-title-group">
           <h1>Arsip Ilustrasi</h1>
-          <p className="hidden lg:inline">
-            Koleksi karakter orisinal, dunia cerita, maskot merek, dan desain komersial Kurio.
-          </p>
         </div>
       </header>
 
@@ -213,10 +210,6 @@ export function GalleryScene() {
             );
           })}
         </div>
-
-        <span className="text-[11.5px] font-semibold text-[var(--color-text-muted)]">
-          Mode Mosaik Bento
-        </span>
       </div>
 
       <div className={styles.galleryViewport} ref={emblaRef}>

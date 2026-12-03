@@ -15,6 +15,7 @@ import {
   SlidersHorizontal,
 } from "@phosphor-icons/react";
 import { PROJECTS_DATA } from "@/data/projects";
+import { getProjectDestination } from "@/lib/projectLinks";
 import { useExperienceStore, useHydratedStore } from "@/stores";
 import { THEME_OPTIONS } from "@/components/ui/ThemeSwitcher";
 import { DEFAULT_THEME, THEME_MODES, type SceneId } from "@/types/scene";
@@ -177,7 +178,9 @@ export function QuickTravel({ open, onOpenChange, onNavigate }: QuickTravelProps
               keywords={[project.slug, project.category, project.subtitle, ...project.technologies]}
               onSelect={() => {
                 onOpenChange(false);
-                router.push(`/works/${project.slug}`);
+                const destination = getProjectDestination(project.slug);
+                if (destination.external) window.location.assign(destination.href);
+                else router.push(destination.href);
               }}
             >
               <span className="palette-item-image">

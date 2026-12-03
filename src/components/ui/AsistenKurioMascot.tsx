@@ -48,7 +48,8 @@ export function AsistenKurioMascot({ onNavigate }: AsistenKurioMascotProps) {
   const handleNavigateTarget = (action: AssistantAction) => {
     closeAssistant();
     if (action.href) {
-      router.push(action.href);
+      if (/^https?:\/\//.test(action.href)) window.location.assign(action.href);
+      else router.push(action.href);
       return;
     }
     if (action.scene) {
@@ -247,7 +248,7 @@ export function AsistenKurioMascot({ onNavigate }: AsistenKurioMascotProps) {
       )}
 
       <div className="relative flex flex-col items-end pointer-events-auto">
-        {currentScene === "home" && !assistantOpen && !bubbleDismissed && (
+        {compactHomeLauncher && !assistantOpen && !bubbleDismissed && (
           <div
             className="hidden md:block mb-2.5 mr-2 max-w-[288px] rounded-[22px] rounded-br-[6px] p-3.5 pr-9 ios-glass-elevated relative shadow-lg cursor-pointer transition-transform hover:-translate-y-0.5"
             onClick={() => openAssistant()}

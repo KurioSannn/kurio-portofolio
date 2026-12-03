@@ -4,7 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { useHydratedStore } from "@/stores";
 
-type TechCategory = "all" | "web" | "ai" | "game" | "design";
+type TechCategory = "all" | "web" | "ai" | "game" | "design" | "infra";
 
 interface ToolItem {
   name: string;
@@ -25,19 +25,26 @@ const TOOLS: readonly ToolItem[] = [
   { name: "Three.js", lightFile: "three-js-light.svg", kosmikFile: "three-js-dark.svg", field: "Grafika shader WebGL 3D", category: "game", categoryLabel: "Gim & 3D" },
   { name: "Tailwind CSS", lightFile: "tailwind-css-default.svg", kosmikFile: "tailwind-css-default.svg", field: "Sistem visual responsif", category: "web", categoryLabel: "Web" },
   { name: "Python", lightFile: "python-default.svg", kosmikFile: "python-default.svg", field: "Otomasi dan sistem AI lokal", category: "ai", categoryLabel: "AI & Data" },
-  { name: "Laravel", lightFile: "laravel-default.svg", kosmikFile: "laravel-default.svg", field: "Layanan backend PHP", category: "ai", categoryLabel: "AI & Data" },
-  { name: "PHP", lightFile: "php-light.svg", kosmikFile: "php-dark.svg", field: "Fondasi server aplikasi", category: "ai", categoryLabel: "AI & Data" },
+  { name: "Laravel", lightFile: "laravel-default.svg", kosmikFile: "laravel-default.svg", field: "Layanan backend PHP", category: "web", categoryLabel: "Web" },
+  { name: "PHP", lightFile: "php-light.svg", kosmikFile: "php-dark.svg", field: "Fondasi server aplikasi", category: "web", categoryLabel: "Web" },
   { name: "Supabase", lightFile: "supabase-default.svg", kosmikFile: "supabase-default.svg", field: "Basis data awan realtime", category: "ai", categoryLabel: "AI & Data" },
   { name: "PostgreSQL", lightFile: "postgresql-default.svg", kosmikFile: "postgresql-default.svg", field: "Basis data relasional", category: "ai", categoryLabel: "AI & Data" },
-  { name: "Git", lightFile: "git-default.svg", kosmikFile: "git-default.svg", field: "Kontrol versi terdistribusi", category: "web", categoryLabel: "Web" },
-  { name: "GitHub", lightFile: "github-light.svg", kosmikFile: "github-dark.svg", field: "Kolaborasi kode terbuka", category: "web", categoryLabel: "Web" },
+  { name: "Git", lightFile: "git-default.svg", kosmikFile: "git-default.svg", field: "Kontrol versi terdistribusi", category: "infra", categoryLabel: "Infra" },
+  { name: "GitHub", lightFile: "github-light.svg", kosmikFile: "github-dark.svg", field: "Kolaborasi kode terbuka", category: "infra", categoryLabel: "Infra" },
   { name: "Vite", lightFile: "vite-default.svg", kosmikFile: "vite-default.svg", field: "Perkakas rakit super cepat", category: "web", categoryLabel: "Web" },
   { name: "Figma", lightFile: "figma-default.svg", kosmikFile: "figma-default.svg", field: "Perancangan UI dan UX", category: "design", categoryLabel: "Desain" },
   { name: "Canva", lightFile: "canva-default.svg", kosmikFile: "canva-default.svg", field: "Aset visual dan kampanye", category: "design", categoryLabel: "Desain" },
-  { name: "VS Code", lightFile: "visual-studio-code-default.svg", kosmikFile: "visual-studio-code-default.svg", field: "Editor rekayasa utama", category: "design", categoryLabel: "Desain" },
-  { name: "Vercel", lightFile: "vercel-light.svg", kosmikFile: "vercel-dark.svg", field: "Rilis produksi global", category: "design", categoryLabel: "Desain" },
-];
+  { name: "VS Code", lightFile: "visual-studio-code-default.svg", kosmikFile: "visual-studio-code-default.svg", field: "Editor rekayasa utama", category: "web", categoryLabel: "Web" },
+  { name: "Vercel", lightFile: "vercel-light.svg", kosmikFile: "vercel-dark.svg", field: "Rilis produksi global", category: "infra", categoryLabel: "Infra" },
 
+  { name: "HTML", lightFile: "html5-default.svg", kosmikFile: "html5-default.svg", field: "Struktur semantik halaman web", category: "web", categoryLabel: "Web" },
+  { name: "CSS", lightFile: "css3-default.svg", kosmikFile: "css3-default.svg", field: "Tata letak dan gaya antarmuka", category: "web", categoryLabel: "Web" },
+  { name: "MySQL", lightFile: "mysql-default.svg", kosmikFile: "mysql-default.svg", field: "Basis data relasional aplikasi web", category: "ai", categoryLabel: "AI & Data" },
+  { name: "Firebase", lightFile: "firebase-default.svg", kosmikFile: "firebase-default.svg", field: "Autentikasi dan basis data awan", category: "ai", categoryLabel: "AI & Data" },
+  { name: "Docker", lightFile: "docker-default.svg", kosmikFile: "docker-default.svg", field: "Kontainer untuk rilis konsisten", category: "infra", categoryLabel: "Infra" },
+  { name: "VPS", lightFile: "vps-default.svg", kosmikFile: "vps-default.svg", field: "Hosting dan konfigurasi server mandiri", category: "infra", categoryLabel: "Infra" },
+  { name: "ownCloud", lightFile: "owncloud-default.svg", kosmikFile: "owncloud-default.svg", field: "Penyimpanan awan pribadi", category: "infra", categoryLabel: "Infra" },
+];
 export const TECH_TOOL_COUNT = TOOLS.length;
 
 const TECH_FILTERS: readonly { id: TechCategory; label: string }[] = [
@@ -46,6 +53,7 @@ const TECH_FILTERS: readonly { id: TechCategory; label: string }[] = [
   { id: "ai", label: "AI & Data" },
   { id: "game", label: "Gim & 3D" },
   { id: "design", label: "Desain" },
+  { id: "infra", label: "Infra" },
 ];
 
 export interface TechStackProps {
