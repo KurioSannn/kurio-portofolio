@@ -3,6 +3,7 @@ import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 import { DEFAULT_THEME, EXPERIENCE_STORAGE_KEY, THEME_STORAGE_KEY, isThemeMode, type SceneId, type ThemeMode } from "@/types/scene";
 import { AssistantMessage, buildAssistantReply } from "@/lib/kurioAssistant";
+import { finishThemeTransition, transitionTheme } from "@/lib/themeTransition";
 
 function readStoredTheme(): ThemeMode | undefined {
   if (typeof window === "undefined") return undefined;
@@ -117,12 +118,15 @@ export const useExperienceStore = create<ExperienceState>()(
       },
 
       setReducedMotion: (reduced: boolean) => {
+        if (reduced) finishThemeTransition();
         set({ reducedMotion: reduced });
       },
 
       setTheme: (theme: ThemeMode) => {
-        applyThemeToDocument(theme);
-        set({ theme });
+        transitionTheme(theme, () => {
+          applyThemeToDocument(theme);
+          set({ theme });
+        }, get().reducedMotion);
       },
 
       openAssistant: (query?: string) => {

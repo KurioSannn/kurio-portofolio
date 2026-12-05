@@ -1,4 +1,8 @@
 /* Apple Liquid Glass studio surfaces. */
+html[data-theme-transition="clearing"] .experience-shell,
+html[data-theme-transition="revealing"] .experience-shell { transition: background-color 320ms ease; }
+html[data-theme-transition="clearing"] .ios-hero-atmosphere *,
+html[data-theme-transition="revealing"] .ios-hero-atmosphere * { animation-play-state: paused; }
 .glass-filter-definitions { position: fixed; pointer-events: none; }
 .liquid-glass { position: relative; isolation: isolate; }
 .liquid-glass-layer {
@@ -21,6 +25,75 @@ html[data-theme="kosmik"] .liquid-glass-layer {
 html[data-scene="home"] .liquid-glass-layer {
   -webkit-backdrop-filter: blur(14px) saturate(160%);
   backdrop-filter: blur(14px) saturate(160%);
+}
+
+/* Prebaked cloud textures restore depth without a second GPU context or runtime noise baking. */
+.ios-hero-atmosphere {
+  --hero-cloud-texture: url('/images/atmosphere/solar-swirl.webp');
+  --hero-wisp-texture: url('/images/atmosphere/solar-wisp.webp');
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(ellipse at 18% 84%, transparent 5%, #000 64%);
+  mask-image: radial-gradient(ellipse at 18% 84%, transparent 5%, #000 64%);
+}
+.ios-hero-cloud { position: absolute; aspect-ratio: 1; }
+.ios-hero-cloud > span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--hero-cloud-texture) center / contain no-repeat;
+  animation: hero-atmosphere-drift 38s ease-in-out infinite alternate;
+}
+.ios-hero-cloud-primary {
+  left: 63%; top: 43%; width: min(78vw, 1120px);
+  transform: translate(-50%, -50%) rotate(14deg) scale(1.18, .82);
+  opacity: .72;
+}
+.ios-hero-cloud-secondary {
+  left: 68%; top: 40%; width: min(65vw, 940px);
+  transform: translate(-50%, -50%) rotate(-24deg) scale(1.22, .78);
+  opacity: .52;
+}
+.ios-hero-cloud-secondary > span { background-image: var(--hero-wisp-texture); animation-direction: alternate-reverse; animation-duration: 46s; }
+.ios-hero-cloud-tail {
+  left: 23%; top: 22%; width: min(62vw, 890px);
+  transform: translate(-50%, -50%) rotate(28deg) scale(1.36, .68);
+  opacity: .48;
+}
+.ios-hero-cloud-tail > span { animation-duration: 54s; }
+html:is([data-theme="light-blue"], [data-theme="kosmik"]) .ios-hero-atmosphere {
+  --hero-cloud-texture: url('/images/atmosphere/sky-swirl.webp');
+  --hero-wisp-texture: url('/images/atmosphere/sky-wisp.webp');
+}
+html[data-theme="light-blue"] .ios-hero-cloud-primary { opacity: .62; }
+html[data-theme="light-blue"] .ios-hero-cloud-secondary { opacity: .42; }
+html[data-theme="light-blue"] .ios-hero-cloud-tail { opacity: .52; }
+html[data-theme="kosmik"] .ios-hero-cloud-primary { opacity: .14; }
+html[data-theme="kosmik"] .ios-hero-cloud-secondary { opacity: .10; }
+html[data-theme="kosmik"] .ios-hero-cloud-tail { opacity: .08; }
+.ios-hero-snow { display: none; position: absolute; inset: 0; }
+html[data-theme="light-blue"] .ios-hero-snow { display: block; }
+.ios-hero-snow > span {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 7px rgba(224, 249, 255, .9);
+  opacity: .74;
+  animation: hero-snow-drift 24s ease-in-out infinite alternate;
+}
+.ios-hero-snow > span:nth-child(4n)::after {
+  content: ""; position: absolute; inset: -3px;
+  background: linear-gradient(transparent 43%, #fff 43% 57%, transparent 57%), linear-gradient(90deg, transparent 43%, #fff 43% 57%, transparent 57%);
+  opacity: .72;
+}
+.ios-ambient-canvas[data-reduced-motion="true"] .ios-hero-atmosphere * { animation: none; }
+@keyframes hero-atmosphere-drift { from { transform: rotate(-4deg) scale(.98); } to { transform: rotate(5deg) scale(1.04); } }
+@keyframes hero-snow-drift { from { transform: translate3d(-6px, -9px, 0); opacity: .48; } to { transform: translate3d(9px, 20px, 0); opacity: .86; } }
+@media (max-width: 767px) {
+  .ios-hero-cloud-primary { left: 50%; top: 32%; width: 136vw; }
+  .ios-hero-cloud-secondary { left: 56%; top: 31%; width: 112vw; }
+  .ios-hero-cloud-tail { left: 20%; top: 16%; width: 106vw; opacity: .34; }
 }
 
 .viewport-blur { position: fixed; left: 0; right: 0; z-index: 44; pointer-events: none; height: 92px; }

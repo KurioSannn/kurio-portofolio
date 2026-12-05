@@ -68,11 +68,18 @@ function buildCrack(origin: Pt): string {
 
 let activeOverlay: HTMLElement | null = null;
 
+export function clearFrostEdge(): void {
+  const overlay = activeOverlay;
+  activeOverlay = null;
+  overlay?.getAnimations({ subtree: true }).forEach((animation) => animation.cancel());
+  overlay?.remove();
+}
+
 export function triggerFrostEdge(): void {
   if (typeof document === "undefined") return;
 
   // Ganti efek lama agar overlay tidak menumpuk.
-  activeOverlay?.remove();
+  clearFrostEdge();
 
   const at = (ms: number) => ms / TOTAL_MS;
   // Hanya tepi layar yang diburamkan (tengah tetap jernih).

@@ -5,6 +5,7 @@ import * as THREE from "three";
 import { useReducedMotion } from "motion/react";
 import { triggerFrostEdge } from "@/lib/frostEdge";
 import { triggerPageShake } from "@/lib/shakeEffect";
+import { getThemeEffectStrength, isThemeTransitionActive } from "@/lib/themeTransition";
 import { createKurioKExtrudeGeometry } from "./kurioKShape";
 import type { ThemeMode } from "@/types/scene";
 
@@ -68,6 +69,10 @@ const SPIRAL_DURATION = 780;
 const RETURN_DELAY = 940;
 const RETURN_DURATION = 360;
 const ORBIT_TILT = -0.13;
+
+function withThemeReveal(fragmentShader: string) {
+  return `uniform float uThemeReveal;\n${fragmentShader.replace("void main()", "void renderThemeEffect()")}\nvoid main() { renderThemeEffect(); gl_FragColor.a *= uThemeReveal; }`;
+}
 
 /** Deterministic pseudo-random helper in [0, 1) so particle buffers are pure. */
 function deterministicUnit(index: number, channel: number): number {
@@ -197,8 +202,11 @@ const DISK_FRAGMENT_SHADER = /* glsl */ `
       float lightSide = 0.81 + 0.27 * cos(angle + 0.46);
       float hotRim = exp(-lightNormR * 16.0) * (0.58 + uBurst * 0.7);
       float shock = uBurst > 0.002 ? gaussian((lightNormR - uBurstPhase * 0.92) * 22.0) * uBurst * 1.75 : 0.0;
-      lightFade = clamp((cloud.a * 1.15 + hotRim + shock) * lightSide * innerFade * outerFade, 0.0, 0.98);
+      float threadPhase = lightNormR * 172.0 + sin(angle * 3.0 + lightNormR * 8.0) * 1.4 - uTime * 1.1;
+      float threads = 1.0 - smoothstep(0.10, 0.10 + max(fwidth(threadPhase), 0.08), abs(sin(threadPhase)));
+      lightFade = clamp((cloud.a * 1.15 + hotRim + shock + threads * 0.24) * lightSide * innerFade * outerFade, 0.0, 0.98);
       lightCol = mix(cloud.rgb, SOLAR_YELLOW, clamp(hotRim * 0.75, 0.0, 0.8));
+      lightCol = mix(lightCol, SOLAR_WHITE, threads * 0.70);
       lightCol = mix(lightCol, SOLAR_WHITE, clamp(shock * 0.6, 0.0, 0.9));
     }
 
@@ -336,6 +344,9 @@ const HALO_FRAGMENT_SHADER = /* glsl */ `
       lightCol = mix(lightCol, SOLAR_YELLOW, clamp(opticalGoldCorona * 0.86 + lightBellArch * 0.42, 0.0, 0.92));
       lightCol = mix(lightCol, SOLAR_WHITE, clamp(sharpWhitePhoton * 0.84 + outerLensRing * 0.38 + uBurst * 0.38, 0.0, 0.98));
       lightCol = mix(lightCol, weather.rgb, cloudGlow / max(lightTotal + cloudGlow, 0.001));
+      float lensThreadPhase = lensR * 112.0 + lensTwist * 1.1 - uTime * 0.52;
+      float lensThreads = 1.0 - smoothstep(0.08, 0.08 + max(fwidth(lensThreadPhase), 0.06), abs(sin(lensThreadPhase)));
+      lightCol = mix(lightCol, SOLAR_WHITE, lensThreads * clamp(lightBellArch, 0.0, 1.0) * 0.58);
     }
 
     // 2. LIGHT-BLUE BRANCH: Dual optical white-cobalt photon rings + crisp precision Einstein lensing arcs.
@@ -1228,14 +1239,14 @@ export function KurioBlackHole3D({
     const host = canvasHostRef.current;
     if (!host) return;
 
-    const devicePixelRatio = window.devicePixelRatio || 1;
+    // Preserve native CSS-pixel detail on large screens; only cap supersampling.
     const resolvePixelRatio = (width: number, height: number) =>
-      Math.min(devicePixelRatio, 1.35, Math.sqrt(1_100_000 / Math.max(1, width * height)));
+      Math.min(Math.max(1, window.devicePixelRatio || 1), 1.35, Math.max(1, Math.sqrt(2_100_000 / Math.max(1, width * height))));
     let pixelRatio = resolvePixelRatio(window.innerWidth, window.innerHeight);
     let renderer: THREE.WebGLRenderer;
     try {
       renderer = new THREE.WebGLRenderer({
-        antialias: devicePixelRatio <= 1,
+        antialias: true,
         alpha: true,
         powerPreference: "high-performance",
       });
@@ -1565,16 +1576,18 @@ export function KurioBlackHole3D({
     let renderedHeight = 0;
     const syncSize = () => {
       const rect = host.getBoundingClientRect();
-      const w = Math.ceil(rect.width) || host.clientWidth || window.innerWidth || 1280;
-      const h = Math.ceil(rect.height) || host.clientHeight || window.innerHeight || 800;
-      if (w === renderedWidth && h === renderedHeight) return;
+      const w = Math.round(rect.width) || host.clientWidth || window.innerWidth || 1280;
+      const h = Math.round(rect.height) || host.clientHeight || window.innerHeight || 800;
+      const nextPixelRatio = resolvePixelRatio(w, h);
+      if (w === renderedWidth && h === renderedHeight && Math.abs(pixelRatio - nextPixelRatio) < 0.001) return;
       renderedWidth = w;
       renderedHeight = h;
       const layout = computeBlackHoleLayout(w, h);
 
-      pixelRatio = resolvePixelRatio(w, h);
+      pixelRatio = nextPixelRatio;
       renderer.setPixelRatio(pixelRatio);
       bgStarMat.uniforms.uPixelRatio.value = pixelRatio;
+      particleMat.uniforms.uPixelRatio.value = pixelRatio;
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
       camera.position.set(0, 0, layout.cameraZ);
@@ -1586,12 +1599,18 @@ export function KurioBlackHole3D({
     syncSize();
     const ro = new ResizeObserver(syncSize);
     ro.observe(host);
+    window.addEventListener("resize", syncSize);
 
     const wireMat = wireMesh.material as THREE.LineBasicMaterial;
     const innerThroatMat = innerThroatContour.material as THREE.LineBasicMaterial;
     const photonCollarMat = photonCollarContour.material as THREE.LineBasicMaterial;
 
     const themeMaterials = [diskMat, haloMat, particleMat, sphereMat, kMat, kAuraMat, bgStarMat, jetMat, jetBeamMat];
+    const effectMaterials = [diskMat, haloMat, particleMat, kAuraMat, bgStarMat, jetMat, jetBeamMat];
+    for (const material of effectMaterials) {
+      material.uniforms.uThemeReveal = { value: 1 };
+      material.fragmentShader = withThemeReveal(material.fragmentShader);
+    }
     const currentWeights = initialWeights.clone();
     const targetWeights = new THREE.Vector3();
     const throatSolar = new THREE.Color(0xfff3ce);
@@ -1625,6 +1644,13 @@ export function KurioBlackHole3D({
       for (const mat of themeMaterials) {
         (mat.uniforms.uThemeWeights.value as THREE.Vector3).copy(currentWeights);
       }
+      const effectStrength = getThemeEffectStrength();
+      for (const material of effectMaterials) {
+        material.uniforms.uThemeReveal.value = effectStrength;
+        if (isThemeTransitionActive()) {
+          (material.uniforms.uThemeWeights.value as THREE.Vector3).copy(targetWeights);
+        }
+      }
 
       // Match the drawn geometry to the shader bounds, including fading Kosmik frames.
       const showKosmik = currentWeights.z > 0.002;
@@ -1634,33 +1660,33 @@ export function KurioBlackHole3D({
 
       // White geodesic triangles & contour rings
       wireMat.color.setHex(0xffffff);
-      wireMat.opacity =
+      wireMat.opacity = effectStrength * (
         currentWeights.x * 0.46 +
         currentWeights.y * 0.28 +
         currentWeights.z * 0.28 +
-        burstLevel * 0.24;
+        burstLevel * 0.24);
 
       innerThroatMat.color.setRGB(
         throatSolar.r * currentWeights.x + throatBlue.r * currentWeights.y + throatKosmik.r * currentWeights.z,
         throatSolar.g * currentWeights.x + throatBlue.g * currentWeights.y + throatKosmik.g * currentWeights.z,
         throatSolar.b * currentWeights.x + throatBlue.b * currentWeights.y + throatKosmik.b * currentWeights.z
       );
-      innerThroatMat.opacity =
+      innerThroatMat.opacity = effectStrength * (
         currentWeights.x * 0.46 +
         currentWeights.y * 0.48 +
         currentWeights.z * 0.28 +
-        burstLevel * 0.28;
+        burstLevel * 0.28);
 
       photonCollarMat.color.setRGB(
         collarSolar.r * currentWeights.x + collarBlue.r * currentWeights.y + collarKosmik.r * currentWeights.z,
         collarSolar.g * currentWeights.x + collarBlue.g * currentWeights.y + collarKosmik.g * currentWeights.z,
         collarSolar.b * currentWeights.x + collarBlue.b * currentWeights.y + collarKosmik.b * currentWeights.z
       );
-      photonCollarMat.opacity =
+      photonCollarMat.opacity = effectStrength * (
         currentWeights.x * 0.56 +
         currentWeights.y * 0.62 +
         currentWeights.z * 0.38 +
-        burstLevel * 0.30;
+        burstLevel * 0.30);
     };
 
     const timer = new THREE.Timer();
@@ -1671,6 +1697,7 @@ export function KurioBlackHole3D({
     const jetDuration = 2.35;
 
     burstTriggerRef.current = () => {
+      if (isThemeTransitionActive()) return;
       jetGroup.visible = true;
       jetElapsed = 0;
     };
@@ -1688,6 +1715,11 @@ export function KurioBlackHole3D({
       const elapsed = timer.getElapsed();
       const activeTheme = themeRef.current;
       const minimal = reducedRef.current;
+      if (isThemeTransitionActive()) {
+        jetGroup.visible = false;
+        jetElapsed = 0;
+        orbitImpactRef.current = null;
+      }
 
       let burstLevel = 0;
       let burstPhase = 0;
@@ -1721,7 +1753,7 @@ export function KurioBlackHole3D({
       sphereMat.uniforms.uBurst.value = pulse;
       kMat.uniforms.uBurst.value = pulse;
       kAuraMat.uniforms.uBurst.value = pulse;
-      const fracture = !minimal && activeTheme !== "light" && jetGroup.visible
+      const fracture = !minimal && activeTheme === "light-blue" && jetGroup.visible
         ? Math.min(1, jetElapsed / 0.18) * (1 - THREE.MathUtils.smoothstep(jetElapsed, 1.4, jetDuration))
         : 0;
       sphereMat.uniforms.uFracture.value = fracture;
@@ -1812,6 +1844,7 @@ export function KurioBlackHole3D({
       burstTriggerRef.current = null;
       window.cancelAnimationFrame(rafId);
       ro.disconnect();
+      window.removeEventListener("resize", syncSize);
       bgStarGeom.dispose();
       bgStarMat.dispose();
       dayHaloGeom.dispose();
@@ -1999,6 +2032,7 @@ export function KurioBlackHole3D({
   };
 
   const activateCore = () => {
+    if (isThemeTransitionActive()) return;
     burstTriggerRef.current?.();
     if (theme === "light-blue" && !reducedRef.current) triggerFrostEdge();
     if (theme === "light" && !reducedRef.current) triggerPageShake();
@@ -2086,7 +2120,7 @@ export function KurioBlackHole3D({
 
         <button
           type="button"
-          aria-label="Aktifkan monogram K dan efek kaca"
+          aria-label="Aktifkan monogram K"
           onClick={activateCore}
           className="pointer-events-none absolute z-20 rounded-full bg-transparent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-accent-interactive)]"
           style={{ left: layout.centerX - layout.horizonRadius, top: layout.centerY - layout.horizonRadius, width: layout.horizonRadius * 2, height: layout.horizonRadius * 2 }}

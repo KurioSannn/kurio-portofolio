@@ -513,6 +513,31 @@ const atmosphericSprites: AtmosphericSpriteBank = {
   get kosmikGlint() { return cachedSprites.kosmikGlint ??= bakeKosmikGlintSprite(); },
 };
 
+const HeroAtmosphere = React.memo(function HeroAtmosphere() {
+  return (
+    <div className="ios-hero-atmosphere" aria-hidden="true">
+      <div className="ios-hero-cloud ios-hero-cloud-primary"><span /></div>
+      <div className="ios-hero-cloud ios-hero-cloud-secondary"><span /></div>
+      <div className="ios-hero-cloud ios-hero-cloud-tail"><span /></div>
+      <div className="ios-hero-snow">
+        {Array.from({ length: 20 }, (_, index) => (
+          <span
+            key={index}
+            style={{
+              left: `${(seededUnit(index, 101) * 100).toFixed(2)}%`,
+              top: `${(seededUnit(index, 102) * 72).toFixed(2)}%`,
+              width: `${index % 4 === 0 ? 5 : 2}px`,
+              height: `${index % 4 === 0 ? 5 : 2}px`,
+              animationDelay: `${index * -1.7}s`,
+              animationDuration: `${18 + index % 7 * 2}s`,
+            }}
+          />
+        ))}
+      </div>
+    </div>
+  );
+});
+
 function isLightBlueTheme(mode: string): boolean {
   return mode === "light-blue";
 }
@@ -822,6 +847,7 @@ export function AmbientLiquidBackdrop({ hero = false }: { hero?: boolean }) {
       className="ios-ambient-canvas"
       data-reduced-motion={minimal ? "true" : "false"}
       style={{
+        opacity: "var(--theme-fx-intensity, 1)",
         background: isKosmik
           ? undefined
           : isLightBlue
@@ -846,6 +872,8 @@ export function AmbientLiquidBackdrop({ hero = false }: { hero?: boolean }) {
                 : "radial-gradient(ellipse 46% 44% at 64% 43%, rgba(245, 158, 11, 0.28), rgba(217, 119, 6, 0.16) 44%, rgba(254, 243, 199, 0.22) 68%, transparent 84%), radial-gradient(ellipse 44% 38% at 86% 24%, rgba(253, 230, 138, 0.34), transparent 72%), radial-gradient(ellipse 48% 36% at 18% 18%, rgba(253, 230, 138, 0.38), rgba(245, 158, 11, 0.12) 54%, transparent 78%), radial-gradient(ellipse 52% 44% at 18% 78%, rgba(255, 253, 245, 0.76), transparent 72%)",
           }}
         />
+
+        {hero && <HeroAtmosphere />}
 
         {isLightBlue && (
           <svg

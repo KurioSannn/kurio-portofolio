@@ -8,6 +8,7 @@
 }
 
 .heroClouds {
+  --hero-cloud-opacity: .88;
   position: absolute;
   inset: -6%;
   z-index: 0;
@@ -17,7 +18,7 @@
     radial-gradient(ellipse 40% 38% at 86% 28%, rgba(253, 230, 138, 0.34), transparent 76%),
     radial-gradient(ellipse 46% 36% at 18% 18%, rgba(253, 230, 138, 0.42), rgba(245, 158, 11, 0.12) 52%, transparent 78%),
     radial-gradient(ellipse 52% 44% at 16% 74%, rgba(255, 253, 245, 0.78), transparent 76%);
-  opacity: 0.88;
+  opacity: calc(var(--hero-cloud-opacity) * var(--theme-fx-intensity, 1));
   animation: hero-clouds-drift 18s ease-in-out infinite alternate;
 }
 
@@ -27,7 +28,7 @@ html[data-theme="light-blue"] .heroClouds {
     radial-gradient(ellipse 42% 40% at 86% 24%, rgba(165, 243, 252, 0.36), transparent 76%),
     radial-gradient(ellipse 48% 36% at 18% 16%, rgba(165, 243, 252, 0.44), rgba(96, 165, 250, 0.14) 52%, transparent 78%),
     radial-gradient(ellipse 54% 46% at 16% 74%, rgba(255, 255, 255, 0.86), transparent 76%);
-  opacity: 0.92;
+  --hero-cloud-opacity: .92;
 }
 
 html[data-theme="kosmik"] .heroClouds {
@@ -35,7 +36,7 @@ html[data-theme="kosmik"] .heroClouds {
     radial-gradient(820px circle at 62.5% 43%, rgba(59, 130, 246, 0.28), transparent 58%),
     radial-gradient(660px circle at 18% 78%, rgba(30, 64, 175, 0.18), transparent 64%),
     radial-gradient(540px circle at 84% 18%, rgba(56, 189, 248, 0.14), transparent 62%);
-  opacity: 0.88;
+  --hero-cloud-opacity: .88;
 }
 
 /* Soft upper-left atmosphere shares the existing hero cloud drift. */
@@ -185,6 +186,11 @@ html[data-theme="kosmik"] .heroBlackHoleCanvas :global(.orbit-medallion) {
   color: var(--color-text-primary);
   max-width: none;
   opacity: 1;
+}
+
+:global(html[data-theme-transition="clearing"]) .heroAnchorBox :global(h1),
+:global(html[data-theme-transition="revealing"]) .heroAnchorBox :global(h1) {
+  transition: color 320ms ease;
 }
 
 .heroAnchorBox :global(p),
