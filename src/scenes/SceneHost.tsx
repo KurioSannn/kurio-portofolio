@@ -2,17 +2,72 @@
 
 import React, { useRef, useEffect, useCallback, useState } from "react";
 import { MotionConfig } from "motion/react";
-import { SceneId } from "@/types/scene";
+import dynamic from "next/dynamic";
+import type { SceneId } from "@/types/scene";
 import { useExperienceStore } from "@/stores";
-import { executeSceneTransition } from "@/animation/transitions/sceneTransition";
 import { SceneNav } from "./SceneNav";
-import { QuickTravel } from "./QuickTravel";
+import { AsistenKurioMascot } from "@/components/ui/AsistenKurioMascot";
+import { IntroPreloader } from "@/components/ui/IntroPreloader";
 import { HomeScene } from "./HomeScene";
-import { ProfileScene } from "./ProfileScene";
-import { JourneyScene } from "./JourneyScene";
-import { WorksScene } from "./WorksScene";
-import { GalleryScene } from "./GalleryScene";
-import { ContactScene } from "./ContactScene";
+
+const SKELETON_SURFACE = "ios-skeleton-shimmer overflow-hidden rounded-[24px] border border-[var(--color-border-subtle,#dce7f2)] bg-[var(--glass-bg-regular,#edf5fc)] shadow-sm";
+const SKELETON_BAR = "rounded-full bg-[var(--color-bg-chip,#cfdfed)]";
+
+function SceneBentoSkeleton() {
+  return (
+    <div role="status" className="mx-auto w-full max-w-[1180px] px-4 pt-6 sm:px-8 sm:pt-10">
+      <span className="sr-only">Memuat halaman...</span>
+      <div
+        aria-hidden="true"
+        className="ios-skeleton-pulse grid gap-4 motion-safe:animate-pulse motion-reduce:animate-none sm:grid-cols-12 sm:gap-5"
+      >
+        <div className={`${SKELETON_SURFACE} grid gap-3 p-5 sm:col-span-12 sm:p-7`}>
+          <div className={`${SKELETON_BAR} h-3 w-24`} />
+          <div className={`${SKELETON_BAR} h-7 w-2/3 max-w-72 sm:h-9`} />
+        </div>
+        <div className={`${SKELETON_SURFACE} flex min-h-40 flex-col justify-end gap-3 p-5 sm:col-span-7 sm:row-span-2 sm:min-h-64 sm:p-7`}>
+          <div className={`${SKELETON_BAR} h-5 w-2/3`} />
+          <div className={`${SKELETON_BAR} h-3 w-1/2`} />
+        </div>
+        <div className={`${SKELETON_SURFACE} flex min-h-24 items-end p-5 sm:col-span-5`}>
+          <div className={`${SKELETON_BAR} h-4 w-1/2`} />
+        </div>
+        <div className={`${SKELETON_SURFACE} flex min-h-24 items-end p-5 sm:col-span-5`}>
+          <div className={`${SKELETON_BAR} h-4 w-2/3`} />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const ProfileScene = dynamic(() => import("./ProfileScene/ProfileScene").then((mod) => mod.ProfileScene), {
+  ssr: false,
+  loading: () => <SceneBentoSkeleton />,
+});
+const JourneyScene = dynamic(() => import("./JourneyScene/JourneyScene").then((mod) => mod.JourneyScene), {
+  ssr: false,
+  loading: () => <SceneBentoSkeleton />,
+});
+const WorksScene = dynamic(() => import("./WorksScene/WorksScene").then((mod) => mod.WorksScene), {
+  ssr: false,
+  loading: () => <SceneBentoSkeleton />,
+});
+const GalleryScene = dynamic(() => import("./GalleryScene/GalleryScene").then((mod) => mod.GalleryScene), {
+  ssr: false,
+  loading: () => <SceneBentoSkeleton />,
+});
+const ContactScene = dynamic(() => import("./ContactScene/ContactScene").then((mod) => mod.ContactScene), {
+  ssr: false,
+  loading: () => <SceneBentoSkeleton />,
+});
+const QuickTravel = dynamic(() => import("./QuickTravel").then((mod) => mod.QuickTravel), {
+  ssr: false,
+  loading: () => (
+    <p role="status" className="quick-palette px-5 py-4 text-sm" style={{ opacity: 1 }}>
+      Memuat pencarian cepat...
+    </p>
+  ),
+});
 
 const VALID_SCENES: readonly SceneId[] = [
   "home",
@@ -22,6 +77,20 @@ const VALID_SCENES: readonly SceneId[] = [
   "gallery",
   "contact",
 ];
+
+const SCENE_PREFETCH = {
+  profile: () => import("./ProfileScene/ProfileScene"),
+  journey: () => import("./JourneyScene/JourneyScene"),
+  works: () => import("./WorksScene/WorksScene"),
+  gallery: () => import("./GalleryScene/GalleryScene"),
+  contact: () => import("./ContactScene/ContactScene"),
+};
+const prefetchedScenes = new Set<SceneId>();
+function prefetchScene(scene: SceneId) {
+  if (scene === "home" || prefetchedScenes.has(scene)) return;
+  prefetchedScenes.add(scene);
+  void SCENE_PREFETCH[scene]().catch(() => prefetchedScenes.delete(scene));
+}
 
 function isValidScene(id: string | null | undefined): id is SceneId {
   return typeof id === "string" && (VALID_SCENES as readonly string[]).includes(id);
@@ -37,127 +106,112 @@ function readSceneFromLocation(): SceneId | null {
   return null;
 }
 
+let introCompletedThisLoad = false;
+
 export function SceneHost() {
   const currentScene = useExperienceStore((s) => s.currentScene);
-  const transitioning = useExperienceStore((s) => s.transitioning);
   const setScene = useExperienceStore((s) => s.setScene);
-  const setTransitioning = useExperienceStore((s) => s.setTransitioning);
   const reducedMotion = useExperienceStore((s) => s.reducedMotion);
 
   const sceneViewportRef = useRef<HTMLDivElement>(null);
-  const safetyTimeoutRef = useRef<NodeJS.Timeout | null>(null);
-  const pendingHistorySceneRef = useRef<SceneId | null>(null);
-  const currentSceneRef = useRef<SceneId>(currentScene);
-  const transitioningRef = useRef<boolean>(transitioning);
   const [quickTravelOpen, setQuickTravelOpen] = useState(false);
+  const [showIntro, setShowIntro] = useState(() => !introCompletedThisLoad);
+  const [heroReady, setHeroReady] = useState(false);
+  const [sceneLocationReady, setSceneLocationReady] = useState(false);
+
+  const handleBlackHoleReady = useCallback(() => {
+    setHeroReady(true);
+  }, []);
+
+  const handleIntroDone = useCallback(() => {
+    introCompletedThisLoad = true;
+    setShowIntro(false);
+  }, []);
 
   useEffect(() => {
-    currentSceneRef.current = currentScene;
+    if (quickTravelOpen) return;
+
+    // The palette handles its own shortcuts while mounted.
+    const openOnShortcut = (event: KeyboardEvent) => {
+      if (event.defaultPrevented) return;
+      const target = event.target;
+      const typing = target instanceof HTMLElement &&
+        (target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName));
+      const shortcut = (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k";
+      if (!shortcut && (event.key !== "/" || typing || event.altKey || event.ctrlKey || event.metaKey)) return;
+      if (document.querySelector('dialog[open], [role="dialog"][aria-modal="true"]')) return;
+      event.preventDefault();
+      setQuickTravelOpen(true);
+    };
+
+    window.addEventListener("keydown", openOnShortcut);
+    return () => window.removeEventListener("keydown", openOnShortcut);
+  }, [quickTravelOpen]);
+
+  useEffect(() => {
+    if (typeof document !== "undefined") {
+      document.documentElement.dataset.scene = currentScene;
+    }
   }, [currentScene]);
 
   useEffect(() => {
-    transitioningRef.current = transitioning;
-  }, [transitioning]);
+    return () => {
+      if (typeof document !== "undefined") {
+        delete document.documentElement.dataset.scene;
+      }
+    };
+  }, []);
 
-  const handleSceneTransition = useCallback(
-    (nextScene: SceneId, pushHistory: boolean = true) => {
-      if (transitioningRef.current || nextScene === currentSceneRef.current) return;
+  const selectScene = useCallback(
+    (nextScene: SceneId, pushHistory = true) => {
+      if (nextScene === useExperienceStore.getState().currentScene) return;
 
-      if (pushHistory && typeof window !== "undefined") {
-        window.history.pushState({ scene: nextScene }, "", `${window.location.pathname}#${nextScene}`);
+      if (pushHistory) {
+        window.history.pushState({ scene: nextScene }, "", window.location.pathname + "#" + nextScene);
       }
 
-      if (reducedMotion) {
-        window.scrollTo({ top: 0, behavior: "instant" });
-        setScene(nextScene);
-        window.requestAnimationFrame(() => sceneViewportRef.current?.focus({ preventScroll: true }));
-        return;
-      }
-
-      setTransitioning(true);
-
-      if (safetyTimeoutRef.current) clearTimeout(safetyTimeoutRef.current);
-      safetyTimeoutRef.current = setTimeout(() => {
-        setTransitioning(false);
-      }, 950);
-
-      executeSceneTransition({
-        element: sceneViewportRef.current,
-        fromScene: currentSceneRef.current,
-        toScene: nextScene,
-        type: "fade",
-        onSwap: () => {
-          window.scrollTo({ top: 0, behavior: "instant" });
-          setScene(nextScene);
-          window.requestAnimationFrame(() => sceneViewportRef.current?.focus({ preventScroll: true }));
-        },
-        onComplete: () => {
-          if (safetyTimeoutRef.current) clearTimeout(safetyTimeoutRef.current);
-          setTransitioning(false);
-        },
-      });
+      setScene(nextScene);
+      window.requestAnimationFrame(() => sceneViewportRef.current?.focus({ preventScroll: true }));
     },
-    [reducedMotion, setScene, setTransitioning]
+    [setScene]
   );
 
-  // Sync URL hash / ?scene= once on mount and subscribe cleanly to browser navigation
   useEffect(() => {
-    if (typeof window === "undefined") return;
-
     const initialTarget = readSceneFromLocation();
     if (initialTarget) {
-      if (initialTarget !== currentSceneRef.current) {
-        setScene(initialTarget);
-      }
-      if (window.location.search.includes("scene=") || window.location.hash !== `#${initialTarget}`) {
-        window.history.replaceState({ scene: initialTarget }, "", `${window.location.pathname}#${initialTarget}`);
+      setScene(initialTarget);
+      if (window.location.search.includes("scene=") || window.location.hash !== "#" + initialTarget) {
+        window.history.replaceState({ scene: initialTarget }, "", window.location.pathname + "#" + initialTarget);
       }
     } else if (!window.location.hash) {
-      window.history.replaceState(
-        { scene: currentSceneRef.current },
-        "",
-        `${window.location.pathname}#${currentSceneRef.current}`
-      );
+      const scene = useExperienceStore.getState().currentScene;
+      window.history.replaceState({ scene }, "", window.location.pathname + "#" + scene);
     }
 
-    const handleLocationChange = (e?: PopStateEvent) => {
-      const stateScene = e?.state?.scene;
-      const target = isValidScene(stateScene) ? stateScene : readSceneFromLocation();
-      if (!target) return;
-      if (transitioningRef.current) {
-        pendingHistorySceneRef.current = target;
-      } else if (target !== currentSceneRef.current) {
-        handleSceneTransition(target, false);
-      }
+    const handleLocationChange = () => {
+      const target = readSceneFromLocation();
+      if (target) selectScene(target, false);
     };
+
+    const readyFrame = requestAnimationFrame(() => setSceneLocationReady(true));
 
     window.addEventListener("popstate", handleLocationChange);
-    const handleHashChange = () => handleLocationChange();
-    window.addEventListener("hashchange", handleHashChange);
+    window.addEventListener("hashchange", handleLocationChange);
     return () => {
+      cancelAnimationFrame(readyFrame);
       window.removeEventListener("popstate", handleLocationChange);
-      window.removeEventListener("hashchange", handleHashChange);
-      if (safetyTimeoutRef.current) clearTimeout(safetyTimeoutRef.current);
+      window.removeEventListener("hashchange", handleLocationChange);
     };
-  }, [setScene, handleSceneTransition]);
-
-  useEffect(() => {
-    if (transitioning || !pendingHistorySceneRef.current) return;
-    const pendingScene = pendingHistorySceneRef.current;
-    pendingHistorySceneRef.current = null;
-    if (pendingScene !== currentScene) handleSceneTransition(pendingScene, false);
-  }, [currentScene, handleSceneTransition, transitioning]);
-
-  const status = transitioning ? "transitioning" : "active";
+  }, [selectScene, setScene]);
 
   return (
     <MotionConfig reducedMotion={reducedMotion ? "always" : "user"}>
-      <div className="scene-host" data-reduced-motion={reducedMotion}>
+      <div className="scene-host" data-scene={currentScene} data-reduced-motion={reducedMotion}>
         <SceneNav
           currentScene={currentScene}
-          onSelectScene={(scene) => handleSceneTransition(scene, true)}
+          onSelectScene={selectScene}
+          onIntentScene={prefetchScene}
           onOpenQuickTravel={() => setQuickTravelOpen(true)}
-          transitioning={transitioning}
         />
 
         <div
@@ -168,55 +222,39 @@ export function SceneHost() {
           aria-labelledby={`tab-${currentScene}`}
           className="scene-viewport outline-none"
         >
-          {currentScene === "home" && (
-            <HomeScene
-              isActive
-              status={status}
-              onNavigate={(scene) => handleSceneTransition(scene, true)}
-            />
-          )}
-          {currentScene === "profile" && (
-            <ProfileScene
-              isActive
-              status={status}
-              onNavigate={(scene) => handleSceneTransition(scene, true)}
-            />
-          )}
-          {currentScene === "journey" && (
-            <JourneyScene
-              isActive
-              status={status}
-              onNavigate={(scene) => handleSceneTransition(scene, true)}
-            />
-          )}
-          {currentScene === "works" && (
-            <WorksScene
-              isActive
-              status={status}
-              onNavigate={(scene) => handleSceneTransition(scene, true)}
-            />
-          )}
-          {currentScene === "gallery" && (
-            <GalleryScene
-              isActive
-              status={status}
-              onNavigate={(scene) => handleSceneTransition(scene, true)}
-            />
-          )}
-          {currentScene === "contact" && (
-            <ContactScene
-              isActive
-              status={status}
-              onNavigate={(scene) => handleSceneTransition(scene, true)}
-            />
-          )}
+          <div key={currentScene} className="ios-scene-enter min-h-full opacity-100">
+            {currentScene === "home" && (
+              <HomeScene
+                isActive
+                status="active"
+                onNavigate={selectScene}
+                onBlackHoleReady={handleBlackHoleReady}
+                load3D={sceneLocationReady}
+              />
+            )}
+            {currentScene === "profile" && <ProfileScene onNavigate={selectScene} />}
+            {currentScene === "journey" && <JourneyScene />}
+            {currentScene === "works" && <WorksScene />}
+            {currentScene === "gallery" && <GalleryScene />}
+            {currentScene === "contact" && <ContactScene />}
+          </div>
         </div>
 
-        <QuickTravel
-          open={quickTravelOpen}
-          onOpenChange={setQuickTravelOpen}
-          onNavigate={(scene) => handleSceneTransition(scene, true)}
+        {quickTravelOpen && (
+          <QuickTravel open onOpenChange={setQuickTravelOpen} onNavigate={selectScene} />
+        )}
+
+        <AsistenKurioMascot
+          onNavigate={selectScene}
         />
+
+        {showIntro && currentScene === "home" && (
+          <IntroPreloader
+            sceneReady={heroReady}
+            reducedMotion={reducedMotion}
+            onDone={handleIntroDone}
+          />
+        )}
       </div>
     </MotionConfig>
   );

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <defs>
+    <linearGradient id="kb-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#050814"/>
+      <stop offset="55%" stop-color="#0d172e"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <radialGradient id="kb-glow" cx="0.65" cy="0.45" r="0.55">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#kb-bg)"/>
+  <rect width="1200" height="750" fill="url(#kb-glow)"/>
+
+  <rect x="74" y="64" width="1052" height="622" rx="34" fill="#ffffff" fill-opacity="0.06" stroke="#7dd3fc" stroke-opacity="0.26" stroke-width="1.5"/>
+  <rect x="75" y="65" width="1050" height="58" rx="34" fill="#030712" fill-opacity="0.72"/>
+  <circle cx="116" cy="94" r="7" fill="#fb7185"/>
+  <circle cx="140" cy="94" r="7" fill="#fbbf24"/>
+  <circle cx="164" cy="94" r="7" fill="#34d399"/>
+  <text x="196" y="99" fill="#e2e8f0" font-family="ui-monospace,monospace" font-size="13.5" font-weight="600">kurio-brain / local_first_intelligence_engine.py</text>
+  <rect x="920" y="79" width="176" height="30" rx="15" fill="#0ea5e9" fill-opacity="0.22" stroke="#38bdf8" stroke-opacity="0.48"/>
+  <text x="1008" y="99" text-anchor="middle" fill="#bae6fd" font-family="ui-monospace,monospace" font-size="11.5" font-weight="700">PYTHON LOCAL-FIRST</text>
+
+  <!-- Architecture Diagram -->
+  <g transform="translate(114, 158)">
+    <text x="0" y="24" fill="#7dd3fc" font-family="ui-monospace,monospace" font-size="12" font-weight="700" letter-spacing="1.2">SEPARATION OF CONCERNS ARCHITECTURE</text>
+    <text x="0" y="66" fill="#ffffff" font-family="system-ui,-apple-system,sans-serif" font-size="34" font-weight="700">Kurio Brain</text>
+    <text x="0" y="96" fill="#cbd5e1" font-family="system-ui,-apple-system,sans-serif" font-size="15">Mesin kecerdasan personal lokal untuk laptop Windows, terpisah dari lapisan bicara AI.</text>
+  </g>
+
+  <!-- Left Core Brain Layer -->
+  <rect x="114" y="294" width="450" height="346" rx="26" fill="#0b1326" stroke="#38bdf8" stroke-opacity="0.48" stroke-width="1.5"/>
+  <text x="144" y="334" fill="#38bdf8" font-family="ui-monospace,monospace" font-size="12" font-weight="700">OTAK LOKAL DETERMINISTIK (PYTHON)</text>
+  <g transform="translate(144, 356)">
+    <rect x="0" y="0" width="184" height="72" rx="14" fill="#172554" stroke="#60a5fa" stroke-opacity="0.35"/>
+    <text x="18" y="30" fill="#ffffff" font-family="system-ui,-apple-system,sans-serif" font-size="14" font-weight="700">Perencanaan</text>
+    <text x="18" y="52" fill="#93c5fd" font-family="ui-monospace,monospace" font-size="11">Local Planner DAG</text>
+
+    <rect x="206" y="0" width="184" height="72" rx="14" fill="#172554" stroke="#60a5fa" stroke-opacity="0.35"/>
+    <text x="224" y="30" fill="#ffffff" font-family="system-ui,-apple-system,sans-serif" font-size="14" font-weight="700">Bukti &amp; Audit</text>
+    <text x="224" y="52" fill="#93c5fd" font-family="ui-monospace,monospace" font-size="11">Verified Evidence Log</text>
+
+    <rect x="0" y="92" width="184" height="72" rx="14" fill="#172554" stroke="#60a5fa" stroke-opacity="0.35"/>
+    <text x="18" y="122" fill="#ffffff" font-family="system-ui,-apple-system,sans-serif" font-size="14" font-weight="700">Izin &amp; Guardrail</text>
+    <text x="18" y="144" fill="#93c5fd" font-family="ui-monospace,monospace" font-size="11">Strict Policy Gate</text>
+
+    <rect x="206" y="92" width="184" height="72" rx="14" fill="#172554" stroke="#60a5fa" stroke-opacity="0.35"/>
+    <text x="224" y="122" fill="#ffffff" font-family="system-ui,-apple-system,sans-serif" font-size="14" font-weight="700">Memori Aktivitas</text>
+    <text x="224" y="144" fill="#93c5fd" font-family="ui-monospace,monospace" font-size="11">Daily Pattern Graph</text>
+  </g>
+  <rect x="144" y="544" width="390" height="62" rx="14" fill="#111c35" stroke="#34d399" stroke-opacity="0.38"/>
+  <text x="164" y="571" fill="#6ee7b7" font-family="ui-monospace,monospace" font-size="11.5" font-weight="700">PRINSIP INTI</text>
+  <text x="164" y="592" fill="#e2e8f0" font-family="system-ui,-apple-system,sans-serif" font-size="12.5">Model eksternal hanya talk layer, tidak pernah mengambil alih memori.</text>
+
+  <!-- Connector Arrow -->
+  <path d="M578 468 H648" stroke="#38bdf8" stroke-width="3" stroke-dasharray="6 5"/>
+  <polygon points="658,468 644,460 644,476" fill="#38bdf8"/>
+
+  <!-- Right Interchangeable Talk Layer -->
+  <rect x="668" y="294" width="418" height="346" rx="26" fill="#0b1326" stroke="#ffffff" stroke-opacity="0.18"/>
+  <text x="698" y="334" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="12" font-weight="700">TALK LAYER INTERCHANGEABLE</text>
+  <g transform="translate(698, 358)">
+    <rect x="0" y="0" width="358" height="74" rx="16" fill="#1e293b" stroke="#38bdf8" stroke-opacity="0.4"/>
+    <text x="20" y="32" fill="#ffffff" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="700">Model Lokal Qwen (Companion)</text>
+    <text x="20" y="54" fill="#7dd3fc" font-family="ui-monospace,monospace" font-size="11.5">Dataset + GPU Runtime + Fine-Tuning</text>
+
+    <rect x="0" y="92" width="358" height="74" rx="16" fill="#1e293b" stroke="#818cf8" stroke-opacity="0.4"/>
+    <text x="20" y="124" fill="#ffffff" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="700">Gemini API Layer</text>
+    <text x="20" y="146" fill="#c7d2fe" font-family="ui-monospace,monospace" font-size="11.5">Komunikasi natural terisolasi dari bukti lokal</text>
+
+    <rect x="0" y="184" width="358" height="74" rx="16" fill="#1e293b" stroke="#34d399" stroke-opacity="0.4"/>
+    <text x="20" y="216" fill="#ffffff" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="700">Deterministic Rules Engine</text>
+    <text x="20" y="238" fill="#6ee7b7" font-family="ui-monospace,monospace" font-size="11.5">Fallback instan 100% offline &amp; prediktif</text>
+  </g>
+</svg>

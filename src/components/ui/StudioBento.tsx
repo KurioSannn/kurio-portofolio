@@ -1,39 +1,62 @@
 "use client";
 
-import Image from "next/image";
-import { Code, GameController, PaintBrush, MapPin, Sparkle } from "@phosphor-icons/react";
-import { TechStack } from "./TechStack";
+import { Code, GameController, PaintBrush, Sparkle } from "@phosphor-icons/react";
+import { TECH_TOOL_COUNT, TechStack } from "./TechStack";
 import type { SceneId } from "@/types/scene";
 
-export function StudioBento({ onNavigate }: { onNavigate?: (scene: SceneId) => void }) {
+export interface StudioBentoProps {
+  onNavigate?: (scene: SceneId) => void;
+  ctaLabel?: string;
+  ctaScene?: SceneId;
+}
+
+export function StudioBento({
+  onNavigate,
+  ctaLabel = "Semua Karya",
+  ctaScene = "works",
+}: StudioBentoProps) {
   return (
-    <section id="studio-bento" className="studio-bento" aria-label="Di balik Kurio Studio">
-      <article className="studio-bento-focus ios-glass">
-        <div className="studio-eyebrow"><Sparkle size={16} aria-hidden="true" /> Di balik layar</div>
-        <h2>Satu rasa ingin tahu.<br /><span>Banyak cara berkarya.</span></h2>
-        <p>Merangkai kode, gambar, dan cerita menjadi pengalaman yang terasa hidup.</p>
-        <div className="studio-disciplines">
-          <span><GameController size={20} aria-hidden="true" /> Pengembangan gim</span>
-          <span><PaintBrush size={20} aria-hidden="true" /> Ilustrasi karakter</span>
-          <span><Code size={20} aria-hidden="true" /> Web interaktif</span>
+    <section
+      id="studio-bento"
+      className="bento-tile p-3.5 flex flex-col justify-start gap-3"
+      aria-label={`Perangkat dan ${TECH_TOOL_COUNT} teknologi Kurio Studio`}
+    >
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--color-border-subtle)]">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0">
+          <span className="studio-eyebrow">
+            <Sparkle size={14} weight="fill" aria-hidden="true" /> {TECH_TOOL_COUNT} Teknologi Inti
+          </span>
+          <span className="hidden sm:inline text-xs text-[var(--color-text-muted)]">
+            Dari konsep desain hingga produksi
+          </span>
         </div>
-      </article>
-      <article className="studio-bento-person ios-glass">
-        <div className="studio-person-avatar">
-          <Image src="/images/kurio/PORTO.webp" alt="Cleo Firman Ferdinand" fill sizes="90px" className="object-contain" />
+
+        <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold text-[var(--color-text-secondary)]">
+          <span className="inline-flex items-center gap-1">
+            <GameController size={13} className="text-[var(--color-accent-interactive)]" aria-hidden="true" />
+            Godot 4
+          </span>
+          <span className="inline-flex items-center gap-1">
+            <Code size={13} className="text-[var(--color-accent-interactive)]" aria-hidden="true" />
+            Web &amp; AI
+          </span>
+          <span className="inline-flex items-center gap-1">
+            <PaintBrush size={13} className="text-[var(--color-accent-interactive)]" aria-hidden="true" />
+            UI/UX &amp; Seni
+          </span>
+          {onNavigate && (
+            <button
+              type="button"
+              onClick={() => onNavigate(ctaScene)}
+              className="ml-1 text-[11px] font-bold text-[var(--color-accent-interactive)] hover:underline cursor-pointer"
+            >
+              {ctaLabel} →
+            </button>
+          )}
         </div>
-        <div className="studio-eyebrow">Kreator independen</div>
-        <h3>Cleo Firman<br />Ferdinand.</h3>
-        <p><MapPin size={15} aria-hidden="true" /> Berkarya dari Indonesia</p>
-        <button type="button" className="studio-text-button" onClick={() => onNavigate?.("profile")}>Mengenal Kurio</button>
-      </article>
-      <article className="studio-bento-tools ios-glass">
-        <div className="studio-section-heading">
-          <div><span className="studio-eyebrow">Perangkat kreatif</span><h3>Ide bertemu teknologi.</h3></div>
-          <p>Dari sketsa pertama hingga interaksi terakhir.</p>
-        </div>
-        <TechStack />
-      </article>
+      </div>
+
+      <TechStack compact />
     </section>
   );
 }

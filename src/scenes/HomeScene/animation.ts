@@ -4,17 +4,15 @@ import { gsap, isReducedMotionPreferred, EASING, DURATION, exitScene } from "@/a
 export const homeAnimation: SceneAnimationController = {
   enter: (el) => {
     if (!el || isReducedMotionPreferred()) return;
-    const cards = el.querySelectorAll('[data-animate="bento"]');
-    if (!cards.length) return;
+    const anchor = el.querySelector('[data-animate="hero-anchor"]');
+    if (!anchor) return;
     gsap.fromTo(
-      cards,
-      { opacity: 0, y: 18, scale: 0.985 },
+      anchor,
+      { opacity: 0.92, y: 10 },
       {
         opacity: 1,
         y: 0,
-        scale: 1,
-        duration: DURATION.normal,
-        stagger: 0.07,
+        duration: DURATION.fast,
         ease: EASING.cinematicOut,
         clearProps: "transform,opacity",
       }

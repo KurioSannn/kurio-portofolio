@@ -1,13 +1,13 @@
 "use client";
 
-import React, { useRef, useEffect, useState } from "react";
+import React, { useState, useMemo } from "react";
 import Image from "next/image";
-import { SceneProps } from "@/types/scene";
-import { SceneTitle, FantasyFrame, DecorativeDivider, GameButton } from "@/components/ui";
-import { journeyAnimation } from "./animation";
+import Link from "next/link";
+import { ArrowUpRight, CaretLeft, CaretRight, VideoCamera } from "@phosphor-icons/react";
+import { getProjectDestination } from "@/lib/projectLinks";
 import styles from "./JourneyScene.module.css";
 
-type JourneyCategory = "all" | "milestone" | "works" | "education" | "organization";
+type JourneyCategory = "all" | "work" | "milestone" | "education" | "organization";
 
 interface JourneyWaypoint {
   id: string;
@@ -19,263 +19,328 @@ interface JourneyWaypoint {
   categoryLabel: string;
   summary: string;
   highlights: string[];
-  image?: string;
-  imageAlt?: string;
+  stack: string[];
+  works?: { slug: string; label: string }[];
+  media?: { src: string; alt: string };
 }
 
 const WAYPOINTS: JourneyWaypoint[] = [
   {
-    id: "wp-5",
+    id: "ptpn",
+    waypointNumber: "06",
+    period: "2026 - Sekarang",
+    role: "Fullstack Developer Intern",
+    organization: "BUMN PT Perkebunan Nusantara I Regional 5, Surabaya",
+    category: "work",
+    categoryLabel: "Magang",
+    summary:
+      "Mengembangkan ARCANA untuk otomatisasi pencatatan dan distribusi kebun secara real-time. Membangun E-Library & LMS yang menghubungkan koleksi perpustakaan digital dengan alur pembelajaran ala Google Classroom.",
+    highlights: ["Pencatatan kebun", "Distribusi real-time", "Perpustakaan dan LMS"],
+    stack: ["Pengembangan Fullstack", "Sistem Web"],
+    works: [
+      { slug: "arcana-ptpn", label: "ARCANA" },
+      { slug: "elibrary-lms", label: "E-Library & LMS" },
+    ],
+    media: { src: "/images/projects/arcana-ptpn.svg", alt: "Poster studi kasus ARCANA PTPN" },
+  },
+  {
+    id: "mijiale",
     waypointNumber: "05",
-    period: "2024 sampai Sekarang",
-    role: "Pengarah Seni dan Komisi Ilustrasi",
-    organization: "Kurio Creative Studio",
-    category: "milestone",
-    categoryLabel: "Tonggak Studio",
+    period: "2026 - Sekarang",
+    role: "IT Support Technician",
+    organization: "PT Mijiale Sukses Indonesia, remote, Mojokerto",
+    category: "work",
+    categoryLabel: "Pekerjaan",
     summary:
-      "Mendirikan dan mengembangkan Kurio Studio sebagai entitas komisi ilustrasi dan desain grafis independen. Memproduksi lebih dari 50 karya visual karakter anime, key visual, dan identitas merek komersial untuk klien lokal dan internasional.",
-    highlights: [
-      "50+ Karya Visual Klien Selesai",
-      "Spesialisasi Ilustrasi Karakter Anime",
-      "Alur Komisi Web Langsung",
-    ],
-    image: "/images/kurio/PORTO.webp",
-    imageAlt: "Potret Kurio Studio",
+      "Mengonfigurasi akses remote CCTV untuk mendukung pemantauan lintas negara dari China. Menangani troubleshooting jaringan, DDNS, port forwarding, dan konektivitas Hikvision untuk menjaga akses CCTV tetap stabil.",
+    highlights: ["Akses CCTV dari China", "Troubleshooting jaringan", "Konektivitas Hikvision"],
+    stack: ["Hikvision", "DDNS", "Port forwarding"],
   },
   {
-    id: "wp-4",
+    id: "veteran-robotika",
     waypointNumber: "04",
-    period: "2023 sampai 2024",
-    role: "Perancang Visual dan Seniman Karakter",
-    organization: "Grinbuds dan Donyard",
-    category: "works",
-    categoryLabel: "Karya Merek",
-    summary:
-      "Merancang konsep karakter maskot Grinbuds dan identitas visual Donyard. Mengembangkan set karakter orisinal, kemasan produk kreatif, dan materi promosi digital dengan konsistensi visual tinggi.",
-    highlights: [
-      "Desain Maskot dan Lembar Ekspresi",
-      "Tata Letak Kemasan Produk Kreatif",
-      "Visual Utama Promosi",
-    ],
-    image: "/images/kurio/grinbuds.webp",
-    imageAlt: "Desain Maskot Grinbuds",
+    period: "2026 - Sekarang",
+    role: "Kepala Departemen Media Kreatif",
+    organization: "Veteran Robotika, UPN \"Veteran\" Jawa Timur",
+    category: "organization",
+    categoryLabel: "Organisasi",
+    summary: "Mengawasi dan memelihara situs web resmi Veteran Robotics sebagai bagian dari kepemimpinan Departemen Media Kreatif.",
+    highlights: ["Kepemimpinan media kreatif", "Pemeliharaan situs resmi"],
+    stack: ["Web", "Media Kreatif"],
   },
   {
-    id: "wp-3",
+    id: "kompetisi",
     waypointNumber: "03",
-    period: "2022 sampai 2023",
-    role: "Perancang Konsep dan Ilustrator Utama",
-    organization: "Proyek Visual Nusatales",
-    category: "works",
-    categoryLabel: "Karya Cerita",
+    period: "2026",
+    role: "Penghargaan Hackathon dan Desain Web",
+    organization: "ExplorAItion (Komdigi x Ngalup.co) & HMIF Tour X IT Days",
+    category: "milestone",
+    categoryLabel: "Kompetisi",
     summary:
-      "Merancang aset visual cerita dan ilustrasi latar belakang untuk proyek Nusatales. Mengintegrasikan elemen folklor nusantara ke dalam estetika anime modern dengan atmosfer pencahayaan yang mendalam.",
-    highlights: [
-      "Seni Latar Lingkungan Penuh",
-      "Konsep Karakter dan Kostum",
-      "Komposisi Adegan Naratif",
+      "CLARA meraih Best Innovation Product di Hackathon ExplorAItion. PACUL meraih Juara 1 Lomba Web Design HMIF Tour X IT Days di Universitas Nurtanio Bandung.",
+    highlights: ["CLARA: Best Innovation Product", "PACUL: Juara 1 Web Design"],
+    stack: ["Next.js", "TypeScript", "UI/UX"],
+    works: [
+      { slug: "clara", label: "CLARA" },
+      { slug: "pacul", label: "PACUL" },
     ],
-    image: "/images/kurio/nusatales.webp",
-    imageAlt: "Visual Cerita Nusatales",
+    media: { src: "/images/projects/clara.svg", alt: "Poster studi kasus CLARA" },
   },
   {
-    id: "wp-2",
+    id: "seleksi-dan-beasiswa",
     waypointNumber: "02",
-    period: "2021 sampai 2023",
-    role: "Studi Sarjana Media Visual",
-    organization: "Universitas Pembangunan Nasional Veteran",
+    period: "2026",
+    role: "PMW, INBIS, GenBI & GSA",
+    organization: "UPN \"Veteran\" Jawa Timur, Bank Indonesia, Google Student Ambassador",
+    category: "milestone",
+    categoryLabel: "Seleksi & Beasiswa",
+    summary:
+      "NusaTales dan LINGOLAND lolos seleksi PMW dan INBIS UPNVJT. Menerima Beasiswa GenBI Bank Indonesia 2026, mengembangkan COMPRO GENBI, dan masuk GSA 2026.",
+    highlights: ["Lolos PMW & INBIS UPNVJT", "Beasiswa GenBI BI 2026", "GSA 2026"],
+    stack: ["UI/UX", "Frontend", "CMS"],
+    works: [
+      { slug: "nusatales", label: "NusaTales" },
+      { slug: "lingoland", label: "LINGOLAND" },
+      { slug: "genbi-hub", label: "COMPRO GENBI" },
+    ],
+    media: { src: "/images/projects/genbi-hub.svg", alt: "Poster portal dan CMS COMPRO GENBI" },
+  },
+  {
+    id: "informatika",
+    waypointNumber: "01",
+    period: "2024 - Sekarang",
+    role: "Mahasiswa S-1 Informatika",
+    organization: "UPN \"Veteran\" Jawa Timur",
     category: "education",
     categoryLabel: "Pendidikan",
     summary:
-      "Menempuh pendidikan akademis dengan fokus pada Desain Grafis, Teori Warna, Komposisi Visual, dan Multimedia Digital. Mengasah disiplin teknis dalam perancangan layout dan perangkat lunak industri kreatif.",
-    highlights: [
-      "Pemikiran Desain dan Komunikasi Visual",
-      "Tipografi Digital dan Komposisi",
-      "Proyek Multimedia Terpadu",
+      "Menempuh studi Informatika sambil mengembangkan keterampilan desain UI/UX, Web & AI, dan pembuatan gim. Proyek pribadi meliputi Kurio Studio Toolkit dan Dear, Tomorrow., gim 3D cozy berbasis Godot Engine tentang keseharian anak SMA dengan nuansa budaya Indonesia dan Jepang.",
+    highlights: ["S-1 Informatika", "Kurio Studio Toolkit", "Dear, Tomorrow."],
+    stack: ["Figma", "TypeScript", "Godot 4"],
+    works: [
+      { slug: "kurio-studio", label: "Kurio Studio Toolkit" },
+      { slug: "dear-tomorrow", label: "Dear, Tomorrow." },
     ],
-    image: "/images/kurio/myupn.webp",
-    imageAlt: "Perjalanan Akademis di UPN Veteran",
-  },
-  {
-    id: "wp-1",
-    waypointNumber: "01",
-    period: "2020 sampai 2022",
-    role: "Kontributor Seni Digital dan Pameran Komunitas",
-    organization: "Kolektif Kreatif GoPaint",
-    category: "organization",
-    categoryLabel: "Komunitas Seni",
-    summary:
-      "Aktif berpartisipasi dalam pameran seni digital kolektif, lokakarya ilustrasi, dan kompetisi desain daring. Membangun fondasi teknik pewarnaan digital sel-shading dan soft-shading menggunakan Ibis Paint X.",
-    highlights: [
-      "Pameran Ilustrasi Digital",
-      "Finalis Speedpaint Komunitas",
-      "Lokakarya Ibis Paint X",
-    ],
-    image: "/images/kurio/gopaint.webp",
-    imageAlt: "Pameran Seni Digital GoPaint",
+    media: { src: "/images/projects/dear-tomorrow.svg", alt: "Poster gim 3D Dear, Tomorrow." },
   },
 ];
 
 const FILTER_OPTIONS: { id: JourneyCategory; label: string }[] = [
-  { id: "all", label: "Semua (5)" },
-  { id: "milestone", label: "Studio" },
-  { id: "works", label: "Karya Kreatif" },
+  { id: "all", label: `Semua (${WAYPOINTS.length})` },
+  { id: "work", label: "Karier" },
+  { id: "milestone", label: "Prestasi" },
   { id: "education", label: "Pendidikan" },
-  { id: "organization", label: "Komunitas" },
+  { id: "organization", label: "Organisasi" },
 ];
 
-export function JourneyScene({ isActive, onNavigate }: SceneProps) {
-  const containerRef = useRef<HTMLDivElement>(null);
+export function JourneyScene() {
   const [selectedFilter, setSelectedFilter] = useState<JourneyCategory>("all");
+  const [selectedId, setSelectedId] = useState<string>(WAYPOINTS[0].id);
 
-  useEffect(() => {
-    if (isActive && containerRef.current) {
-      journeyAnimation.enter(containerRef.current);
+  const filteredWaypoints = useMemo(
+    () =>
+      selectedFilter === "all"
+        ? WAYPOINTS
+        : WAYPOINTS.filter((wp) => wp.category === selectedFilter),
+    [selectedFilter]
+  );
+
+  const activeIndex = Math.max(
+    0,
+    filteredWaypoints.findIndex((wp) => wp.id === selectedId)
+  );
+  const activeWp = filteredWaypoints[activeIndex] ?? WAYPOINTS[0];
+
+  const handleFilterChange = (category: JourneyCategory) => {
+    setSelectedFilter(category);
+    const list = category === "all" ? WAYPOINTS : WAYPOINTS.filter((wp) => wp.category === category);
+    if (list[0]) {
+      setSelectedId(list[0].id);
     }
-  }, [isActive, selectedFilter]);
+  };
 
-  const filteredWaypoints =
-    selectedFilter === "all"
-      ? WAYPOINTS
-      : WAYPOINTS.filter((wp) => wp.category === selectedFilter);
+  const stepChapter = (delta: number) => {
+    if (filteredWaypoints.length === 0) return;
+    const nextIdx = (activeIndex + delta + filteredWaypoints.length) % filteredWaypoints.length;
+    setSelectedId(filteredWaypoints[nextIdx].id);
+  };
 
   return (
-    <div ref={containerRef} className={styles.container}>
-      <div className={`${styles.heroCard} ios-glass-elevated`}>
-        <div className={styles.heroCopy}>
-          <SceneTitle
-            align="left"
-            chapter="02 Pengalaman"
-            title="Jejak Perjalanan"
-            subtitle="Ikuti tonggak kreatif yang membentuk Kurio, dari pameran komunitas digital hingga memimpin studio kreatif independen."
-          />
-          <div className={styles.heroActions}>
-            <GameButton
-              variant="primary"
-              size="md"
-              onClick={() => document.getElementById("journey-route")?.scrollIntoView({ behavior: "smooth" })}
-            >
-              Lihat Linimasa ↓
-            </GameButton>
-            <GameButton variant="secondary" size="md" onClick={() => onNavigate?.("home")}>
-              ← Kembali ke Beranda
-            </GameButton>
-          </div>
+    <div className="bento-shell">
+      <header className="bento-tile bento-strip-header">
+        <div className="bento-strip-title-group">
+          <h1>Jejak Perjalanan</h1>
         </div>
-        <div className={styles.heroStatCard}>
-          <strong>2020 hingga 2026</strong>
-          <span>5 Babak Kreatif</span>
-        </div>
-      </div>
+      </header>
 
-      <div id="journey-route" className={styles.routeContent}>
-        <div className={styles.filterBar}>
-          <span className="text-xs font-semibold text-[#0066cc] mr-1">Kategori:</span>
-          {FILTER_OPTIONS.map((f) => (
-            <button
-              key={f.id}
-              type="button"
-              onClick={() => setSelectedFilter(f.id)}
-              aria-pressed={selectedFilter === f.id}
-              className={`${styles.filterPill} ${
-                selectedFilter === f.id ? styles.filterPillActive : ""
-              }`}
-            >
-              {f.label}
-            </button>
-          ))}
-        </div>
-
-        <div className={styles.timeline}>
-          <div className={styles.timelineLine} />
-
-          {filteredWaypoints.map((wp, idx) => {
-            const isLeft = idx % 2 === 0;
-
-            return (
-              <div
-                key={wp.id}
-                data-animate="journey-node"
-                className={`${styles.timelineItem} ${
-                  isLeft ? styles.timelineItemLeft : styles.timelineItemRight
-                }`}
-              >
-                <div className={styles.nodeDot} />
-
-                <FantasyFrame className={`${styles.waypointFrame} ios-surface-solid ios-card-hover`}>
-                  <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-900/[0.08] mb-3">
-                    <div className="flex items-center gap-2">
-                      <span className="text-xs font-bold text-slate-500">
-                        #{wp.waypointNumber}
-                      </span>
-                      <span className="text-[11px] font-bold uppercase tracking-[0.06em] text-[#0066cc]">
-                        {wp.categoryLabel}
-                      </span>
-                    </div>
-
-                    <span className="text-xs font-semibold text-[#0066cc]">
-                      {wp.period}
-                    </span>
-                  </div>
-
-                  <h3 className="text-h3 font-display text-[#0b1220] mb-1">
-                    {wp.role}
-                  </h3>
-                  <div className="text-small font-semibold text-slate-700 mb-3">
-                    {wp.organization}
-                  </div>
-
-                  {wp.image && (
-                    <div className="relative w-full h-44 my-3 rounded-[16px] overflow-hidden border border-slate-900/[0.08] bg-slate-100 group">
-                      <Image
-                        src={wp.image}
-                        alt={wp.imageAlt || wp.role}
-                        width={480}
-                        height={200}
-                        className="w-full h-full object-contain object-center transition-transform duration-500"
-                        loading="lazy"
-                      />
-                    </div>
-                  )}
-
-                  <p className="text-small text-slate-600 leading-relaxed mb-4">
-                    {wp.summary}
-                  </p>
-
-                  <div className="flex flex-wrap gap-1.5 pt-3 border-t border-slate-900/[0.08]">
-                    {wp.highlights.map((h) => (
-                      <span
-                        key={h}
-                        className="px-2.5 py-1 text-[11px] font-medium rounded-full bg-slate-100 border border-slate-900/[0.07] text-slate-700"
-                      >
-                        {h}
-                      </span>
-                    ))}
-                  </div>
-                </FantasyFrame>
+      <div className={styles.bentoGrid}>
+        <section
+          className="bento-tile p-3.5 flex flex-col justify-between gap-3"
+          aria-label={`Indeks ${WAYPOINTS.length} Babak Perjalanan`}
+        >
+          <div className="space-y-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className={styles.filterBar} role="group" aria-label="Filter kategori babak">
+                {FILTER_OPTIONS.map((f) => (
+                  <button
+                    key={f.id}
+                    type="button"
+                    onClick={() => handleFilterChange(f.id)}
+                    aria-pressed={selectedFilter === f.id}
+                    className={`${styles.filterPill} ${
+                      selectedFilter === f.id ? styles.filterPillActive : ""
+                    }`}
+                  >
+                    {f.label}
+                  </button>
+                ))}
               </div>
-            );
-          })}
-        </div>
+            </div>
 
-        <div className="mt-12 text-center flex flex-col items-center gap-4">
-          <DecorativeDivider size="lg" />
+            <div className={styles.chapterList}>
+              {filteredWaypoints.map((wp) => {
+                const selected = wp.id === activeWp.id;
+                return (
+                  <button
+                    key={wp.id}
+                    type="button"
+                    onClick={() => setSelectedId(wp.id)}
+                    aria-pressed={selected}
+                    className={`${styles.chapterBtn} ${selected ? styles.chapterBtnActive : ""}`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <span className="text-[11px] font-bold text-[var(--color-accent-interactive)] shrink-0">
+                          #{wp.waypointNumber}
+                        </span>
+                        <span className="text-[11px] font-medium text-[var(--color-text-muted)] truncate">
+                          {wp.categoryLabel}
+                        </span>
+                      </div>
+                      <span className="text-[11px] font-semibold text-[var(--color-accent-interactive)] shrink-0">
+                        {wp.period}
+                      </span>
+                    </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-3 mt-1">
-            <GameButton variant="secondary" size="md" onClick={() => onNavigate?.("profile")}>
-              ← Profil
-            </GameButton>
-
-            <GameButton
-              variant="primary"
-              size="md"
-              onClick={() => onNavigate?.("works")}
-              rightIcon={<span>→</span>}
-            >
-              Jelajahi Karya
-            </GameButton>
+                    <div className="mt-0.5 text-[13px] font-bold text-[var(--color-text-primary)] line-clamp-1">
+                      {wp.role}
+                    </div>
+                    <div className="text-[11px] text-[var(--color-text-secondary)] line-clamp-1">
+                      {wp.organization}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
           </div>
-        </div>
+
+          <div className="flex items-center justify-between gap-2 pt-2 border-t border-[var(--color-border-subtle)]">
+            <button
+              type="button"
+              onClick={() => stepChapter(-1)}
+              className="bento-chip-btn"
+              aria-label="Babak sebelumnya"
+            >
+              <CaretLeft size={14} weight="bold" aria-hidden="true" /> Sebelumnya
+            </button>
+            <span className="text-[11.5px] font-semibold text-[var(--color-text-muted)] tabular-nums">
+              Babak {activeWp.waypointNumber} / {String(WAYPOINTS.length).padStart(2, "0")}
+            </span>
+            <button
+              type="button"
+              onClick={() => stepChapter(1)}
+              className="bento-chip-btn"
+              aria-label="Babak berikutnya"
+            >
+              Berikutnya <CaretRight size={14} weight="bold" aria-hidden="true" />
+            </button>
+          </div>
+        </section>
+
+        <article
+          className="bento-tile bento-tile-accent p-4 flex flex-col justify-between gap-3"
+          aria-live="polite"
+        >
+          <div className="space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--color-border-subtle)]">
+              <div className="flex items-center gap-2">
+                <span className="px-2 py-0.5 rounded-full bg-[var(--color-cta-bg)] text-[var(--color-cta-text)] text-[11px] font-bold">
+                  Babak #{activeWp.waypointNumber}
+                </span>
+                <span className="text-[11.5px] font-bold uppercase tracking-[0.06em] text-[var(--color-accent-interactive)]">
+                  {activeWp.categoryLabel}
+                </span>
+              </div>
+              <span className="text-[12px] font-semibold text-[var(--color-accent-interactive)]">
+                {activeWp.period}
+              </span>
+            </div>
+
+            {activeWp.media ? (
+              <div className={styles.spotlightMedia}>
+                <Image
+                  src={activeWp.media.src}
+                  alt={activeWp.media.alt}
+                  fill
+                  unoptimized={activeWp.media.src.endsWith(".svg")}
+                  sizes="(max-width: 1024px) 100vw, 630px"
+                  className="object-contain object-center p-1"
+                  loading="eager"
+                />
+              </div>
+            ) : activeWp.id === "mijiale" && (
+              <div className={styles.spotlightMedia}>
+                <VideoCamera size={56} weight="duotone" aria-hidden="true" />
+              </div>
+            )}
+
+            <div>
+              <h2 className="text-[19px] sm:text-[21px] font-bold leading-snug tracking-tight text-[var(--color-text-primary)]">
+                {activeWp.role}
+              </h2>
+              <p className="text-[12.5px] font-semibold text-[var(--color-accent-interactive)] mt-0.5">
+                {activeWp.organization}
+              </p>
+              <p className="mt-2 text-[13px] text-[var(--color-text-secondary)] leading-relaxed">
+                {activeWp.summary}
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-1.5">
+              {activeWp.highlights.map((item) => (
+                <div
+                  key={item}
+                  className="px-2.5 py-2 rounded-[12px] bg-[var(--color-bg-subpanel)] border border-[var(--color-border-subtle)] text-[11.5px] font-semibold text-[var(--color-text-primary)] leading-snug"
+                >
+                  {item}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-[var(--color-border-subtle)]">
+            <div className="flex flex-wrap gap-1.5">
+              {activeWp.stack.map((tech) => (
+                <span
+                  key={tech}
+                  className="px-2 py-0.5 text-[11px] font-medium rounded-full bg-[var(--color-bg-chip)] border border-[var(--color-border-subtle)] text-[var(--color-text-secondary)]"
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
+
+            {activeWp.works && (
+              <div className="flex flex-wrap gap-1.5">
+                {activeWp.works.map(({ slug, label }) => (
+                  <Link href={getProjectDestination(slug).href} className="bento-chip-btn" key={slug}>
+                    {label} <ArrowUpRight size={13} weight="bold" aria-hidden="true" />
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
+        </article>
       </div>
     </div>
   );

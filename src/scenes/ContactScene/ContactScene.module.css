@@ -1,90 +1,144 @@
-.container {
-  position: relative;
-  width: 100%;
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: 12px 20px 44px;
+.bentoGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-top: 10px;
 }
 
-.heroCard {
-  border-radius: 28px;
-  padding: 36px 28px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-
-.heroActions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 24px;
-}
-
-.contactContent {
-  max-width: 960px;
-  margin: 32px auto 0;
+.leftCol {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
 }
 
 .channelsGrid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 16px;
-  margin-bottom: 32px;
+  gap: 0 14px;
+  margin-top: 6px;
 }
 
-@media (min-width: 640px) {
-  .channelsGrid {
-    grid-template-columns: repeat(3, 1fr);
-  }
+.channelRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  min-height: 46px;
+  padding-block: 5px;
+  border-top: 1px solid var(--color-border-subtle);
 }
 
-.channelFrame {
-  height: 100%;
-  padding: 22px;
+.channelLink {
+  min-width: 0;
+  color: var(--color-accent-interactive);
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 1.4;
 }
 
-.formSection {
-  scroll-margin-top: 96px;
+.channelLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.channelLink strong {
+  display: block;
+  overflow-wrap: anywhere;
+  color: var(--color-text-primary);
+  font-size: 12px;
+}
+
+.copyButton {
+  flex-shrink: 0;
+  min-height: 32px;
+  padding-inline: 8px;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 9999px;
+  background: var(--color-bg-chip);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+.copyButton:hover {
+  border-color: var(--color-border-bold);
+  color: var(--color-accent-interactive);
+}
+
+.workflowGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
 }
 
 .contactForm {
   display: flex;
+  flex: 1;
   flex-direction: column;
-  gap: 16px;
+  gap: 10px;
 }
 
 .inputField {
   width: 100%;
-  padding: 11px 14px;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.94);
-  border: 1px solid rgba(15, 35, 85, 0.12);
-  color: #0b1220;
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--color-bg-subpanel);
+  border: 1px solid var(--color-border-medium);
+  color: var(--color-text-primary);
   font-size: 14px;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .inputField option {
-  background: #ffffff;
-  color: #0b1220;
+  background: var(--color-bg-secondary);
+  color: var(--color-text-primary);
 }
 
 .inputField::placeholder {
-  color: #94a3b8;
+  color: var(--color-text-muted);
 }
 
 .inputField:focus {
   outline: none;
-  border-color: #0066cc;
-  box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.14);
+  border-color: var(--color-border-bold);
+  box-shadow: 0 0 0 3px var(--color-google-blue-tint-strong);
 }
 
-.container { padding-top: 20px; }
-.heroCard { background: linear-gradient(135deg, #ffffffbf, #eaf4ffad); padding: 42px 30px; border-radius: 32px; }
-.inputField { font-size: 16px; min-height: 48px; background: #f8fbff; padding: 12px 15px; }
-.inputField::placeholder { color: #748295; }
-select.inputField { appearance: none; padding-right: 40px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='1.8'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; }
-@media (max-width: 767px) { .container { padding: 4px 16px 40px; } .heroCard { padding: 24px; } .channelFrame { padding: 24px; } }
+select.inputField {
+  appearance: none;
+  padding-right: 36px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='1.8'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+}
+
+@media (min-width: 1024px) {
+  .bentoGrid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.24fr);
+    align-items: stretch;
+  }
+
+  .leftCol {
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  .workflowGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 520px) {
+  .channelsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 639px) {
+  .inputField {
+    font-size: 16px;
+    min-height: 44px;
+  }
+}

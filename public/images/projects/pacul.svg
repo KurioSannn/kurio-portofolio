@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <defs>
+    <linearGradient id="pc-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#052e16"/>
+      <stop offset="52%" stop-color="#064e3b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <radialGradient id="pc-glow" cx="0.65" cy="0.34" r="0.56">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#pc-bg)"/>
+  <rect width="1200" height="750" fill="url(#pc-glow)"/>
+
+  <rect x="74" y="64" width="1052" height="622" rx="34" fill="#ffffff" fill-opacity="0.08" stroke="#6ee7b7" stroke-opacity="0.3" stroke-width="1.5"/>
+  <rect x="75" y="65" width="1050" height="58" rx="34" fill="#022c22" fill-opacity="0.68"/>
+  <circle cx="116" cy="94" r="7" fill="#fb7185"/>
+  <circle cx="140" cy="94" r="7" fill="#fbbf24"/>
+  <circle cx="164" cy="94" r="7" fill="#34d399"/>
+  <text x="196" y="99" fill="#d1fae5" font-family="system-ui,-apple-system,sans-serif" font-size="14" font-weight="600">pacul-opal.vercel.app / Ekosistem Daur Ulang 3 Lapis</text>
+  <rect x="920" y="79" width="176" height="30" rx="15" fill="#10b981" fill-opacity="0.26" stroke="#6ee7b7" stroke-opacity="0.5"/>
+  <text x="1008" y="99" text-anchor="middle" fill="#a7f3d0" font-family="ui-monospace,monospace" font-size="11.5" font-weight="700">SIRKULAR + LEAFLET</text>
+
+  <g transform="translate(114, 156)">
+    <text x="0" y="20" fill="#6ee7b7" font-family="ui-monospace,monospace" font-size="12" font-weight="700" letter-spacing="1.2">MARKETPLACE DAUR ULANG TIGA LAPIS</text>
+    <text x="0" y="62" fill="#ffffff" font-family="system-ui,-apple-system,sans-serif" font-size="36" font-weight="700">PACUL</text>
+    <text x="0" y="92" fill="#cbd5e1" font-family="system-ui,-apple-system,sans-serif" font-size="15">Menghubungkan Rumah Tangga, Pengepul, dan Industri Pengolah lewat peta rute.</text>
+  </g>
+
+  <!-- 3-Tier Supply Chain Diagram -->
+  <g transform="translate(114, 280)">
+    <rect x="0" y="0" width="440" height="102" rx="20" fill="#06281e" stroke="#34d399" stroke-opacity="0.45"/>
+    <text x="24" y="34" fill="#6ee7b7" font-family="ui-monospace,monospace" font-size="11.5" font-weight="700">LAPIS 01 / RUMAH TANGGA</text>
+    <text x="24" y="62" fill="#ffffff" font-family="system-ui,-apple-system,sans-serif" font-size="17" font-weight="700">Pilah Sampah &amp; Scan TensorFlow MobileNet</text>
+    <text x="24" y="84" fill="#a7f3d0" font-family="system-ui,-apple-system,sans-serif" font-size="12.5">Klasifikasi plastik, kertas, dan logam otomatis di browser.</text>
+
+    <path d="M220 106 V126" stroke="#34d399" stroke-width="2.5"/>
+    <rect x="0" y="130" width="440" height="102" rx="20" fill="#06281e" stroke="#38bdf8" stroke-opacity="0.45"/>
+    <text x="24" y="164" fill="#7dd3fc" font-family="ui-monospace,monospace" font-size="11.5" font-weight="700">LAPIS 02 / PENGEPUL LOKAL</text>
+    <text x="24" y="192" fill="#ffffff" font-family="system-ui,-apple-system,sans-serif" font-size="17" font-weight="700">Penjemputan Terjadwal &amp; Rute Leaflet</text>
+    <text x="24" y="214" fill="#bae6fd" font-family="system-ui,-apple-system,sans-serif" font-size="12.5">Optimasi titik jemput dan pencatatan timbangan digital.</text>
+
+    <path d="M220 236 V256" stroke="#34d399" stroke-width="2.5"/>
+    <rect x="0" y="260" width="440" height="102" rx="20" fill="#06281e" stroke="#fbbf24" stroke-opacity="0.45"/>
+    <text x="24" y="294" fill="#fde047" font-family="ui-monospace,monospace" font-size="11.5" font-weight="700">LAPIS 03 / INDUSTRI PENGOLAH</text>
+    <text x="24" y="322" fill="#ffffff" font-family="system-ui,-apple-system,sans-serif" font-size="17" font-weight="700">Pasokan Bahan Baku Sirkular B2B</text>
+    <text x="24" y="344" fill="#fef08a" font-family="system-ui,-apple-system,sans-serif" font-size="12.5">Pelacakan tonase, kualitas material, dan transaksi tervalidasi.</text>
+  </g>
+
+  <!-- Right Interactive Map Mockup -->
+  <rect x="588" y="280" width="498" height="362" rx="26" fill="#071e1a" stroke="#6ee7b7" stroke-opacity="0.34"/>
+  <!-- Street vectors -->
+  <g stroke="#10b981" stroke-opacity="0.22" stroke-width="1.5" fill="none">
+    <path d="M620 350 Q760 320 900 370 T1050 350"/>
+    <path d="M620 470 Q740 430 880 480 T1050 450"/>
+    <path d="M710 300 V610 M860 300 V610 M980 300 V610"/>
+  </g>
+  <!-- Pickup route polyline -->
+  <path d="M680 390 L785 450 L912 396 L1002 510" fill="none" stroke="#34d399" stroke-width="4" stroke-dasharray="8 6" stroke-linecap="round"/>
+  <circle cx="680" cy="390" r="10" fill="#6ee7b7" stroke="#022c22" stroke-width="3"/>
+  <circle cx="785" cy="450" r="10" fill="#38bdf8" stroke="#022c22" stroke-width="3"/>
+  <circle cx="912" cy="396" r="10" fill="#6ee7b7" stroke="#022c22" stroke-width="3"/>
+  <circle cx="1002" cy="510" r="12" fill="#fbbf24" stroke="#022c22" stroke-width="3"/>
+
+  <rect x="614" y="574" width="446" height="44" rx="14" fill="#022c22" fill-opacity="0.9" stroke="#34d399" stroke-opacity="0.35"/>
+  <text x="634" y="601" fill="#a7f3d0" font-family="ui-monospace,monospace" font-size="11.5" font-weight="700">Next.js 15 / Supabase / TensorFlow.js / React-Leaflet</text>
+</svg>

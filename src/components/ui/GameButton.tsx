@@ -28,11 +28,11 @@ export function GameButton({
 
   const variantClasses = {
     primary:
-      "border-transparent bg-[#0b1220] text-white shadow-[0_10px_24px_-6px_rgba(11,18,32,0.3)] hover:bg-[#0066cc]",
+      "border-transparent bg-[var(--color-cta-bg)] text-[var(--color-cta-text)] shadow-[var(--shadow-blue-cta)] hover:bg-[var(--color-cta-hover-bg)] hover:text-[var(--color-cta-hover-text)]",
     secondary:
-      "border-white/95 bg-white/75 text-[#0b1220] shadow-[inset_0_1px_0_#ffffff,0_8px_22px_rgba(37,99,235,0.08),0_0_0_1px_rgba(15,35,85,0.08)] backdrop-blur-xl hover:bg-white hover:text-[#0066cc]",
+      "border-[var(--glass-border-rim)] bg-[var(--glass-bg-regular)] text-[var(--color-text-primary)] shadow-[var(--glass-specular),var(--shadow-glass-sm)] backdrop-blur-xl hover:bg-[var(--color-bg-solid-card)] hover:text-[var(--color-accent-interactive)]",
     minimal:
-      "border-transparent bg-transparent text-[#0066cc] hover:bg-[#0066cc]/10 hover:text-[#0b1220]",
+      "border-transparent bg-transparent text-[var(--color-accent-interactive)] hover:bg-[var(--color-google-blue-tint)] hover:text-[var(--color-text-primary)]",
   }[variant];
 
   return (
@@ -43,7 +43,7 @@ export function GameButton({
         transition-[background-color,border-color,box-shadow,transform,color] duration-200
         cursor-pointer select-none active:scale-[0.98]
         disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none
-        focus-visible:outline-2 focus-visible:outline-[#0066cc] focus-visible:outline-offset-2
+        focus-visible:outline-2 focus-visible:outline-[var(--color-google-blue)] focus-visible:outline-offset-2
         ${sizeClasses}
         ${variantClasses}
         ${variant === "primary" ? "studio-button-primary liquid-glass" : variant === "secondary" ? "studio-button-secondary liquid-glass" : ""}

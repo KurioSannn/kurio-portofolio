@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <defs>
+    <linearGradient id="ns-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#051923"/>
+      <stop offset="52%" stop-color="#0a2e36"/>
+      <stop offset="100%" stop-color="#132238"/>
+    </linearGradient>
+    <radialGradient id="ns-glow" cx="0.58" cy="0.38" r="0.58">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#ns-bg)"/>
+  <rect width="1200" height="750" fill="url(#ns-glow)"/>
+
+  <rect x="74" y="64" width="1052" height="622" rx="34" fill="#ffffff" fill-opacity="0.08" stroke="#fcd34d" stroke-opacity="0.28" stroke-width="1.5"/>
+  <rect x="75" y="65" width="1050" height="58" rx="34" fill="#041219" fill-opacity="0.68"/>
+  <circle cx="116" cy="94" r="7" fill="#fb7185"/>
+  <circle cx="140" cy="94" r="7" fill="#fbbf24"/>
+  <circle cx="164" cy="94" r="7" fill="#34d399"/>
+  <text x="196" y="99" fill="#fef3c7" font-family="system-ui,-apple-system,sans-serif" font-size="14" font-weight="600">NUSANTARA v1.0.2 / IT-CAS AMIKOM Surakarta 2026</text>
+  <rect x="902" y="79" width="194" height="30" rx="15" fill="#f59e0b" fill-opacity="0.25" stroke="#fcd34d" stroke-opacity="0.5"/>
+  <text x="999" y="99" text-anchor="middle" fill="#fde68a" font-family="ui-monospace,monospace" font-size="11.5" font-weight="700">GODOT 4.7 STRATEGY</text>
+
+  <!-- Title Bar inside Canvas -->
+  <g transform="translate(114, 152)">
+    <text x="0" y="20" fill="#fcd34d" font-family="ui-monospace,monospace" font-size="12" font-weight="700" letter-spacing="1.2">GAME DEVELOPMENT / KEARIFAN LOKAL UNTUK INDONESIA EMAS</text>
+    <text x="0" y="62" fill="#ffffff" font-family="system-ui,-apple-system,sans-serif" font-size="33" font-weight="700">Nusantara: Lima Tahun Menjaga Negeri</text>
+    <text x="0" y="92" fill="#cbd5e1" font-family="system-ui,-apple-system,sans-serif" font-size="15">Simulasi tata kelola 38 provinsi dan 514 kabupaten/kota Indonesia secara serentak.</text>
+  </g>
+
+  <!-- Archipelago Map Diorama Frame -->
+  <rect x="114" y="274" width="600" height="370" rx="26" fill="#06222c" stroke="#38bdf8" stroke-opacity="0.34"/>
+  <!-- Stylized Geometric Indonesian Archipelago Islands -->
+  <g fill="#10b981" fill-opacity="0.72" stroke="#6ee7b7" stroke-width="1.5">
+    <!-- Sumatra -->
+    <polygon points="158,364 196,350 258,424 232,462 172,398"/>
+    <!-- Java -->
+    <polygon points="256,482 362,486 380,512 264,510"/>
+    <!-- Kalimantan -->
+    <polygon points="318,360 398,348 424,412 372,446 312,418"/>
+    <!-- Sulawesi -->
+    <polygon points="462,374 514,358 504,404 522,448 474,442 456,410"/>
+    <!-- Bali & Nusa Tenggara -->
+    <polygon points="396,506 476,510 472,526 394,522"/>
+    <!-- Papua -->
+    <polygon points="564,418 656,422 680,478 608,490 562,456"/>
+  </g>
+  <!-- Telemetry Pings on Map -->
+  <circle cx="298" cy="496" r="7" fill="#fbbf24"/>
+  <circle cx="372" cy="396" r="7" fill="#38bdf8"/>
+  <circle cx="484" cy="404" r="7" fill="#fbbf24"/>
+  <circle cx="622" cy="452" r="7" fill="#38bdf8"/>
+
+  <rect x="142" y="576" width="544" height="44" rx="14" fill="#04151c" fill-opacity="0.88" stroke="#fcd34d" stroke-opacity="0.35"/>
+  <text x="162" y="603" fill="#fde68a" font-family="ui-monospace,monospace" font-size="11.5" font-weight="700">SUBAK / SASI / AWIG-AWIG / PANGLIMA LAOT</text>
+  <text x="666" y="603" text-anchor="end" fill="#6ee7b7" font-family="ui-monospace,monospace" font-size="11.5" font-weight="700">184 TESTS</text>
+
+  <!-- Right Policy & Specs Panel -->
+  <rect x="742" y="274" width="344" height="370" rx="26" fill="#061d26" stroke="#ffffff" stroke-opacity="0.16"/>
+  <text x="770" y="314" fill="#fcd34d" font-family="ui-monospace,monospace" font-size="12" font-weight="700">SISTEM SIMULASI &amp; RILIS</text>
+  <g transform="translate(770, 338)">
+    <rect x="0" y="0" width="288" height="66" rx="14" fill="#0b2b36"/>
+    <text x="16" y="26" fill="#ffffff" font-family="system-ui,-apple-system,sans-serif" font-size="14" font-weight="700">20 Kuartal Kepemimpinan</text>
+    <text x="16" y="48" fill="#a7f3d0" font-family="ui-monospace,monospace" font-size="11.5">50 Kasus Nyata + Causal Ledger</text>
+
+    <rect x="0" y="80" width="288" height="66" rx="14" fill="#0b2b36"/>
+    <text x="16" y="106" fill="#ffffff" font-family="system-ui,-apple-system,sans-serif" font-size="14" font-weight="700">Rilis Multiplatform Mandiri</text>
+    <text x="16" y="128" fill="#bae6fd" font-family="ui-monospace,monospace" font-size="11.5">Windows .exe / Android .apk / macOS</text>
+
+    <rect x="0" y="160" width="288" height="66" rx="14" fill="#0b2b36"/>
+    <text x="16" y="186" fill="#ffffff" font-family="system-ui,-apple-system,sans-serif" font-size="14" font-weight="700">Shader Diorama 3D &amp; GIS</text>
+    <text x="16" y="208" fill="#fde68a" font-family="ui-monospace,monospace" font-size="11.5">LOD1-3BIG/BPS + Auto-Updater .pck</text>
+  </g>
+  <rect x="770" y="582" width="288" height="38" rx="19" fill="#ffffff" fill-opacity="0.1"/>
+  <text x="914" y="606" text-anchor="middle" fill="#e2e8f0" font-family="system-ui,-apple-system,sans-serif" font-size="12.5" font-weight="600">Godot 4.7 + GDScript + Python</text>
+</svg>

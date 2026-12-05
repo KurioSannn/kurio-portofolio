@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750" role="img" aria-labelledby="title">
+  <title id="title">E-Library &amp; LMS, Perpustakaan Digital dan Ruang Kelas</title>
+  <defs>
+    <linearGradient id="background" x2="1" y2="1">
+      <stop stop-color="#11243d"/>
+      <stop offset="1" stop-color="#1c4881"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#8dc8ff" stop-opacity=".27"/>
+      <stop offset="1" stop-color="#8dc8ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#background)"/>
+  <ellipse cx="866" cy="298" rx="361" ry="315" fill="url(#glow)"/>
+  <rect x="56" y="52" width="1088" height="646" rx="40" fill="#fff" fill-opacity=".045" stroke="#8dc8ff" stroke-opacity=".32"/>
+  <path d="M96 170h1008m-1008 369h1008" stroke="#8dc8ff" stroke-opacity=".30"/>
+  <g font-family="system-ui,sans-serif">
+    <text x="108" y="126" font-size="20" font-weight="650" letter-spacing="4" fill="#8dc8ff">PTPN I / REGIONAL 5</text>
+    <text x="106" y="324" font-size="69" font-weight="750" letter-spacing="-2" fill="#fff">E-Library &amp; LMS</text>
+    <text x="108" y="385" font-size="27" fill="#e7efff">Perpustakaan Digital dan Ruang Kelas</text>
+    <g font-size="21" font-weight="600" fill="#f5f9ff">
+      <circle cx="115" cy="614" r="5" fill="#8dc8ff"/>
+      <text x="135" y="622">Katalog digital</text>
+      <circle cx="458" cy="614" r="5" fill="#8dc8ff"/>
+      <text x="478" y="622">Materi</text>
+      <circle cx="801" cy="614" r="5" fill="#8dc8ff"/>
+      <text x="821" y="622">Tugas</text>
+    </g>
+  </g>
+  <g transform="translate(877 354)" fill="none" stroke="#8dc8ff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M0-53c-30-29-91-41-144-23v158c53-18 114-6 144 23 30-29 91-41 144-23V-76C91-94 30-82 0-53zm0 0v158 M-110-37c30-3 50 1 78 14m-78 25c30-3 50 1 78 14m64-39c28-13 48-17 78-14M32 16c28-13 48-17 78-14"/>
+  </g>
+</svg>

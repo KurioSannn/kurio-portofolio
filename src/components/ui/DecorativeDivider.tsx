@@ -21,7 +21,7 @@ export function DecorativeDivider({
     <div
       role="separator"
       aria-orientation="horizontal"
-      className={`relative w-full mx-auto my-6 h-px bg-gradient-to-r from-transparent via-slate-900/15 to-transparent ${widthClasses} ${className}`}
+      className={`relative w-full mx-auto my-6 h-px bg-gradient-to-r from-transparent via-[var(--color-border-medium)] to-transparent ${widthClasses} ${className}`}
     />
   );
 }

@@ -385,7 +385,7 @@ export function KurioLogo3D({ reducedMotion: motionOverride = false, className =
                   }}
                 >
                   <LiquidMetal
-                    image="/images/kurio/kurio-k-mask.png"
+                    image="/images/kurio/kurio-k-mask.webp"
                     fit="contain"
                     scale={0.86}
                     speed={reducedMotion || !inView ? 0 : 0.48}

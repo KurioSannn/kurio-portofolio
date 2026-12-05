@@ -41,8 +41,8 @@ export function FantasyFrame({
     <Component
       className={`
         relative overflow-hidden rounded-[26px]
-        ${isMinimal ? "bg-white/80 border border-slate-900/[0.08]" : "ios-glass"}
-        ${glow ? "shadow-[inset_0_1px_0_#ffffff,0_22px_54px_-12px_rgba(37,99,235,0.14),0_0_0_1px_rgba(15,35,85,0.08)]" : ""}
+        ${isMinimal ? "bg-[var(--color-bg-solid-card)] border border-[var(--color-border-subtle)]" : "ios-glass"}
+        ${glow ? "shadow-[var(--glass-specular),var(--shadow-glass-md)]" : ""}
         ${className}
       `}
       {...props}
