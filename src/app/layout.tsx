@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import "../styles/liquid-studio.css";
+import { AmbientLiquidBackdrop } from "@/components/fx/AmbientLiquidBackdrop";
 import { GlassOptics } from "@/components/fx/GlassOptics";
 import { ViewportAtmosphere } from "@/components/fx/ProgressiveBlur";
 import { ThemeSync } from "@/components/fx/ThemeSync";
@@ -83,6 +84,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-full flex flex-col font-sans bg-[var(--color-bg-primary)] text-[var(--color-text-primary)]">
         <ThemeSync />
+        <AmbientLiquidBackdrop />
         <GlassOptics />
         <ViewportAtmosphere />
         {children}

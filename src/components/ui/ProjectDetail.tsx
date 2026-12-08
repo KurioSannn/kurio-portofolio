@@ -4,7 +4,6 @@ import { useId, useState, type KeyboardEvent, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, CaretLeft, CaretRight, CornersOut } from "@phosphor-icons/react";
-import { AmbientLiquidBackdrop } from "@/components/fx";
 import { type ProjectRecord } from "@/data/projects";
 import { getProjectDestination } from "@/lib/projectLinks";
 import { AsistenKurioMascot } from "./AsistenKurioMascot";
@@ -46,7 +45,6 @@ export function ProjectDetail({ project }: { project: ProjectRecord }) {
 
   return (
     <div className={`experience-shell ${styles.page}`}>
-      <AmbientLiquidBackdrop />
       <DetailPageNav />
       <main className={styles.main}>
         <header className={`bento-tile ${styles.header}`}>
