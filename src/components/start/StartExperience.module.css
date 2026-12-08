@@ -242,3 +242,30 @@
   font-weight: 600;
 }
 
+@media (max-width: 767px) {
+  .dialog { --story-top: calc(64px + env(safe-area-inset-top)); }
+  .wordmark { width: 84px; height: 24px; }
+  .fallbackMark { top: 31%; width: 34vw; max-height: 24%; }
+  .journey[data-chapter="6"] { --moon-x: 64%; --moon-y: 33%; }
+  .storySection { padding-inline: 20px; }
+  .sectionContent { padding-bottom: 56px; }
+  .storySection[data-index="0"] .sectionContent { padding-top: clamp(155px, 43svh, 370px); }
+  .storySection[data-index="1"] .sectionContent {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding-top: clamp(68px, 13svh, 140px);
+  }
+  .portrait { width: 80px; }
+  .portrait img { border-radius: 9px; }
+  .storySection[data-index="2"] .sectionContent { padding-top: clamp(172px, 46svh, 408px); }
+  .storySection[data-index="4"] .sectionContent { padding-top: clamp(130px, 31svh, 280px); }
+  .storySection[data-index="5"] .sectionContent { padding-top: clamp(144px, 49svh, 440px); }
+  .storySection[data-index="5"] .chapter { margin-inline: auto; text-align: center; }
+  .storySection[data-index="5"] .description { margin-inline: auto; }
+  .storySection[data-index="5"] .actions { justify-content: center; }
+  .storySection[data-story-section="finish"] .sectionContent { padding-top: clamp(166px, 50svh, 430px); }
+  .chapter h2 { font-size: clamp(27px, 8vw, 37px); }
+  .description { font-size: 13px; line-height: 1.65; margin-top: 10px; }
+  .actions { margin-top: 13px; }
+}
+
