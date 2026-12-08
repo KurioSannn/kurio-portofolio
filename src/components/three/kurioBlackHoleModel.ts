@@ -200,3 +200,142 @@ export const DISK_FRAGMENT_SHADER = /* glsl */ `
   }
 `;
 
+export const HALO_VERTEX_SHADER = /* glsl */ `
+  varying vec3 vPos;
+  void main() {
+    vPos = position;
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+  }
+`;
+
+export const HALO_FRAGMENT_SHADER = /* glsl */ `
+  ${SOLAR_PALETTE}
+  ${AZURE_PALETTE}
+  ${JOVIAN_CLOUDS_GLSL}
+  ${GAUSSIAN_GLSL}
+  ${BLEND_THEME_GLSL}
+  uniform float uTime;
+  uniform vec3 uThemeWeights;
+  uniform float uBurst;
+  varying vec3 vPos;
+
+  void main() {
+    float r = length(vPos.xy);
+    const float dayHaloR = ${DAY_HALO_RADIUS.toFixed(2)};
+    if (r < ${HALO_INNER_RADIUS.toFixed(3)}) discard;
+    bool useDay = (uThemeWeights.x > 0.002 || uThemeWeights.y > 0.002) && r < dayHaloR;
+    bool useKosmik = uThemeWeights.z > 0.002 && r < ${KOSMIK_HALO_RADIUS.toFixed(2)};
+    if (!useDay && !useKosmik) discard;
+
+    float angle = atan(vPos.y, vPos.x);
+    float doppler = 0.86 + 0.20 * cos(angle + 0.42);
+    float eqFlare = 1.0 + 0.86 * exp(-vPos.y * vPos.y * 1.48);
+    vec2 lensCoord = vec2(vPos.x / eqFlare, vPos.y * 0.95);
+    float lensR = length(lensCoord);
+    float lensNorm = clamp((lensR - 0.925) / 1.75, 0.0, 1.0);
+    float polarMask = 0.44 + 0.56 * abs(sin(angle));
+    float lensTwist = sin(angle * 2.0);
+    float arcWave = 0.5 + 0.5 * sin(lensR * 32.0 - uTime * 0.60 + lensTwist * 1.45);
+    float dayFalloff = smoothstep(0.98, 1.25, r) * (1.0 - smoothstep(1.42, dayHaloR, r));
+    float cloudRadius = clamp((r - 0.98) / (dayHaloR - 0.98), 0.0, 1.0);
+    float arcHighlights = smoothstep(0.66, 1.0, arcWave);
+
+    // 1. SOLAR BRANCH: Photon rings and golden gravitational lensing arcs.
+    float lightAlpha = 0.0;
+    vec3 lightCol = vec3(0.0);
+    if (useDay && uThemeWeights.x > 0.002) {
+      float lightDoppler = 0.72 + 0.38 * cos(angle + 0.46);
+      float obsidianLip = gaussian((r - 0.922) * 66.0) * 0.92;
+      float sharpWhitePhoton = gaussian((r - 0.949) * 80.0) * (1.85 + uBurst * 1.15);
+      float opticalGoldCorona = gaussian((r - 1.008) * 62.0) * (1.22 + uBurst * 0.68);
+      float outerLensRing = gaussian((r - 1.135) * 25.0) * (0.36 + uBurst * 0.42)
+                          * (0.85 + 0.15 * cos(angle * 2.0 - uTime * 0.75));
+
+      float softLensLines = 0.64 + 0.36 * arcWave;
+      float lightBellArch = (
+        gaussian((lensR - 1.08) * 10.5) * 0.95 +
+        gaussian((lensR - 1.25) * 6.8) * 0.54
+      ) * polarMask * (softLensLines * 0.68 + arcHighlights * 0.17);
+
+      float lightEdgeFade = 1.0 - smoothstep(1.55, 2.38, r);
+      float lightTotal = (obsidianLip + sharpWhitePhoton + opticalGoldCorona + outerLensRing + lightBellArch) * lightDoppler * lightEdgeFade;
+      vec4 weather = jovianClouds(cloudRadius, angle + lensNorm * 0.64, uTime * 0.72);
+      float cloudGlow = dayFalloff * (0.11 + weather.a * 0.72) * (0.84 + 0.16 * cos(angle + 0.7));
+      lightAlpha = clamp((lightTotal + cloudGlow) * 0.96, 0.0, 0.98);
+
+      lightCol = mix(SOLAR_ORANGE, SOLAR_GOLD, smoothstep(0.03, 0.30, lensNorm));
+      lightCol = mix(lightCol, SOLAR_BRONZE, clamp(obsidianLip * 0.76, 0.0, 0.85));
+      lightCol = mix(lightCol, SOLAR_YELLOW, clamp(opticalGoldCorona * 0.86 + lightBellArch * 0.42, 0.0, 0.92));
+      lightCol = mix(lightCol, SOLAR_WHITE, clamp(sharpWhitePhoton * 0.84 + outerLensRing * 0.38 + uBurst * 0.38, 0.0, 0.98));
+      lightCol = mix(lightCol, weather.rgb, cloudGlow / max(lightTotal + cloudGlow, 0.001));
+      float lensThreadPhase = lensR * 112.0 + lensTwist * 1.1 - uTime * 0.52;
+      float lensThreads = 1.0 - smoothstep(0.08, 0.08 + max(fwidth(lensThreadPhase), 0.06), abs(sin(lensThreadPhase)));
+      lightCol = mix(lightCol, SOLAR_WHITE, lensThreads * clamp(lightBellArch, 0.0, 1.0) * 0.58);
+    }
+
+    // 2. LIGHT-BLUE BRANCH: Dual optical white-cobalt photon rings + crisp precision Einstein lensing arcs.
+    float blueAlpha = 0.0;
+    vec3 blueCol = vec3(0.0);
+    if (useDay && uThemeWeights.y > 0.002) {
+      float blueDoppler = 0.74 + 0.36 * cos(angle + 0.46);
+      float obsidianLipB = gaussian((r - 0.922) * 70.0) * 0.96;
+      float sharpWhitePhotonB = gaussian((r - 0.946) * 84.0) * (1.92 + uBurst * 1.15);
+      float opticalCobaltCorona = gaussian((r - 1.004) * 66.0) * (1.28 + uBurst * 0.72);
+      float outerLensRingB = gaussian((r - 1.132) * 34.0) * (0.64 + uBurst * 0.42)
+                           * (0.86 + 0.14 * cos(angle * 2.0 - uTime * 0.75));
+
+      float iceLensWave = 0.5 + 0.5 * sin(lensR * 100.0 - uTime * 1.14 + lensTwist * 0.65);
+      float sharpLensLinesB = iceLensWave * iceLensWave;
+      float blueBellArch = (
+        gaussian((lensR - 1.08) * 11.0) * 0.96 +
+        gaussian((lensR - 1.24) * 7.2) * 0.56
+      ) * polarMask * (sharpLensLinesB * 0.88 + arcHighlights * 0.28);
+
+      float blueEdgeFade = 1.0 - smoothstep(1.52, 2.34, r);
+      float blueTotal = (obsidianLipB + sharpWhitePhotonB + opticalCobaltCorona + outerLensRingB + blueBellArch) * blueDoppler * blueEdgeFade;
+      float blueRipple = 0.5 + 0.5 * sin(lensR * 24.0 - uTime * 1.16 + 1.9 * sin(angle * 3.0 + lensR * 3.1));
+      float bluePlume = dayFalloff * (0.27 + 0.19 * blueRipple) * (0.86 + 0.14 * cos(angle + 0.58));
+      blueAlpha = clamp((blueTotal + bluePlume) * 1.08, 0.0, 0.98);
+
+      blueCol = mix(AZURE_COBALT, AZURE_ROYAL, smoothstep(0.03, 0.30, lensNorm));
+      blueCol = mix(blueCol, AZURE_ABYSS, clamp(obsidianLipB * 0.78, 0.0, 0.88));
+      blueCol = mix(blueCol, AZURE_ELECTRIC, clamp(opticalCobaltCorona * 0.82 + blueBellArch * 0.65, 0.0, 0.95));
+      blueCol = mix(blueCol, AZURE_SKY, clamp(blueBellArch * 0.62 + outerLensRingB * 0.57, 0.0, 0.84));
+      float iceGlint = clamp(sharpWhitePhotonB * 0.92 + outerLensRingB * 0.58 + blueBellArch * 0.53 + uBurst * 0.40, 0.0, 0.99);
+      blueCol = mix(blueCol, mix(AZURE_WHITE, vec3(1.0), iceGlint), iceGlint);
+      vec3 plumeTint = mix(AZURE_SKY, AZURE_ROYAL, smoothstep(0.22, 0.98, cloudRadius));
+      plumeTint = mix(plumeTint, AZURE_WHITE, smoothstep(0.38, 0.95, blueRipple) * (1.0 - cloudRadius) * 0.74);
+      blueCol = mix(blueCol, plumeTint, bluePlume / max(blueTotal + bluePlume, 0.001));
+    }
+
+    // 3. KOSMIK BRANCH: Preserved cosmic white photon collar + luminous ice-cyan lensing arch.
+    float kosmikAlpha = 0.0;
+    vec3 kosmikCol = vec3(0.0);
+    if (useKosmik) {
+      float primaryPhoton = gaussian((r - 0.940) * 34.0) * (1.72 + uBurst * 0.95)
+                          + gaussian((r - 0.998) * 16.0) * (0.72 + uBurst * 0.48);
+      float arcDetail = 0.76 + 0.24 * arcWave;
+      float fineLensStriations = 0.66 + 0.34 * sin(lensR * 74.0 - uTime * 0.92 + lensTwist * 0.55);
+      float bellArch = (
+        gaussian((lensR - 1.11) * 7.2) * 0.62 +
+        gaussian((lensR - 1.32) * 4.8) * 0.36
+      ) * polarMask * (arcDetail * fineLensStriations + arcHighlights * 0.20);
+      float secondaryRing = gaussian((r - 1.16) * 21.0) * (0.44 + uBurst * 0.34)
+                          * (0.88 + 0.12 * cos(angle * 2.0 - uTime * 0.65));
+      float lensGlow = exp(-lensNorm * 3.2) * (1.0 - smoothstep(0.24, 1.0, lensNorm)) * polarMask * 0.64;
+      float quadEdgeFade = 1.0 - smoothstep(1.9, 3.35, r);
+      float totalIntensity = (primaryPhoton + secondaryRing + bellArch + lensGlow) * doppler * quadEdgeFade;
+      kosmikAlpha = clamp(totalIntensity * 0.96, 0.0, 0.97);
+
+      vec3 kosmikCore = vec3(0.99, 0.996, 1.0);
+      vec3 kosmikIce = vec3(0.52, 0.85, 0.99);
+      kosmikCol = mix(kosmikCore, kosmikIce, smoothstep(0.0, 0.62, lensNorm));
+      kosmikCol = mix(kosmikCol, vec3(0.24, 0.48, 0.92), smoothstep(0.55, 1.0, lensNorm) * 0.48);
+    }
+
+    vec4 blended = blendThreeThemes(lightCol, lightAlpha, blueCol, blueAlpha, kosmikCol, kosmikAlpha, uThemeWeights);
+    if (blended.a < 0.008) discard;
+    gl_FragColor = blended;
+  }
+`;
+
