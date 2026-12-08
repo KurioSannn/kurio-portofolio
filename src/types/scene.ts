@@ -1,6 +1,6 @@
 export const THEME_MODES = ["light", "light-blue", "kosmik"] as const;
 export type ThemeMode = (typeof THEME_MODES)[number];
-export const DEFAULT_THEME: ThemeMode = "light";
+export const DEFAULT_THEME: ThemeMode = "light-blue";
 export const THEME_STORAGE_KEY = "kurio-theme-mode";
 export const EXPERIENCE_STORAGE_KEY = "portfolio-ios-experience";
 
