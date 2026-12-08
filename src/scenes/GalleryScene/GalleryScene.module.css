@@ -45,15 +45,11 @@
   background: var(--color-cta-bg);
 }
 
-.galleryViewport {
-  overflow: visible;
-  margin-top: 10px;
-}
-
 .galleryGrid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 10px;
+  margin-top: 10px;
   align-items: stretch;
 }
 
@@ -71,12 +67,15 @@
   text-align: left;
 }
 
-.artworkCard {
+.artworkButton .artworkCard {
   display: flex;
   flex-direction: column;
   width: 100%;
   height: 100%;
   overflow: hidden;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  animation: none;
 }
 
 .artworkImage {
@@ -100,56 +99,10 @@
   grid-row: span 1;
 }
 
-.galleryCarouselControls {
-  display: none;
-}
-
 @media (max-width: 639px) {
-  .galleryViewport {
-    overflow: hidden;
-    margin-right: -12px;
-  }
-
-  .galleryGrid {
-    display: flex;
-    gap: 0;
-    touch-action: pan-y pinch-zoom;
-  }
-
-  .galleryGrid > .artworkButton {
-    flex: 0 0 84%;
-    margin-right: 10px;
-  }
-
   .artworkImage {
-    height: 310px;
+    height: clamp(230px, 75vw, 360px);
     flex: none;
-  }
-
-  .galleryCarouselControls {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 14px;
-    margin-top: 12px;
-    color: var(--color-text-primary);
-    font-size: 13px;
-    font-weight: 600;
-  }
-
-  .galleryCarouselControls button {
-    width: 38px;
-    height: 38px;
-    border: 1px solid var(--color-border-medium);
-    border-radius: 9999px;
-    background: var(--color-bg-solid-card);
-    color: var(--color-accent-interactive);
-    cursor: pointer;
-  }
-
-  .galleryCarouselControls button:disabled {
-    opacity: 0.38;
-    cursor: default;
   }
 }
 

@@ -23,6 +23,12 @@
   align-items: stretch;
 }
 
+.worksGrid .projectCard {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  animation: none;
+}
+
 .featuredProject {
   grid-column: 1 / -1;
 }

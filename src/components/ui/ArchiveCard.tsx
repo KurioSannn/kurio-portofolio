@@ -52,9 +52,13 @@ export function ArchiveCard({
             src={coverUrl}
             alt=""
             fill
-            sizes={wideLayout ? "(max-width: 768px) 100vw, 480px" : "(max-width: 768px) 100vw, 380px"}
+            sizes={
+              wideLayout
+                ? "(max-width: 767px) calc(100vw - 54px), (max-width: 1023px) 50vw, 385px"
+                : "(max-width: 767px) calc(100vw - 54px), (max-width: 1023px) 50vw, (max-width: 1180px) 33vw, 345px"
+            }
             loading={eager ? "eager" : "lazy"}
-            unoptimized
+            unoptimized={coverUrl.endsWith(".svg")}
             className="object-contain transition-transform duration-500 ease-out group-hover:scale-[1.02]"
           />
         </div>

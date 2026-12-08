@@ -117,14 +117,14 @@ html[data-theme="kosmik"] ::-webkit-scrollbar-thumb {
 }
 
 .ios-ambient-canvas {
-  --ambient-base: #f8fbff;
-  --ambient-edge: #e2eff9;
-  --ambient-glow: rgba(103, 162, 228, .27);
-  --ambient-wash: rgba(255, 255, 255, .74);
-  --ambient-cloud: url('/images/atmosphere/sky-wisp.webp');
-  --ambient-cloud-opacity: .24;
-  --ambient-star: #4e85ae;
-  --ambient-star-opacity: .28;
+  --ambient-swirl: url('/images/atmosphere/sky-swirl.webp');
+  --ambient-wisp: url('/images/atmosphere/sky-wisp.webp');
+  --ambient-cloud-opacity: .52;
+  --ambient-wisp-opacity: .46;
+  --ambient-star-white: #fff;
+  --ambient-star-blue: #dff7ff;
+  --ambient-star-gold: #83c6ed;
+  --ambient-star-opacity: .52;
   position: fixed;
   inset: 0;
   z-index: 0;
@@ -132,40 +132,74 @@ html[data-theme="kosmik"] ::-webkit-scrollbar-thumb {
   pointer-events: none;
   opacity: var(--theme-fx-intensity, 1);
   background:
-    radial-gradient(ellipse at 68% 25%, var(--ambient-glow), transparent 62%),
-    radial-gradient(ellipse at 16% 78%, var(--ambient-wash), transparent 58%),
-    linear-gradient(150deg, var(--ambient-base), var(--ambient-edge));
+    radial-gradient(ellipse 58% 51% at 18% 78%, rgba(255, 255, 255, .92), rgba(240, 249, 255, .56) 55%, transparent 84%),
+    radial-gradient(ellipse 60% 66% at 68% 35%, rgba(96, 165, 250, .39), rgba(56, 189, 248, .32) 46%, transparent 86%),
+    radial-gradient(ellipse 54% 56% at 16% 14%, rgba(165, 243, 252, .55), rgba(96, 165, 250, .18) 55%, transparent 86%),
+    linear-gradient(165deg, #e0f7ff 0%, #c6eaff 40%, #e0f2fe 74%, #eff8ff 100%);
 }
 
 html[data-theme="light"] .ios-ambient-canvas {
-  --ambient-base: #fffaf0;
-  --ambient-edge: #faecd0;
-  --ambient-glow: rgba(231, 161, 70, .25);
-  --ambient-wash: rgba(255, 252, 240, .76);
-  --ambient-cloud: url('/images/atmosphere/solar-wisp.webp');
-  --ambient-cloud-opacity: .23;
-  --ambient-star: #966a37;
+  --ambient-swirl: url('/images/atmosphere/solar-swirl.webp');
+  --ambient-wisp: url('/images/atmosphere/solar-wisp.webp');
+  --ambient-cloud-opacity: .50;
+  --ambient-wisp-opacity: .40;
+  --ambient-star-white: #fff7d6;
+  --ambient-star-blue: #fff;
+  --ambient-star-gold: #d1934d;
+  --ambient-star-opacity: .47;
+  background:
+    radial-gradient(ellipse 58% 52% at 18% 78%, rgba(255, 253, 245, .92), rgba(254, 243, 199, .44) 56%, transparent 84%),
+    radial-gradient(ellipse 61% 70% at 67% 38%, rgba(245, 158, 11, .40), rgba(217, 119, 6, .22) 50%, transparent 86%),
+    radial-gradient(ellipse 52% 54% at 18% 13%, rgba(253, 230, 138, .72), rgba(245, 158, 11, .20) 55%, transparent 86%),
+    linear-gradient(162deg, #fff4c5 0%, #ffe9a5 40%, #fff7e0 76%, #fffbeb 100%);
 }
 
 html[data-theme="kosmik"] .ios-ambient-canvas {
-  --ambient-base: #08111d;
-  --ambient-edge: #101b29;
-  --ambient-glow: rgba(59, 126, 220, .26);
-  --ambient-wash: rgba(25, 47, 79, .32);
   --ambient-cloud-opacity: .14;
-  --ambient-star: #a9d1f4;
-  --ambient-star-opacity: .48;
+  --ambient-wisp-opacity: .07;
+  --ambient-star-white: #f8fafc;
+  --ambient-star-blue: #7dd3fc;
+  --ambient-star-gold: #fde68a;
+  --ambient-star-opacity: .86;
+  background:
+    radial-gradient(ellipse 46% 52% at 90% 32%, rgba(30, 95, 183, .57), rgba(28, 72, 157, .24) 54%, transparent 90%),
+    radial-gradient(ellipse 49% 45% at 61% 44%, rgba(37, 99, 235, .31), transparent 88%),
+    radial-gradient(ellipse 62% 58% at 18% 72%, rgba(28, 75, 147, .36), transparent 83%),
+    linear-gradient(155deg, #05080b 4%, #0b1424 53%, #04060b 100%);
 }
 
 .ios-home-clouds {
   position: absolute;
-  top: 29%;
+  inset: 0;
+}
+
+.ios-home-clouds::before,
+.ios-home-clouds::after {
+  content: "";
+  position: absolute;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+.ios-home-clouds::before {
+  top: 40%;
   left: 65%;
-  width: min(94vw, 1100px);
-  height: min(72vh, 570px);
-  transform: translate(-50%, -50%) rotate(-9deg);
-  background: var(--ambient-cloud) center / contain no-repeat;
+  width: min(79vw, 1320px);
+  height: min(70vh, 660px);
+  transform: translate(-50%, -50%) rotate(-14deg);
+  background-image: var(--ambient-swirl);
   opacity: var(--ambient-cloud-opacity);
+}
+
+.ios-home-clouds::after {
+  top: 24%;
+  left: 21%;
+  width: min(65vw, 960px);
+  height: min(38vh, 380px);
+  transform: translate(-50%, -50%) rotate(-10deg) scale(1.4, .62);
+  background-image: var(--ambient-wisp);
+  opacity: var(--ambient-wisp-opacity);
 }
 
 .ios-ambient-stars {
@@ -173,12 +207,12 @@ html[data-theme="kosmik"] .ios-ambient-canvas {
   inset: 0;
   width: 100%;
   height: 100%;
-  color: var(--ambient-star);
   opacity: var(--ambient-star-opacity);
 }
 
 @media (max-width: 767px) {
-  .ios-home-clouds { left: 56%; top: 25%; width: 130vw; }
+  .ios-home-clouds::before { left: 58%; top: 31%; width: 140vw; }
+  .ios-home-clouds::after { left: 24%; width: 100vw; }
 }
 
 /* =========================================================================

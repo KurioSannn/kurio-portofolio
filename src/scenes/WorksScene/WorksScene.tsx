@@ -86,6 +86,7 @@ export function WorksScene() {
               className={isFeaturedWide ? styles.featuredProject : undefined}
             >
               <ArchiveCard
+                className={styles.projectCard}
                 title={proj.title}
                 category={proj.category}
                 year={proj.year}

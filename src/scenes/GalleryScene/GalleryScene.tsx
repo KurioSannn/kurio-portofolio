@@ -1,8 +1,7 @@
 "use client";
 
-import React, { useEffect, useState, useMemo } from "react";
+import React, { useState, useMemo } from "react";
 import Image from "next/image";
-import useEmblaCarousel from "embla-carousel-react";
 import Lightbox from "yet-another-react-lightbox";
 import Zoom from "yet-another-react-lightbox/plugins/zoom";
 import "yet-another-react-lightbox/styles.css";
@@ -138,12 +137,6 @@ const GALLERY_ITEMS: GalleryArtwork[] = [
 type CategoryFilter = "all" | "masterpiece" | "character" | "branding" | "design";
 
 export function GalleryScene() {
-  const [emblaRef, emblaApi] = useEmblaCarousel({
-    align: "start",
-    containScroll: "trimSnaps",
-    breakpoints: { "(min-width: 640px)": { active: false } },
-  });
-  const [carouselIndex, setCarouselIndex] = useState(0);
   const [selectedCategory, setSelectedCategory] = useState<CategoryFilter>("all");
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
@@ -159,22 +152,6 @@ export function GalleryScene() {
     () => filteredItems.map((item) => ({ src: item.image, alt: item.title })),
     [filteredItems]
   );
-
-  useEffect(() => {
-    if (!emblaApi) return;
-    const onSelect = () => setCarouselIndex(emblaApi.selectedScrollSnap());
-    emblaApi.on("select", onSelect);
-    emblaApi.on("reInit", onSelect);
-    onSelect();
-    return () => {
-      emblaApi.off("select", onSelect);
-      emblaApi.off("reInit", onSelect);
-    };
-  }, [emblaApi]);
-
-  useEffect(() => {
-    emblaApi?.scrollTo(0, true);
-  }, [emblaApi, selectedCategory]);
 
   return (
     <div className="bento-shell">
@@ -212,78 +189,57 @@ export function GalleryScene() {
         </div>
       </div>
 
-      <div className={styles.galleryViewport} ref={emblaRef}>
-        <div className={styles.galleryGrid}>
-          {filteredItems.map((art, idx) => {
-            const spanClass =
-              selectedCategory === "all"
-                ? art.bentoSpan === "tall"
-                  ? styles.spanTall
-                  : art.bentoSpan === "wide"
-                    ? styles.spanWide
-                    : ""
-                : "";
+      <div className={styles.galleryGrid}>
+        {filteredItems.map((art, idx) => {
+          const spanClass =
+            selectedCategory === "all"
+              ? art.bentoSpan === "tall"
+                ? styles.spanTall
+                : art.bentoSpan === "wide"
+                  ? styles.spanWide
+                  : ""
+              : "";
 
-            return (
-              <button
-                key={art.id}
-                type="button"
-                onClick={() => setLightboxIndex(idx)}
-                aria-label={`Buka ${art.title}`}
-                className={`${styles.artworkButton} ${spanClass} group`}
-              >
-                <div className={`bento-tile bento-tile-interactive ${styles.artworkCard}`}>
-                  <div className={styles.artworkImage}>
-                    <Image
-                      src={art.image}
-                      alt={art.title}
-                      fill
-                      unoptimized
-                      sizes="(max-width: 640px) 85vw, (max-width: 1024px) 50vw, 25vw"
-                      className="object-contain object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                      loading={idx < 4 ? "eager" : "lazy"}
-                    />
-                  </div>
-
-                  <div className={styles.artworkMeta}>
-                    <div className="flex items-center justify-between text-[10.5px] font-medium text-[var(--color-text-muted)]">
-                      <span className="text-[var(--color-accent-interactive)] font-semibold truncate">
-                        {art.categoryLabel}
-                      </span>
-                      <span>{art.year}</span>
-                    </div>
-
-                    <h2 className="mt-0.5 text-[13.5px] font-bold text-[var(--color-text-primary)] group-hover:text-[var(--color-accent-interactive)] transition-colors line-clamp-1">
-                      {art.title}
-                    </h2>
-                  </div>
+          return (
+            <button
+              key={art.id}
+              type="button"
+              onClick={() => setLightboxIndex(idx)}
+              aria-label={`Buka ${art.title}`}
+              className={`${styles.artworkButton} ${spanClass} group`}
+            >
+              <div className={`bento-tile bento-tile-interactive ${styles.artworkCard}`}>
+                <div className={styles.artworkImage}>
+                  <Image
+                    src={art.image}
+                    alt={art.title}
+                    fill
+                    sizes={
+                      spanClass === styles.spanWide
+                        ? "(max-width: 639px) calc(100vw - 24px), (max-width: 1023px) calc(100vw - 40px), (max-width: 1180px) 50vw, 565px"
+                        : "(max-width: 639px) calc(100vw - 24px), (max-width: 1023px) 50vw, (max-width: 1180px) 25vw, 280px"
+                    }
+                    className="object-contain object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                    loading={idx < 2 ? "eager" : "lazy"}
+                  />
                 </div>
-              </button>
-            );
-          })}
-        </div>
-      </div>
 
-      <div className={styles.galleryCarouselControls} aria-label="Navigasi karya di layar kecil">
-        <button
-          type="button"
-          onClick={() => emblaApi?.scrollPrev()}
-          disabled={carouselIndex === 0}
-          aria-label="Karya sebelumnya"
-        >
-          ←
-        </button>
-        <span>
-          {carouselIndex + 1} / {filteredItems.length}
-        </span>
-        <button
-          type="button"
-          onClick={() => emblaApi?.scrollNext()}
-          disabled={carouselIndex >= filteredItems.length - 1}
-          aria-label="Karya berikutnya"
-        >
-          →
-        </button>
+                <div className={styles.artworkMeta}>
+                  <div className="flex items-center justify-between text-[10.5px] font-medium text-[var(--color-text-muted)]">
+                    <span className="text-[var(--color-accent-interactive)] font-semibold truncate">
+                      {art.categoryLabel}
+                    </span>
+                    <span>{art.year}</span>
+                  </div>
+
+                  <h2 className="mt-0.5 text-[13.5px] font-bold text-[var(--color-text-primary)] group-hover:text-[var(--color-accent-interactive)] transition-colors line-clamp-1">
+                    {art.title}
+                  </h2>
+                </div>
+              </div>
+            </button>
+          );
+        })}
       </div>
 
       <Lightbox
