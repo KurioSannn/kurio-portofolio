@@ -1,3 +1,5 @@
+import * as THREE from "three";
+
 export const HORIZON_RADIUS = 0.916;
 export const DISK_INNER_RADIUS = 0.935;
 export const DAY_DISK_RADIUS = 4.42;
@@ -586,4 +588,22 @@ export const K_FRAGMENT_SHADER = /* glsl */ `
     gl_FragColor = vec4(fracturedGlass(lightColor * uThemeWeights.x + blueColor * uThemeWeights.y + kosmikColor * uThemeWeights.z), 1.0);
   }
 `;
+
+export function createContourLoop(radius: number, segments: number, colorHex: number, opacity: number): THREE.LineLoop {
+  const pts: number[] = [];
+  for (let i = 0; i < segments; i++) {
+    const a = (i / segments) * Math.PI * 2;
+    pts.push(Math.cos(a) * radius, Math.sin(a) * radius, 0);
+  }
+  const geom = new THREE.BufferGeometry();
+  geom.setAttribute("position", new THREE.Float32BufferAttribute(pts, 3));
+  const mat = new THREE.LineBasicMaterial({
+    color: colorHex,
+    transparent: true,
+    opacity,
+    depthWrite: false,
+    toneMapped: false,
+  });
+  return new THREE.LineLoop(geom, mat);
+}
 
