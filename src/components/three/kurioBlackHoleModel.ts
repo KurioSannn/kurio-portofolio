@@ -478,3 +478,30 @@ export const HORIZON_FRAGMENT_SHADER = /* glsl */ `
   }
 `;
 
+export const K_AURA_VERTEX_SHADER = /* glsl */ `
+  varying vec2 vUv;
+  void main() {
+    vUv = uv;
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+  }
+`;
+
+export const K_AURA_FRAGMENT_SHADER = /* glsl */ `
+  ${SOLAR_PALETTE}
+  ${AZURE_PALETTE}
+  uniform vec3 uThemeWeights;
+  uniform float uBurst;
+  varying vec2 vUv;
+  void main() {
+    float d = length(vUv - vec2(0.5)) * 2.0;
+    float glow = exp(-d * d * 4.8) * (1.0 - smoothstep(0.35, 1.0, d));
+    if (glow < 0.01) discard;
+    vec3 lightCol = mix(SOLAR_ORANGE, SOLAR_YELLOW, glow);
+    vec3 blueCol = mix(AZURE_SKY, AZURE_WHITE, glow);
+    vec3 kosmikCol = vec3(0.45, 0.86, 1.0);
+    vec3 col = lightCol * uThemeWeights.x + blueCol * uThemeWeights.y + kosmikCol * uThemeWeights.z;
+    float baseStrength = 0.34 * uThemeWeights.x + 0.22 * uThemeWeights.y + 0.42 * uThemeWeights.z;
+    gl_FragColor = vec4(col, clamp(glow * (baseStrength + uBurst * 0.56), 0.0, 0.96));
+  }
+`;
+
