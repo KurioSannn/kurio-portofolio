@@ -204,3 +204,41 @@
 .storySection[data-index="5"] .chapter { width: min(100%, 420px); }
 .storySection[data-story-section="finish"] .sectionContent { padding-top: clamp(174px, 51svh, 530px); }
 
+.chapter h2 {
+  margin: 0;
+  color: var(--story-ink);
+  font-size: clamp(32px, 3.7vw, 53px);
+  font-weight: 550;
+  line-height: 1.08;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+.chapter h2:focus { outline: none; }
+
+.description {
+  max-width: 48ch;
+  margin: 14px 0 0;
+  color: var(--story-muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.actions { display: flex; margin-top: 16px; }
+
+.primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font: inherit;
+  gap: 10px;
+  min-height: 44px;
+  padding-inline: 15px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: var(--story-base);
+  background: var(--story-ink);
+  font-size: 12px;
+  font-weight: 600;
+}
+
