@@ -1,218 +1,186 @@
-.container {
-  position: relative;
-  width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 12px 20px 64px;
-}
-
-/* Open airy hero stage over soft sky-blue cloud wash (NO outer card/box) */
+/* Full-Viewport Spatial Hero Stage (SLX Management flow: 100dvh locked, zero scroll) */
 .heroStage {
   position: relative;
-  padding: 18px 0 28px;
+  width: 100%;
+  height: 100dvh;
+  overflow: clip;
+  isolation: isolate;
 }
 
-.heroClouds {
+.heroBlackHoleCanvas {
   position: absolute;
-  inset: -48px -40px -24px;
-  z-index: 0;
-  pointer-events: none;
-  border-radius: 48px;
-  background:
-    radial-gradient(640px circle at 18% 36%, rgba(147, 197, 253, 0.56), transparent 62%),
-    radial-gradient(620px circle at 78% 42%, rgba(96, 165, 250, 0.44), transparent 60%),
-    radial-gradient(480px circle at 52% 84%, rgba(224, 242, 254, 0.78), transparent 64%);
-  filter: blur(18px);
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
 }
 
-.heroGrid {
+.heroBlackHolePlaceholder {
+  position: absolute;
+  left: 62.5%;
+  top: 39%;
+  width: clamp(90px, 16vw, 225px);
+  transform: translate(-50%, -50%);
+  color: var(--color-accent-interactive);
+  opacity: .55;
+}
+
+.heroBlackHolePlaceholder svg { display: block; width: 100%; height: auto; }
+
+@media (max-width: 767px) {
+  .heroBlackHolePlaceholder { left: 50%; top: 32%; width: 110px; }
+}
+
+.heroBlackHoleCanvas :global(.orbit-medallion) {
+  visibility: hidden;
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  border-radius: 999px;
+  background: linear-gradient(160deg, #fffefa 12%, #fff5de 100%);
+  border-color: rgba(180, 83, 9, 0.22);
+  box-shadow: inset 0 1px 0 #fff, 0 4px 14px rgba(124, 45, 18, 0.22);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+html[data-theme="light-blue"] .heroBlackHoleCanvas :global(.orbit-medallion) {
+  background: linear-gradient(160deg, #ffffff 12%, #dbeafe 100%);
+  border-color: rgba(66, 133, 244, 0.42);
+  box-shadow: inset 0 1px 0 #ffffff, 0 5px 18px rgba(66, 133, 244, 0.24);
+}
+
+html[data-theme="kosmik"] .heroBlackHoleCanvas :global(.orbit-medallion) {
+  background: linear-gradient(160deg, #203555, #0f192b 76%);
+  border-color: rgba(148, 197, 255, 0.42);
+  box-shadow: inset 0 1px 0 rgba(224, 242, 254, 0.32), 0 4px 16px rgba(0, 0, 0, 0.62);
+}
+
+.heroBlackHoleCanvas :global(.orbit-medallion):is(:hover, :focus-visible) {
+  outline: 2px solid var(--color-accent-interactive);
+  outline-offset: 2px;
+}
+
+/* Bottom-left foreground anchor with click fallthrough */
+.heroForeground {
   position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 28px;
-  align-items: center;
-}
-
-@media (min-width: 1000px) {
-  .heroGrid {
-    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-    gap: 40px;
-  }
-}
-
-.heroCopy {
-  min-width: 0;
+  z-index: 20;
+  pointer-events: none;
+  width: 100%;
+  max-width: 1360px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 90px 32px 38px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  justify-content: flex-end;
 }
 
-.heroMetrics {
+.heroAnchorBox {
+  pointer-events: auto;
   width: 100%;
-  margin-top: 30px;
-  padding-top: 22px;
-  border-top: 1px solid rgba(15, 35, 85, 0.1);
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.heroMetricItem {
+  max-width: 560px;
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  align-items: flex-start;
+  opacity: 1;
 }
 
-.heroMetricValue {
-  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  color: #0b1220;
-  font-variant-numeric: tabular-nums;
-  line-height: 1.1;
+.heroAnchorBox :global(h1) {
+  font-size: clamp(2.2rem, 4.2vw, 4.15rem);
+  font-weight: 650;
+  letter-spacing: -0.04em;
+  line-height: 1.04;
+  color: var(--color-text-primary);
+  max-width: none;
+  opacity: 1;
 }
 
-.heroMetricLabel {
-  font-size: 12px;
-  font-weight: 500;
-  color: #475569;
-  line-height: 1.35;
+:global(html[data-theme-transition="clearing"]) .heroAnchorBox :global(h1),
+:global(html[data-theme-transition="revealing"]) .heroAnchorBox :global(h1) {
+  transition: color 320ms ease;
 }
 
-.heroVisual {
-  min-width: 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+.heroAnchorBox :global(p),
+.heroAnchorBox :global(.hero-prompt-bar) {
+  opacity: 1;
 }
 
-.sectionBlock {
+.heroTitleFrame {
   position: relative;
-  margin-top: 40px;
+  width: 100%;
 }
 
-/* Soft royal/sky-blue cloud bloom directly behind frosted showcase glass (ala FAQ on frosted glass) */
-.cloudBloom {
-  position: relative;
-}
-
-.cloudBloomBackdrop {
-  position: absolute;
-  inset: -16px 2%;
-  z-index: 0;
+.heroTitleCadLine {
   pointer-events: none;
-  border-radius: 42px;
-  background:
-    radial-gradient(560px circle at 18% 24%, rgba(96, 165, 250, 0.42), transparent 62%),
-    radial-gradient(620px circle at 82% 28%, rgba(59, 130, 246, 0.34), transparent 64%),
-    radial-gradient(520px circle at 50% 88%, rgba(191, 219, 254, 0.56), transparent 64%);
-  filter: blur(22px);
+  position: absolute;
+  left: -10px;
+  right: -10px;
+  top: -6px;
+  bottom: -6px;
+  border-top: 1px dashed var(--hud-text-color);
+  border-bottom: 1px dashed var(--hud-text-color);
+  opacity: 0;
+  transition: opacity 0.25s ease;
 }
 
-.showcaseCard {
-  position: relative;
-  z-index: 1;
-  border-radius: 30px;
-  padding: 26px;
+.heroTitleFrame:hover .heroTitleCadLine {
+  opacity: 0.24;
 }
 
-@media (min-width: 640px) {
-  .showcaseCard {
-    padding: 34px 36px;
-  }
+.heroAnswerCard {
+  width: 100%;
+  border-radius: 24px;
+  padding: 18px 20px;
 }
 
-.dualVideoGrid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 18px;
+.heroProjectTitle {
+  margin: 0 0 4px;
+  color: var(--color-text-primary);
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.3;
 }
 
-@media (min-width: 768px) {
-  .dualVideoGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-  }
+.heroAnswerScroll {
+  max-height: min(26dvh, 210px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
-.illustrationSplit {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 26px;
-  align-items: center;
-}
-
-@media (min-width: 960px) {
-  .illustrationSplit {
-    grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
-    gap: 36px;
-  }
-}
-
-.creatorSplit {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 26px;
-  align-items: center;
-}
-
-@media (min-width: 960px) {
-  .creatorSplit {
-    grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
-    gap: 36px;
-  }
-}
-
-.portraitPairGrid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-}
-
-@media (max-width: 600px) {
-  .container {
-    padding: 6px 14px 32px;
-  }
-
-  .heroStage {
-    padding: 10px 0 18px;
-  }
-
-  .heroClouds {
-    inset: -24px -14px -10px;
-  }
-
-  .heroMetrics {
-    gap: 10px;
-  }
-
-  .showcaseCard {
-    padding: 20px;
-    border-radius: 24px;
-  }
-
-  .portraitPairGrid {
-    gap: 10px;
-  }
-}
-
-/* Spacious daylight composition, with an unboxed monogram. */
-.heroStage { padding: 26px 0 18px; }
-.heroClouds { opacity: .48; }
-.heroGrid { gap: 32px; }
-.heroCopy :global(h1) { font-size: clamp(2.65rem, 4.7vw, 4.25rem); max-width: none; font-weight: 650; letter-spacing: -.045em; line-height: 1.04; }
-.heroCopy > :global(p) { max-width: 52ch; font-size: 16px; line-height: 1.75; margin-top: 24px; }
-.heroMetrics { margin-top: 32px; padding-top: 22px; }
-.heroMetricValue { font-weight: 600; }
-.heroVisual { align-self: center; }
-.sectionBlock { margin-top: 58px; }
-.cloudBloomBackdrop { opacity: .35; }
 @media (max-width: 767px) {
- .heroCopy :global(h1) { font-size: 40px; max-width: none; }
- .heroStage { padding-top: 12px; }
- .heroMetrics { margin-top: 28px; }
- .heroVisual { padding-top: 8px; }
- .heroGrid { gap: 16px; }
- .sectionBlock { margin-top: 36px; }
+  .heroBlackHoleCanvas :global(.orbit-medallion) {
+    width: 30px;
+    height: 30px;
+    margin: -15px 0 0 -15px;
+  }
+
+  .heroForeground {
+    padding: 72px 16px max(clamp(87px, 13dvh, 112px), calc(74px + env(safe-area-inset-bottom)));
+  }
+
+  .heroAnchorBox {
+    max-width: 100%;
+  }
+
+  .heroAnchorBox :global(h1) {
+    font-size: clamp(1.9rem, 8.2vw, 2.45rem);
+  }
+
+  .heroAnswerCard {
+    border-radius: 20px;
+    padding: 14px 16px;
+  }
+
+  .heroAnswerScroll {
+    max-height: min(24dvh, 175px);
+  }
+}
+
+@media (max-width: 639px) {
+  .heroForeground {
+    /* Reserve space for the compact assistant above the mobile dock. */
+    padding-bottom: calc(109px + max(10px, env(safe-area-inset-bottom)));
+  }
 }

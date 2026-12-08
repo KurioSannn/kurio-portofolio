@@ -89,7 +89,7 @@ export function TiltedCard({
           className="pointer-events-none absolute inset-0 z-[1] transition-opacity duration-300"
           style={{
             opacity: sheen.active && !minimal ? 1 : 0,
-            background: `radial-gradient(420px circle at ${sheen.x}% ${sheen.y}%, rgba(255, 255, 255, 0.55), rgba(147, 197, 253, 0.16) 40%, transparent 72%)`,
+            background: `radial-gradient(420px circle at ${sheen.x}% ${sheen.y}%, rgba(255, 255, 255, 0.24), rgba(96, 165, 250, 0.14) 42%, transparent 72%)`,
           }}
         />
       )}

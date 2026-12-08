@@ -17,15 +17,27 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
 
   useEffect(() => {
     if (typeof window === "undefined") return;
+    if (currentScene === "home") return;
+    const isArchive = currentScene === "works" || currentScene === "gallery";
+    if (isArchive && !window.matchMedia("(any-pointer: fine)").matches) return;
     const osReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reducedMotion || osReduced) return;
 
     const lenis = new Lenis({
-      duration: 1.05,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      content: isArchive ? document.body : document.documentElement,
+      autoResize: !isArchive,
+      duration: isArchive ? 0.28 : 1.05,
+      easing: isArchive
+        ? (t) => 1 - (1 - t) ** 3
+        : (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
       touchMultiplier: 1.35,
     });
+
+    // Archive panels mount lazily and can change height when a filter is selected.
+    const archiveResize = isArchive ? new ResizeObserver(() => lenis.resize()) : null;
+    archiveResize?.observe(document.body);
+    archiveResize?.observe(document.documentElement);
 
     // Modal and command-palette scroll locks also pause programmatic wheel scrolling.
     const syncModalState = () => {
@@ -44,11 +56,12 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
     rafId = window.requestAnimationFrame(raf);
 
     return () => {
+      archiveResize?.disconnect();
       observer.disconnect();
       window.cancelAnimationFrame(rafId);
       lenis.destroy();
     };
-  }, [reducedMotion]);
+  }, [reducedMotion, currentScene]);
 
   useEffect(() => {
     if (typeof window !== "undefined") {

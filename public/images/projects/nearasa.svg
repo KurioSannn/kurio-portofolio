@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <defs>
+    <linearGradient id="nr-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#27120b"/>
+      <stop offset="52%" stop-color="#3b1d12"/>
+      <stop offset="100%" stop-color="#1e1b2e"/>
+    </linearGradient>
+    <radialGradient id="nr-glow" cx="0.65" cy="0.35" r="0.56">
+      <stop offset="0%" stop-color="#f97316" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#nr-bg)"/>
+  <rect width="1200" height="750" fill="url(#nr-glow)"/>
+
+  <rect x="74" y="64" width="1052" height="622" rx="34" fill="#ffffff" fill-opacity="0.08" stroke="#fdba74" stroke-opacity="0.3" stroke-width="1.5"/>
+  <rect x="75" y="65" width="1050" height="58" rx="34" fill="#1c0d08" fill-opacity="0.68"/>
+  <circle cx="116" cy="94" r="7" fill="#fb7185"/>
+  <circle cx="140" cy="94" r="7" fill="#fbbf24"/>
+  <circle cx="164" cy="94" r="7" fill="#34d399"/>
+  <text x="196" y="99" fill="#ffedd5" font-family="system-ui,-apple-system,sans-serif" font-size="14" font-weight="600">NEARASA / Temukan Kuliner dengan Lebih Pasti</text>
+  <rect x="920" y="79" width="176" height="30" rx="15" fill="#f97316" fill-opacity="0.25" stroke="#fdba74" stroke-opacity="0.5"/>
+  <text x="1008" y="99" text-anchor="middle" fill="#fed7aa" font-family="ui-monospace,monospace" font-size="11.5" font-weight="700">INERTIA + LARAVEL</text>
+
+  <!-- Left Title + Warung Cards -->
+  <g transform="translate(114, 156)">
+    <text x="0" y="20" fill="#fdba74" font-family="ui-monospace,monospace" font-size="12" font-weight="700" letter-spacing="1.2">LOCAL MSME &amp; CREATIVE ECONOMY / LOGICODIX</text>
+    <text x="0" y="62" fill="#ffffff" font-family="system-ui,-apple-system,sans-serif" font-size="36" font-weight="700">NEARASA</text>
+    <text x="0" y="92" fill="#e2e8f0" font-family="system-ui,-apple-system,sans-serif" font-size="15">Cek menu, harga pasti, status buka, dan jadwal pos warung lokal sebelum berangkat.</text>
+
+    <rect x="0" y="128" width="464" height="148" rx="22" fill="#ffffff" fill-opacity="0.95"/>
+    <rect x="20" y="148" width="94" height="24" rx="12" fill="#dcfce7"/>
+    <text x="67" y="164" text-anchor="middle" fill="#15803d" font-family="ui-monospace,monospace" font-size="11" font-weight="700">BUKA DI POS 1</text>
+    <text x="20" y="198" fill="#0f172a" font-family="system-ui,-apple-system,sans-serif" font-size="20" font-weight="700">Warung Soto Cak Har</text>
+    <text x="20" y="224" fill="#475569" font-family="system-ui,-apple-system,sans-serif" font-size="13.5">Menu Lengkap / Rp14.000 sampai Rp24.000 / 07.00 - 15.00</text>
+    <text x="20" y="254" fill="#ea580c" font-family="ui-monospace,monospace" font-size="12" font-weight="700">Pembaruan real-time langsung oleh pemilik pos</text>
+
+    <rect x="0" y="294" width="464" height="148" rx="22" fill="#1c110d" stroke="#fdba74" stroke-opacity="0.3"/>
+    <rect x="20" y="314" width="112" height="24" rx="12" fill="#f97316" fill-opacity="0.24"/>
+    <text x="76" y="330" text-anchor="middle" fill="#fed7aa" font-family="ui-monospace,monospace" font-size="11" font-weight="700">POS RUTIN SORE</text>
+    <text x="20" y="364" fill="#ffffff" font-family="system-ui,-apple-system,sans-serif" font-size="20" font-weight="700">Kedai Kopi &amp; Jajanan Sekitar</text>
+    <text x="20" y="390" fill="#cbd5e1" font-family="system-ui,-apple-system,sans-serif" font-size="13.5">Jadwal berpindah otomatis sesuai titik mangkal yang terkonfirmasi.</text>
+    <text x="20" y="420" fill="#fdba74" font-family="ui-monospace,monospace" font-size="12" font-weight="700">React 19 + Inertia.js + Laravel + Leaflet</text>
+  </g>
+
+  <!-- Right Leaflet Map Panel -->
+  <rect x="614" y="156" width="474" height="492" rx="28" fill="#1f1410" stroke="#fb923c" stroke-opacity="0.34"/>
+  <g stroke="#fb923c" stroke-opacity="0.18" stroke-width="1.5" fill="none">
+    <path d="M640 240 L1060 280 M640 360 L1060 330 M640 480 L1060 510"/>
+    <path d="M720 180 V620 M860 180 V620 M980 180 V620"/>
+  </g>
+  <!-- Map Pins -->
+  <circle cx="760" cy="288" r="24" fill="#f97316" fill-opacity="0.25"/>
+  <circle cx="760" cy="288" r="10" fill="#fb923c" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="912" cy="392" r="28" fill="#34d399" fill-opacity="0.25"/>
+  <circle cx="912" cy="392" r="11" fill="#34d399" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="798" cy="492" r="22" fill="#fbbf24" fill-opacity="0.25"/>
+  <circle cx="798" cy="492" r="9" fill="#fbbf24" stroke="#ffffff" stroke-width="3"/>
+  <rect x="646" y="562" width="410" height="58" rx="16" fill="#140b08" fill-opacity="0.9" stroke="#fdba74" stroke-opacity="0.3"/>
+  <text x="668" y="596" fill="#ffedd5" font-family="system-ui,-apple-system,sans-serif" font-size="13.5" font-weight="600">Peta Interaktif Leaflet: 12 Pos Warung Aktif di Radius 2 km</text>
+</svg>

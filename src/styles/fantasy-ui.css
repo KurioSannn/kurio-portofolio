@@ -1,13 +1,13 @@
 /**
- * LIGHT APPLE LIQUID GLASS SURFACE SYSTEM
- * Luminous frosted translucent panels over sky-blue & powder-ice blooms.
+ * DUAL-MODE APPLE LIQUID GLASS SURFACE SYSTEM
+ * Luminous daylight frosted surfaces (Light iOS) and Dark obsidian cosmic glass (Kosmik).
  */
 
 .ios-glass {
   background: var(--glass-bg-thin);
   -webkit-backdrop-filter: var(--glass-blur-thin);
   backdrop-filter: var(--glass-blur-thin);
-  border: 1px solid rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--glass-border-rim);
   box-shadow: var(--glass-specular), var(--shadow-glass-md);
 }
 
@@ -15,21 +15,23 @@
   background: var(--glass-bg-regular);
   -webkit-backdrop-filter: var(--glass-blur-regular);
   backdrop-filter: var(--glass-blur-regular);
-  border: 1px solid rgba(255, 255, 255, 0.95);
+  border: 1px solid var(--glass-border-rim);
   box-shadow: var(--glass-specular-strong), var(--shadow-glass-lg);
 }
 
 .ios-surface-solid {
-  background: rgba(255, 255, 255, 0.94);
-  border: 1px solid rgba(15, 35, 85, 0.08);
-  box-shadow: 0 14px 36px -10px rgba(15, 35, 85, 0.08);
+  background: var(--color-bg-solid-card);
+  -webkit-backdrop-filter: var(--glass-blur-thin);
+  backdrop-filter: var(--glass-blur-thin);
+  border: 1px solid var(--color-border-subtle);
+  box-shadow: var(--glass-specular), var(--shadow-glass-sm);
 }
 
 .ios-glass-pill {
-  background: rgba(255, 255, 255, 0.72);
+  background: var(--glass-bg-thin);
   -webkit-backdrop-filter: var(--glass-blur-thin);
   backdrop-filter: var(--glass-blur-thin);
-  border: 1px solid rgba(255, 255, 255, 0.95);
+  border: 1px solid var(--glass-border-rim);
   box-shadow: var(--glass-specular), var(--shadow-glass-sm);
   border-radius: 9999px;
 }
@@ -42,7 +44,7 @@
   border-radius: 9999px;
   background: var(--color-google-blue-tint);
   border: 1px solid var(--color-google-blue-border);
-  color: var(--color-google-blue);
+  color: var(--color-accent-interactive);
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.01em;

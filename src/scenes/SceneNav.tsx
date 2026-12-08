@@ -2,7 +2,6 @@
 
 import { useRef } from "react";
 import type { KeyboardEvent } from "react";
-import { motion } from "motion/react";
 import { GlassSheen } from "@/components/fx/GlassOptics";
 import {
   House,
@@ -12,14 +11,17 @@ import {
   Images,
   EnvelopeSimple,
   MagnifyingGlass,
+  ArrowUpRight,
 } from "@phosphor-icons/react";
 import { SceneId, SCENE_METADATA } from "@/types/scene";
+import { ThemeSwitcher } from "@/components/ui/ThemeSwitcher";
 
 export interface SceneNavProps {
   currentScene: SceneId;
   onSelectScene: (scene: SceneId) => void;
+  onIntentScene?: (scene: SceneId) => void;
   onOpenQuickTravel: () => void;
-  transitioning?: boolean;
+  onStart: () => void;
   className?: string;
 }
 
@@ -47,16 +49,12 @@ function renderSceneIcon(id: SceneId, active: boolean) {
 export function SceneNav({
   currentScene,
   onSelectScene,
+  onIntentScene,
   onOpenQuickTravel,
-  transitioning = false,
+  onStart,
   className = "",
 }: SceneNavProps) {
   const navRef = useRef<HTMLDivElement>(null);
-
-  const select = (id: SceneId) => {
-    if (transitioning) return;
-    onSelectScene(id);
-  };
 
   const keyboard = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
     const delta =
@@ -84,12 +82,12 @@ export function SceneNav({
           <button
             type="button"
             className="ios-brand"
-            onClick={() => select("home")}
+            onClick={() => onSelectScene("home")}
             aria-label="Kembali ke beranda Kurio"
           >
-            {/* Render official logokk.webp alpha silhouette in crisp #0B1220 dark ink on Light frosted glass */}
+            {/* Render official logokk.webp alpha silhouette in theme-adaptive ink */}
             <span
-              className="block h-6 sm:h-7 aspect-[408/108] bg-[#0b1220]"
+              className="block h-5 sm:h-7 aspect-[408/108] bg-[var(--color-text-primary)] transition-colors duration-200"
               style={{
                 WebkitMask: "url(/images/kurio/logokk.webp) center / contain no-repeat",
                 mask: "url(/images/kurio/logokk.webp) center / contain no-repeat",
@@ -112,40 +110,38 @@ export function SceneNav({
                     aria-selected={active}
                     aria-controls={`scene-${id}`}
                     tabIndex={active ? 0 : -1}
-                    disabled={transitioning}
-                    className={active ? "active" : ""}
-                    onClick={() => select(id)}
+                    onClick={() => onSelectScene(id)}
+                    onPointerEnter={() => onIntentScene?.(id)}
+                    onPointerDown={() => onIntentScene?.(id)}
+                    onFocus={() => onIntentScene?.(id)}
                     onKeyDown={(event) => keyboard(event, index)}
                   >
-                    {active && (
-                      <motion.span
-                        layoutId="ios-nav-active-pill"
-                        transition={{ type: "spring", stiffness: 390, damping: 32 }}
-                        className="ios-nav-pill-bg"
-                      />
-                    )}
-                    <span className="ios-nav-pill-label">{SCENE_METADATA[id].label}</span>
+                    {SCENE_METADATA[id].label}
                   </button>
                 );
               })}
             </div>
 
+            <ThemeSwitcher />
+
             <button
               type="button"
               className="ios-spotlight-btn"
               onClick={onOpenQuickTravel}
-              disabled={transitioning}
               aria-label="Buka pencarian cepat"
             >
               <MagnifyingGlass size={15} weight="bold" aria-hidden="true" />
               <span className="ios-spotlight-label">Cari</span>
               <kbd>⌘K</kbd>
             </button>
+            <button type="button" className="ios-start-btn" onClick={onStart} aria-haspopup="dialog" aria-label="Mulai perkenalan Kurio">
+              <span>Mulai</span><ArrowUpRight size={15} weight="bold" aria-hidden="true" />
+            </button>
           </nav>
         </div>
       </header>
 
-      {/* Fixed bottom Light iOS Liquid Glass tab bar for mobile (< 768px only) */}
+      {/* Fixed bottom iOS Liquid Glass tab bar for mobile (< 768px only) */}
       <div className="ios-mobile-tabbar-wrap">
         <nav className="ios-mobile-tabbar liquid-glass" aria-label="Navigasi seluler">
           <GlassSheen />
@@ -155,19 +151,14 @@ export function SceneNav({
               <button
                 key={id}
                 type="button"
-                disabled={transitioning}
                 aria-label={SCENE_METADATA[id].label}
                 aria-current={active ? "page" : undefined}
-                onClick={() => select(id)}
-                className={`ios-mobile-tab ${active ? "active" : ""}`}
+                onClick={() => onSelectScene(id)}
+                onPointerEnter={() => onIntentScene?.(id)}
+                onPointerDown={() => onIntentScene?.(id)}
+                onFocus={() => onIntentScene?.(id)}
+                className="ios-mobile-tab"
               >
-                {active && (
-                  <motion.span
-                    layoutId="ios-mobile-active-pill"
-                    transition={{ type: "spring", stiffness: 400, damping: 32 }}
-                    className="ios-mobile-tab-bg"
-                  />
-                )}
                 <span className="ios-mobile-tab-icon">{renderSceneIcon(id, active)}</span>
                 <span className="ios-mobile-tab-label">{SCENE_METADATA[id].label}</span>
               </button>

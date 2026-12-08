@@ -1,3 +1,13 @@
+export const THEME_MODES = ["light", "light-blue", "kosmik"] as const;
+export type ThemeMode = (typeof THEME_MODES)[number];
+export const DEFAULT_THEME: ThemeMode = "light-blue";
+export const THEME_STORAGE_KEY = "kurio-theme-mode";
+export const EXPERIENCE_STORAGE_KEY = "portfolio-ios-experience";
+
+export function isThemeMode(value: unknown): value is ThemeMode {
+  return THEME_MODES.some((mode) => mode === value);
+}
+
 export type SceneId =
   | "home"
   | "profile"
@@ -11,7 +21,6 @@ export type SceneStatus = "loading" | "ready" | "active" | "transitioning";
 export interface SceneMeta {
   id: SceneId;
   label: string;
-  chapter: string;
   title: string;
   subtitle: string;
   accent: "blue";
@@ -32,39 +41,34 @@ export const SCENE_METADATA: Record<SceneId, SceneMeta> = {
   home: {
     id: "home",
     label: "Beranda",
-    chapter: "Kurio Studio",
     title: "Kurio Studio",
-    subtitle: "Portofolio interaktif Cleo Firman Ferdinand dalam estetika Dark Apple Liquid Glass.",
+    subtitle: "Portofolio interaktif Cleo Firman Ferdinand dalam tampilan Liquid Glass Matahari, Biru, dan Kosmik.",
     accent: "blue",
   },
   profile: {
     id: "profile",
     label: "Profil",
-    chapter: "01 Profil Kreator",
     title: "Mengenal Kreator",
-    subtitle: "Cleo Firman Ferdinand, pengembang gim dan ilustrator di balik Kurio Studio.",
+    subtitle: "Cleo Firman Ferdinand, UI/UX Designer, Web Developer, Godot 4 Game Dev, dan AI Engineer.",
     accent: "blue",
   },
   journey: {
     id: "journey",
     label: "Perjalanan",
-    chapter: "02 Pengalaman",
     title: "Jejak Karya",
-    subtitle: "Lintasan perkembangan dari komunitas seni digital hingga studio independen.",
+    subtitle: "Pendidikan, pengalaman kerja, dan pencapaian.",
     accent: "blue",
   },
   works: {
     id: "works",
     label: "Karya",
-    chapter: "03 Karya Pilihan",
     title: "Dunia dan Karya",
-    subtitle: "Gim Godot, ilustrasi karakter utama, serta perancangan identitas merek.",
+    subtitle: "Aplikasi web, AI, gim Godot, dan ilustrasi Kurio Studio.",
     accent: "blue",
   },
   gallery: {
     id: "gallery",
     label: "Galeri",
-    chapter: "04 Galeri Ilustrasi",
     title: "Arsip Ilustrasi",
     subtitle: "Koleksi karya visual karakter, dunia fantasi, dan desain grafis komersial.",
     accent: "blue",
@@ -72,7 +76,6 @@ export const SCENE_METADATA: Record<SceneId, SceneMeta> = {
   contact: {
     id: "contact",
     label: "Kontak",
-    chapter: "05 Hubungi Kurio",
     title: "Kirim Pesan ke Kurio",
     subtitle: "Saluran langsung untuk komisi ilustrasi, pengembangan gim, dan kolaborasi visual.",
     accent: "blue",

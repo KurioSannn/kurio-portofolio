@@ -1,12 +1,9 @@
-"use client";
-
-import { SceneHost } from "@/scenes";
-import { AmbientLiquidBackdrop, SmoothScrollProvider } from "@/components/fx";
+import { SceneHost } from "@/scenes/SceneHost";
+import { SmoothScrollProvider } from "@/components/fx/SmoothScrollProvider";
 
 export default function Home() {
   return (
     <div className="experience-shell">
-      <AmbientLiquidBackdrop />
       <SmoothScrollProvider>
         <main id="main-content">
           <SceneHost />

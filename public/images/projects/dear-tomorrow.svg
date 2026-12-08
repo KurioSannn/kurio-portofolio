@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <defs>
+    <linearGradient id="dt-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="52%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#311f2b"/>
+    </linearGradient>
+    <radialGradient id="dt-glow-a" cx="0.24" cy="0.22" r="0.58">
+      <stop offset="0%" stop-color="#fb923c" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#fb923c" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="dt-glow-b" cx="0.82" cy="0.78" r="0.56">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="dt-glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.05"/>
+    </linearGradient>
+    <linearGradient id="dt-sunset" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fdba74"/>
+      <stop offset="55%" stop-color="#fb7185"/>
+      <stop offset="100%" stop-color="#6366f1"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#dt-bg)"/>
+  <rect width="1200" height="750" fill="url(#dt-glow-a)"/>
+  <rect width="1200" height="750" fill="url(#dt-glow-b)"/>
+
+  <!-- Subtle architectural grid -->
+  <g stroke="#ffffff" stroke-opacity="0.05" stroke-width="1">
+    <path d="M0 150 H1200 M0 300 H1200 M0 450 H1200 M0 600 H1200"/>
+    <path d="M200 0 V750 M400 0 V750 M600 0 V750 M800 0 V750 M1000 0 V750"/>
+  </g>
+
+  <!-- Main iOS Liquid Glass Window -->
+  <rect x="74" y="64" width="1052" height="622" rx="34" fill="url(#dt-glass)" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1.5"/>
+  <rect x="75" y="65" width="1050" height="58" rx="34" fill="#0b1220" fill-opacity="0.45"/>
+
+  <!-- Window controls & pill -->
+  <circle cx="116" cy="94" r="7" fill="#fb7185"/>
+  <circle cx="140" cy="94" r="7" fill="#fbbf24"/>
+  <circle cx="164" cy="94" r="7" fill="#34d399"/>
+  <text x="196" y="99" fill="#e2e8f0" font-family="system-ui,-apple-system,sans-serif" font-size="14" font-weight="600" letter-spacing="0.4">Dear, Tomorrow / HaruHouse_Test.tscn</text>
+  <rect x="946" y="79" width="150" height="30" rx="15" fill="#fb923c" fill-opacity="0.22" stroke="#fdba74" stroke-opacity="0.45"/>
+  <text x="1021" y="99" text-anchor="middle" fill="#fed7aa" font-family="ui-monospace,monospace" font-size="12" font-weight="700">GODOT 4.7 3D</text>
+
+  <!-- Left 3D Cozy Village Diorama Preview -->
+  <rect x="108" y="148" width="606" height="414" rx="24" fill="#131c2e" stroke="#ffffff" stroke-opacity="0.16"/>
+  <rect x="122" y="162" width="578" height="284" rx="18" fill="url(#dt-sunset)" fill-opacity="0.2"/>
+  <!-- Stylized hills & SumurSembilan village houses -->
+  <path d="M122 365 Q260 312 415 352 T700 338 L700 446 L122 446 Z" fill="#1e293b"/>
+  <path d="M122 396 Q310 356 485 388 T700 375 L700 446 L122 446 Z" fill="#0f172a"/>
+  <!-- Sun halo -->
+  <circle cx="576" cy="236" r="46" fill="#fed7aa" fill-opacity="0.85"/>
+  <circle cx="576" cy="236" r="74" fill="#fb923c" fill-opacity="0.2"/>
+  <!-- Isometric Haru cottage -->
+  <polygon points="240,342 325,296 410,342 410,418 240,418" fill="#1e293b" stroke="#fdba74" stroke-opacity="0.6" stroke-width="2"/>
+  <polygon points="222,346 325,282 428,346 410,356 325,302 240,356" fill="#fb7185" fill-opacity="0.88"/>
+  <rect x="304" y="366" width="42" height="52" rx="6" fill="#fb923c" fill-opacity="0.72"/>
+  <rect x="260" y="358" width="28" height="28" rx="4" fill="#fde68a" fill-opacity="0.9"/>
+  <!-- HUD Overlay inside scene -->
+  <rect x="140" y="180" width="214" height="58" rx="14" fill="#0f172a" fill-opacity="0.78" stroke="#ffffff" stroke-opacity="0.2"/>
+  <text x="158" y="205" fill="#fed7aa" font-family="ui-monospace,monospace" font-size="11" font-weight="700">MUSIM SEMI / HARI 04</text>
+  <text x="158" y="225" fill="#f8fafc" font-family="system-ui,-apple-system,sans-serif" font-size="14" font-weight="600">Desa SumurSembilan</text>
+
+  <!-- 5-Slot Hotbar + Tool Pouch -->
+  <g transform="translate(178, 466)">
+    <rect x="0" y="0" width="66" height="66" rx="14" fill="#1e293b" stroke="#fb923c" stroke-width="2"/>
+    <rect x="78" y="0" width="66" height="66" rx="14" fill="#1e293b" stroke="#ffffff" stroke-opacity="0.18"/>
+    <rect x="156" y="0" width="66" height="66" rx="14" fill="#1e293b" stroke="#ffffff" stroke-opacity="0.18"/>
+    <rect x="234" y="0" width="66" height="66" rx="14" fill="#1e293b" stroke="#ffffff" stroke-opacity="0.18"/>
+    <rect x="312" y="0" width="66" height="66" rx="14" fill="#1e293b" stroke="#ffffff" stroke-opacity="0.18"/>
+    <text x="12" y="22" fill="#fdba74" font-family="ui-monospace,monospace" font-size="11" font-weight="700">01</text>
+    <text x="90" y="22" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="11">02</text>
+    <text x="168" y="22" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="11">03</text>
+    <text x="246" y="22" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="11">04</text>
+    <text x="324" y="22" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="11">05</text>
+    <circle cx="33" cy="40" r="12" fill="#fb923c" fill-opacity="0.8"/>
+    <rect x="99" y="29" width="24" height="22" rx="5" fill="#38bdf8" fill-opacity="0.7"/>
+    <polygon points="189,26 203,50 175,50" fill="#34d399" fill-opacity="0.7"/>
+  </g>
+
+  <!-- Right Systems Panel -->
+  <rect x="742" y="148" width="350" height="414" rx="24" fill="#0f172a" fill-opacity="0.68" stroke="#ffffff" stroke-opacity="0.16"/>
+  <text x="772" y="188" fill="#fdba74" font-family="ui-monospace,monospace" font-size="12" font-weight="700" letter-spacing="1.2">ARSITEKTUR PROTOTIPE</text>
+  <text x="772" y="222" fill="#f8fafc" font-family="system-ui,-apple-system,sans-serif" font-size="24" font-weight="700">Dear, Tomorrow</text>
+  <text x="772" y="248" fill="#cbd5e1" font-family="system-ui,-apple-system,sans-serif" font-size="14">Haru's Story / Cozy 3D Life Sim RPG</text>
+
+  <g transform="translate(772, 276)">
+    <rect x="0" y="0" width="290" height="58" rx="14" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.12"/>
+    <text x="16" y="24" fill="#fed7aa" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700">Kalender &amp; Waktu Runtime</text>
+    <text x="16" y="44" fill="#94a3b8" font-family="system-ui,-apple-system,sans-serif" font-size="12">Siklus hari, kondisi cuaca, dan story flags</text>
+
+    <rect x="0" y="72" width="290" height="58" rx="14" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.12"/>
+    <text x="16" y="96" fill="#7dd3fc" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700">Identitas &amp; Rutinitas NPC</text>
+    <text x="16" y="116" fill="#94a3b8" font-family="system-ui,-apple-system,sans-serif" font-size="12">Jadwal harian warga Desa SumurSembilan</text>
+
+    <rect x="0" y="144" width="290" height="58" rx="14" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.12"/>
+    <text x="16" y="168" fill="#fda4af" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700">Tas Inventori &amp; Tool Pouch</text>
+    <text x="16" y="188" fill="#94a3b8" font-family="system-ui,-apple-system,sans-serif" font-size="12">Transfer kotak item, lemari, dan interaksi</text>
+  </g>
+
+  <!-- Bottom Tech Strip -->
+  <g transform="translate(108, 594)">
+    <rect x="0" y="0" width="128" height="36" rx="18" fill="#ffffff" fill-opacity="0.1" stroke="#ffffff" stroke-opacity="0.2"/>
+    <text x="64" y="23" text-anchor="middle" fill="#f8fafc" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="600">Godot 4.7</text>
+    <rect x="140" y="0" width="128" height="36" rx="18" fill="#ffffff" fill-opacity="0.1" stroke="#ffffff" stroke-opacity="0.2"/>
+    <text x="204" y="23" text-anchor="middle" fill="#f8fafc" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="600">GDScript</text>
+    <rect x="280" y="0" width="154" height="36" rx="18" fill="#ffffff" fill-opacity="0.1" stroke="#ffffff" stroke-opacity="0.2"/>
+    <text x="357" y="23" text-anchor="middle" fill="#f8fafc" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="600">3D Life Sim RPG</text>
+    <rect x="446" y="0" width="154" height="36" rx="18" fill="#ffffff" fill-opacity="0.1" stroke="#ffffff" stroke-opacity="0.2"/>
+    <text x="523" y="23" text-anchor="middle" fill="#f8fafc" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="600">Narasi Interaktif</text>
+  </g>
+</svg>

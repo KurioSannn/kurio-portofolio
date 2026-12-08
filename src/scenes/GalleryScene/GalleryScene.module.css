@@ -1,106 +1,63 @@
-.container {
-  position: relative;
-  width: 100%;
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: 12px 20px 44px;
-}
-
-.heroCard {
-  border-radius: 28px;
-  padding: 32px;
+.filterStrip {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
-  gap: 24px;
-}
-
-.heroCopy {
-  flex: 1 1 540px;
-}
-
-.heroActions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 24px;
-}
-
-.heroStatCard {
-  padding: 16px 22px;
-  border-radius: 20px;
-  background: rgba(0, 102, 204, 0.08);
-  border: 1px solid rgba(0, 102, 204, 0.18);
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.heroStatCard strong {
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: #0066cc;
-}
-
-.heroStatCard span {
-  font-size: 12px;
-  font-weight: 500;
-  color: #475569;
-}
-
-.collectionContent {
-  margin-top: 32px;
-  scroll-margin-top: 90px;
+  gap: 8px 12px;
+  margin-top: 10px;
+  padding: 10px 14px;
 }
 
 .filterBar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 
 .filterPill {
-  min-height: 38px;
-  padding: 0 16px;
-  border: 1px solid rgba(15, 35, 85, 0.1);
+  min-height: 30px;
+  padding: 0 12px;
+  border: 1px solid var(--color-border-subtle);
   border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.88);
-  color: #475569;
+  background: var(--color-bg-subpanel);
+  color: var(--color-text-secondary);
   cursor: pointer;
-  font-size: 12.5px;
+  font-size: 11.5px;
   font-weight: 600;
-  transition: all 0.2s ease;
+  transition: all 0.18s ease;
 }
 
 .filterPill:hover {
-  background: #ffffff;
-  color: #0b1220;
-  border-color: rgba(0, 102, 204, 0.3);
+  background: var(--color-bg-surface-elevated);
+  color: var(--color-text-primary);
+  border-color: var(--color-border-bold);
 }
 
 .filterPillActive {
-  border-color: #0b1220;
-  background: #0b1220;
-  color: #ffffff;
-  box-shadow: 0 8px 20px -4px rgba(11, 18, 32, 0.25);
+  border-color: var(--color-cta-bg);
+  background: var(--color-cta-bg);
+  color: var(--color-cta-text);
 }
 
-.galleryViewport {
-  overflow: visible;
+.filterPillActive:hover {
+  color: var(--color-cta-text);
+  background: var(--color-cta-bg);
 }
 
 .galleryGrid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 18px;
-  margin-top: 24px;
+  gap: 10px;
+  margin-top: 10px;
+  align-items: stretch;
 }
 
 .artworkButton {
-  display: block;
+  display: flex;
+  flex-direction: column;
   width: 100%;
+  height: 100%;
   min-width: 0;
   padding: 0;
   border: 0;
@@ -110,99 +67,67 @@
   text-align: left;
 }
 
-.artworkFrame {
+.artworkButton .artworkCard {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
   height: 100%;
+  overflow: hidden;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  animation: none;
 }
 
 .artworkImage {
   position: relative;
   width: 100%;
-  height: 248px;
+  flex: 1 1 auto;
+  min-height: 180px;
   overflow: hidden;
-  background: #f1f5f9;
-  border-bottom: 1px solid rgba(15, 35, 85, 0.08);
+  background: var(--color-bg-media);
+  border-bottom: 1px solid var(--color-border-subtle);
 }
 
 .artworkMeta {
-  padding: 16px 20px 18px;
+  padding: 10px 12px;
+  flex-shrink: 0;
 }
 
-.galleryCarouselControls {
-  display: none;
+.spanTall,
+.spanWide {
+  grid-column: span 1;
+  grid-row: span 1;
 }
 
 @media (max-width: 639px) {
-  .heroCard {
-    padding: 22px;
-    border-radius: 24px;
-  }
-
-  .galleryViewport {
-    overflow: hidden;
-    margin-right: -16px;
-  }
-
-  .galleryGrid {
-    display: flex;
-    gap: 0;
-    touch-action: pan-y pinch-zoom;
-  }
-
-  .galleryGrid > .artworkButton {
-    flex: 0 0 85%;
-    margin-right: 14px;
-  }
-
-  .galleryCarouselControls {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 16px;
-    margin-top: 16px;
-    color: #0b1220;
-    font-size: 13px;
-    font-weight: 600;
-  }
-
-  .galleryCarouselControls button {
-    width: 40px;
-    height: 40px;
-    border: 1px solid rgba(15, 35, 85, 0.12);
-    border-radius: 9999px;
-    background: rgba(255, 255, 255, 0.92);
-    color: #0066cc;
-    cursor: pointer;
-  }
-
-  .galleryCarouselControls button:disabled {
-    opacity: 0.38;
-    cursor: default;
+  .artworkImage {
+    height: clamp(230px, 75vw, 360px);
+    flex: none;
   }
 }
 
 @media (min-width: 640px) {
   .galleryGrid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 265px;
+  }
+
+  .spanWide {
+    grid-column: span 2;
   }
 }
 
 @media (min-width: 1024px) {
   .galleryGrid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: 236px;
   }
 
-  .featuredArtwork {
+  .spanTall {
+    grid-row: span 2;
+  }
+
+  .spanWide {
     grid-column: span 2;
   }
 }
-
-.container { padding-top: 20px; }
-.heroCard { background: linear-gradient(135deg, #ffffffbf, #eaf4ffad); padding: 38px; border-radius: 32px; }
-.heroStatCard { background: #ffffffa6; border-color: #fff; }
-.artworkImage { height: 320px; background: #eef2f6; }
-.artworkMeta { background: #fff; }
-.galleryGrid { gap: 24px; align-items: start; }
-.filterPillActive:hover { color: white; background: #0b1220; }
-@media (min-width: 1024px) { .featuredArtwork { grid-column: auto; } .artworkImage { height: 350px; } }
-@media (max-width: 767px) { .container { padding: 4px 16px 40px; } .heroCard { padding: 24px; } }
-@media (max-width: 639px) { .galleryGrid { gap: 0; } .artworkImage { height: 340px; } }
