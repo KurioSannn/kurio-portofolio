@@ -119,3 +119,32 @@ export const TERRAIN_FRAGMENT = `uniform vec3 uColor;uniform float uOpacity;unif
  #include <colorspace_fragment>
  }`;
 
+export const PLANET_VERTEX = `
+ varying vec3 vSurface; varying vec3 vNormal; varying vec3 vView;
+ void main(){
+   vSurface=normalize(position);
+   vec4 view=modelViewMatrix*vec4(position,1.);
+   vView=-view.xyz;vNormal=normalMatrix*normal;
+   gl_Position=projectionMatrix*view;
+ }`;
+export const PLANET_FRAGMENT = `
+ uniform vec3 uColor;uniform float uTime;uniform float uOpacity;uniform float uWeather;
+ varying vec3 vSurface;varying vec3 vNormal;varying vec3 vView;
+ void main(){
+   vec3 n=normalize(vNormal),v=normalize(vView),p=normalize(vSurface);
+   float longitude=atan(p.z,p.x),latitude=p.y;
+   float circulation=longitude*3.+latitude*5.+uTime*.045;
+   float band=sin(latitude*19.+sin(circulation)*.9);
+   float wisps=sin(latitude*38.+sin(longitude*7.-uTime*.065)*1.3);
+   float clouds=smoothstep(.16,.94,(band*.66+wisps*.34)*.5+.5);
+   float sun=smoothstep(-.52,.75,dot(n,normalize(vec3(-.65,.7,.52))));
+   float fresnel=pow(1.-clamp(dot(n,v),0.,1.),3.0);
+   vec3 surface=mix(uColor*.22,uColor*1.25,sun);
+   vec3 cloudColor=mix(vec3(.82,.94,1.),vec3(1.,.74,.39),max(0.,-uWeather));
+   surface=mix(surface,cloudColor,clouds*(.13+.44*sun));
+   surface+=mix(uColor,vec3(1.),.42)*fresnel*(.30+.55*sun);
+   gl_FragColor=vec4(surface,uOpacity);
+   #include <tonemapping_fragment>
+   #include <colorspace_fragment>
+ }`;
+
