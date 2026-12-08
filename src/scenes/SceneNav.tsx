@@ -11,6 +11,7 @@ import {
   Images,
   EnvelopeSimple,
   MagnifyingGlass,
+  ArrowUpRight,
 } from "@phosphor-icons/react";
 import { SceneId, SCENE_METADATA } from "@/types/scene";
 import { ThemeSwitcher } from "@/components/ui/ThemeSwitcher";
@@ -20,6 +21,7 @@ export interface SceneNavProps {
   onSelectScene: (scene: SceneId) => void;
   onIntentScene?: (scene: SceneId) => void;
   onOpenQuickTravel: () => void;
+  onStart: () => void;
   className?: string;
 }
 
@@ -49,6 +51,7 @@ export function SceneNav({
   onSelectScene,
   onIntentScene,
   onOpenQuickTravel,
+  onStart,
   className = "",
 }: SceneNavProps) {
   const navRef = useRef<HTMLDivElement>(null);
@@ -130,6 +133,9 @@ export function SceneNav({
               <MagnifyingGlass size={15} weight="bold" aria-hidden="true" />
               <span className="ios-spotlight-label">Cari</span>
               <kbd>⌘K</kbd>
+            </button>
+            <button type="button" className="ios-start-btn" onClick={onStart} aria-haspopup="dialog" aria-label="Mulai perkenalan Kurio">
+              <span>Mulai</span><ArrowUpRight size={15} weight="bold" aria-hidden="true" />
             </button>
           </nav>
         </div>

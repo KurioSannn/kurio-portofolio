@@ -9,6 +9,7 @@ import { SceneNav } from "./SceneNav";
 import { AsistenKurioMascot } from "@/components/ui/AsistenKurioMascot";
 import { IntroPreloader } from "@/components/ui/IntroPreloader";
 import { HomeScene } from "./HomeScene";
+import { StartExperience, type HomeEntry } from "@/components/start/StartExperience";
 
 const SKELETON_SURFACE = "ios-skeleton-shimmer overflow-hidden rounded-[24px] border border-[var(--color-border-subtle,#dce7f2)] bg-[var(--glass-bg-regular,#edf5fc)] shadow-sm";
 const SKELETON_BAR = "rounded-full bg-[var(--color-bg-chip,#cfdfed)]";
@@ -107,6 +108,20 @@ function readSceneFromLocation(): SceneId | null {
 }
 
 let introCompletedThisLoad = false;
+let startCompletedThisLoad = false;
+const START_SESSION_KEY = "kurio-start-shown";
+const HOME_FLIGHT_MS = 820;
+const HOME_REVEAL_MS = 240;
+const HOME_READY_TIMEOUT_MS = 1600;
+
+function shouldOpenStart() {
+  if (startCompletedThisLoad) return false;
+  try {
+    return !sessionStorage.getItem(START_SESSION_KEY);
+  } catch {
+    return true;
+  }
+}
 
 export function SceneHost() {
   const currentScene = useExperienceStore((s) => s.currentScene);
@@ -115,6 +130,9 @@ export function SceneHost() {
 
   const sceneViewportRef = useRef<HTMLDivElement>(null);
   const [quickTravelOpen, setQuickTravelOpen] = useState(false);
+  const [startOpen, setStartOpen] = useState(false);
+  const [homeEntry, setHomeEntry] = useState<HomeEntry | null>(null);
+  const [prepareHero, setPrepareHero] = useState(false);
   const [showIntro, setShowIntro] = useState(() => !introCompletedThisLoad);
   const [heroReady, setHeroReady] = useState(false);
   const [sceneLocationReady, setSceneLocationReady] = useState(false);
@@ -122,6 +140,8 @@ export function SceneHost() {
   const handleBlackHoleReady = useCallback(() => {
     setHeroReady(true);
   }, []);
+
+  const prepareHome = useCallback(() => setPrepareHero(true), []);
 
   const handleIntroDone = useCallback(() => {
     introCompletedThisLoad = true;
@@ -170,11 +190,44 @@ export function SceneHost() {
         window.history.pushState({ scene: nextScene }, "", window.location.pathname + "#" + nextScene);
       }
 
+      if (nextScene !== "home") setHeroReady(false);
       setScene(nextScene);
       window.requestAnimationFrame(() => sceneViewportRef.current?.focus({ preventScroll: true }));
     },
     [setScene]
   );
+
+  const enterPortfolio = (minimal: boolean) => {
+    if (homeEntry) return;
+    handleIntroDone();
+    selectScene("home");
+    setHomeEntry({ startedAt: performance.now(), duration: minimal ? 0 : HOME_FLIGHT_MS, revealing: false });
+  };
+
+  useEffect(() => {
+    if (!homeEntry) return;
+    if (!homeEntry.revealing) {
+      const delay = heroReady ? homeEntry.duration : HOME_READY_TIMEOUT_MS;
+      const timer = window.setTimeout(() => {
+        setHomeEntry({ ...homeEntry, revealing: true });
+      }, Math.max(0, homeEntry.startedAt + delay - performance.now()));
+      return () => window.clearTimeout(timer);
+    }
+
+    const timer = window.setTimeout(() => {
+      startCompletedThisLoad = true;
+      try {
+        sessionStorage.setItem(START_SESSION_KEY, "1");
+      } catch {
+        // Keep the in-memory completion when storage is unavailable.
+      }
+      setStartOpen(false);
+      setHomeEntry(null);
+      setPrepareHero(false);
+      requestAnimationFrame(() => sceneViewportRef.current?.focus({ preventScroll: true }));
+    }, homeEntry.duration ? HOME_REVEAL_MS : 0);
+    return () => window.clearTimeout(timer);
+  }, [heroReady, homeEntry]);
 
   useEffect(() => {
     const initialTarget = readSceneFromLocation();
@@ -193,12 +246,19 @@ export function SceneHost() {
       if (target) selectScene(target, false);
     };
 
-    const readyFrame = requestAnimationFrame(() => setSceneLocationReady(true));
+    const readyTimer = window.setTimeout(() => {
+      if ((!initialTarget || initialTarget === "home") && shouldOpenStart()) {
+        introCompletedThisLoad = true;
+        setShowIntro(false);
+        setStartOpen(true);
+      }
+      setSceneLocationReady(true);
+    });
 
     window.addEventListener("popstate", handleLocationChange);
     window.addEventListener("hashchange", handleLocationChange);
     return () => {
-      cancelAnimationFrame(readyFrame);
+      window.clearTimeout(readyTimer);
       window.removeEventListener("popstate", handleLocationChange);
       window.removeEventListener("hashchange", handleLocationChange);
     };
@@ -206,12 +266,13 @@ export function SceneHost() {
 
   return (
     <MotionConfig reducedMotion={reducedMotion ? "always" : "user"}>
-      <div className="scene-host" data-scene={currentScene} data-reduced-motion={reducedMotion}>
+      <div className="scene-host" data-scene={currentScene} data-reduced-motion={reducedMotion} data-home-entry={homeEntry ? "" : undefined}>
         <SceneNav
           currentScene={currentScene}
           onSelectScene={selectScene}
           onIntentScene={prefetchScene}
           onOpenQuickTravel={() => setQuickTravelOpen(true)}
+          onStart={() => setStartOpen(true)}
         />
 
         <div
@@ -229,7 +290,8 @@ export function SceneHost() {
                 status="active"
                 onNavigate={selectScene}
                 onBlackHoleReady={handleBlackHoleReady}
-                load3D={sceneLocationReady}
+                load3D={sceneLocationReady && (!startOpen || heroReady || prepareHero || homeEntry !== null)}
+                graphicsPaused={startOpen}
               />
             )}
             {currentScene === "profile" && <ProfileScene onNavigate={selectScene} />}
@@ -244,11 +306,13 @@ export function SceneHost() {
           <QuickTravel open onOpenChange={setQuickTravelOpen} onNavigate={selectScene} />
         )}
 
+        {startOpen && <StartExperience entry={homeEntry} onEnter={enterPortfolio} onPrepareHome={prepareHome} fallbackFocusRef={sceneViewportRef} />}
+
         <AsistenKurioMascot
           onNavigate={selectScene}
         />
 
-        {showIntro && currentScene === "home" && (
+        {sceneLocationReady && showIntro && currentScene === "home" && (
           <IntroPreloader
             sceneReady={heroReady}
             reducedMotion={reducedMotion}
