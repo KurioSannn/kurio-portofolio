@@ -1,16 +1,17 @@
 import * as THREE from "three";
 import type { ThemeMode } from "@/types/scene";
+import { createKurioKExtrudeGeometry } from "./kurioKShape";
 
 export const HORIZON_RADIUS = 0.916;
-export const DISK_INNER_RADIUS = 0.935;
-export const DAY_DISK_RADIUS = 4.42;
-export const KOSMIK_DISK_RADIUS = 5.55;
-export const SOLAR_DISK_VISIBLE_RADIUS = DISK_INNER_RADIUS + (DAY_DISK_RADIUS - DISK_INNER_RADIUS) * 0.87;
-export const KOSMIK_DISK_VISIBLE_RADIUS = DISK_INNER_RADIUS + (KOSMIK_DISK_RADIUS - DISK_INNER_RADIUS) * 0.95;
-export const HALO_INNER_RADIUS = 0.914;
-export const DAY_HALO_RADIUS = 2.39;
-export const KOSMIK_HALO_RADIUS = 3.36;
-export const MONOGRAM_SCALE = 0.272;
+const DISK_INNER_RADIUS = 0.935;
+const DAY_DISK_RADIUS = 4.42;
+const KOSMIK_DISK_RADIUS = 5.55;
+const SOLAR_DISK_VISIBLE_RADIUS = DISK_INNER_RADIUS + (DAY_DISK_RADIUS - DISK_INNER_RADIUS) * 0.87;
+const KOSMIK_DISK_VISIBLE_RADIUS = DISK_INNER_RADIUS + (KOSMIK_DISK_RADIUS - DISK_INNER_RADIUS) * 0.95;
+const HALO_INNER_RADIUS = 0.914;
+const DAY_HALO_RADIUS = 2.39;
+const KOSMIK_HALO_RADIUS = 3.36;
+const MONOGRAM_SCALE = 0.272;
 
 export function withThemeReveal(fragmentShader: string) {
   return `uniform float uThemeReveal;\n${fragmentShader.replace("void main()", "void renderThemeEffect()")}\nvoid main() { renderThemeEffect(); gl_FragColor.a *= uThemeReveal; }`;
@@ -39,7 +40,7 @@ export const AZURE_PALETTE = /* glsl */ `
   const vec3 AZURE_ABYSS = vec3(15.0, 23.0, 42.0) / 255.0;
 `;
 
-export const JOVIAN_CLOUDS_GLSL = /* glsl */ `
+const JOVIAN_CLOUDS_GLSL = /* glsl */ `
   const vec3 JOVIAN_CREAM = vec3(254.0, 243.0, 199.0) / 255.0;
   const vec3 JOVIAN_AMBER = vec3(217.0, 119.0, 6.0) / 255.0;
   const vec3 JOVIAN_SIENNA = vec3(154.0, 52.0, 18.0) / 255.0;
@@ -59,7 +60,7 @@ export const JOVIAN_CLOUDS_GLSL = /* glsl */ `
   }
 `;
 
-export const GAUSSIAN_GLSL = /* glsl */ `
+const GAUSSIAN_GLSL = /* glsl */ `
   float gaussian(float distanceFromPeak) {
     return exp(-distanceFromPeak * distanceFromPeak);
   }
@@ -84,7 +85,7 @@ export const BLEND_THEME_GLSL = /* glsl */ `
   }
 `;
 
-export const DISK_VERTEX_SHADER = /* glsl */ `
+const DISK_VERTEX_SHADER = /* glsl */ `
   varying vec3 vPos;
   void main() {
     vPos = position;
@@ -92,7 +93,7 @@ export const DISK_VERTEX_SHADER = /* glsl */ `
   }
 `;
 
-export const DISK_FRAGMENT_SHADER = /* glsl */ `
+const DISK_FRAGMENT_SHADER = /* glsl */ `
   ${SOLAR_PALETTE}
   ${AZURE_PALETTE}
   ${JOVIAN_CLOUDS_GLSL}
@@ -203,7 +204,7 @@ export const DISK_FRAGMENT_SHADER = /* glsl */ `
   }
 `;
 
-export const HALO_VERTEX_SHADER = /* glsl */ `
+const HALO_VERTEX_SHADER = /* glsl */ `
   varying vec3 vPos;
   void main() {
     vPos = position;
@@ -211,7 +212,7 @@ export const HALO_VERTEX_SHADER = /* glsl */ `
   }
 `;
 
-export const HALO_FRAGMENT_SHADER = /* glsl */ `
+const HALO_FRAGMENT_SHADER = /* glsl */ `
   ${SOLAR_PALETTE}
   ${AZURE_PALETTE}
   ${JOVIAN_CLOUDS_GLSL}
@@ -342,7 +343,7 @@ export const HALO_FRAGMENT_SHADER = /* glsl */ `
   }
 `;
 
-export const DUST_VERTEX_SHADER = /* glsl */ `
+const DUST_VERTEX_SHADER = /* glsl */ `
   attribute float aSize;
   attribute float aSeed;
   attribute float aCore;
@@ -361,7 +362,7 @@ export const DUST_VERTEX_SHADER = /* glsl */ `
   }
 `;
 
-export const DUST_FRAGMENT_SHADER = /* glsl */ `
+const DUST_FRAGMENT_SHADER = /* glsl */ `
   ${SOLAR_PALETTE}
   ${AZURE_PALETTE}
   ${BLEND_THEME_GLSL}
@@ -408,7 +409,7 @@ export const DUST_FRAGMENT_SHADER = /* glsl */ `
   }
 `;
 
-export const FRACTURE_SHADER = /* glsl */ `
+const FRACTURE_SHADER = /* glsl */ `
   uniform float uFracture;
   uniform float uCrackGrowth;
   varying vec2 vCrackCoord;
@@ -435,7 +436,7 @@ export const FRACTURE_SHADER = /* glsl */ `
   }
 `;
 
-export const HORIZON_VERTEX_SHADER = /* glsl */ `
+const HORIZON_VERTEX_SHADER = /* glsl */ `
   varying vec2 vCrackCoord;
   varying vec3 vNormal;
   varying vec3 vViewDir;
@@ -449,7 +450,7 @@ export const HORIZON_VERTEX_SHADER = /* glsl */ `
   }
 `;
 
-export const HORIZON_FRAGMENT_SHADER = /* glsl */ `
+const HORIZON_FRAGMENT_SHADER = /* glsl */ `
   ${FRACTURE_SHADER}
   ${SOLAR_PALETTE}
   ${AZURE_PALETTE}
@@ -481,7 +482,7 @@ export const HORIZON_FRAGMENT_SHADER = /* glsl */ `
   }
 `;
 
-export const K_AURA_VERTEX_SHADER = /* glsl */ `
+const K_AURA_VERTEX_SHADER = /* glsl */ `
   varying vec2 vUv;
   void main() {
     vUv = uv;
@@ -489,7 +490,7 @@ export const K_AURA_VERTEX_SHADER = /* glsl */ `
   }
 `;
 
-export const K_AURA_FRAGMENT_SHADER = /* glsl */ `
+const K_AURA_FRAGMENT_SHADER = /* glsl */ `
   ${SOLAR_PALETTE}
   ${AZURE_PALETTE}
   uniform vec3 uThemeWeights;
@@ -508,7 +509,7 @@ export const K_AURA_FRAGMENT_SHADER = /* glsl */ `
   }
 `;
 
-export const K_VERTEX_SHADER = /* glsl */ `
+const K_VERTEX_SHADER = /* glsl */ `
   varying vec2 vCrackCoord;
   varying vec3 vNormal;
   varying vec3 vViewDir;
@@ -525,7 +526,7 @@ export const K_VERTEX_SHADER = /* glsl */ `
   }
 `;
 
-export const K_FRAGMENT_SHADER = /* glsl */ `
+const K_FRAGMENT_SHADER = /* glsl */ `
   ${FRACTURE_SHADER}
   ${SOLAR_PALETTE}
   ${AZURE_PALETTE}
@@ -590,7 +591,7 @@ export const K_FRAGMENT_SHADER = /* glsl */ `
   }
 `;
 
-export function createContourLoop(radius: number, segments: number, colorHex: number, opacity: number): THREE.LineLoop {
+function createContourLoop(radius: number, segments: number, colorHex: number, opacity: number): THREE.LineLoop {
   const pts: number[] = [];
   for (let i = 0; i < segments; i++) {
     const a = (i / segments) * Math.PI * 2;
@@ -612,7 +613,7 @@ export function createContourLoop(radius: number, segments: number, colorHex: nu
  * Builds unbroken spherical geodesic triangle lines hugging the outer sphere shell
  * so triangle edges follow great-circle arcs and never sink inside the #000000 horizon sphere.
  */
-export function createGeodesicWireframe(
+function createGeodesicWireframe(
   radius: number,
   detail: number,
   subSegments: number,
@@ -677,3 +678,283 @@ export function resolveThemeWeights(theme: ThemeMode, target: THREE.Vector3): TH
   return target.set(1, 0, 0);
 }
 
+export function createKurioBlackHoleModel(initialWeights: THREE.Vector3, pixelRatio: number) {
+  const stageGroup = new THREE.Group();
+
+  // 1. Multi-layer Gargantua gravitational lensing halo, bell arch & photon rings
+  const dayHaloGeom = new THREE.RingGeometry(HALO_INNER_RADIUS - 0.004, DAY_HALO_RADIUS + 0.01, 64);
+  const kosmikHaloGeom = new THREE.RingGeometry(HALO_INNER_RADIUS - 0.004, KOSMIK_HALO_RADIUS + 0.01, 64);
+  const haloMat = new THREE.ShaderMaterial({
+    vertexShader: HALO_VERTEX_SHADER,
+    fragmentShader: HALO_FRAGMENT_SHADER,
+    uniforms: {
+      uTime: { value: 0 },
+      uThemeWeights: { value: initialWeights.clone() },
+      uBurst: { value: 0 },
+    },
+    transparent: true,
+    depthWrite: false,
+    side: THREE.DoubleSide,
+  });
+  const haloMesh = new THREE.Mesh(dayHaloGeom, haloMat);
+  haloMesh.position.set(0, 0, -0.05);
+  stageGroup.add(haloMesh);
+
+  // Fine particles trace the upper and lower lensing arcs.
+  const lensDustCount = 280;
+  const lensDustPos = new Float32Array(lensDustCount * 3);
+  const lensDustSizes = new Float32Array(lensDustCount);
+  const lensDustSeeds = new Float32Array(lensDustCount);
+  const lensDustCore = new Float32Array(lensDustCount);
+  for (let i = 0; i < lensDustCount; i++) {
+    const ang = deterministicUnit(i, 31) * Math.PI * 2;
+    const lensR = 0.99 + Math.pow(deterministicUnit(i, 32), 1.35) * 0.48;
+    const cos = Math.cos(ang);
+    const sin = Math.sin(ang);
+    const eqFlare = 1.0 + 0.72 * Math.pow(Math.abs(cos), 2.2);
+    lensDustPos[i * 3] = cos * lensR * eqFlare;
+    lensDustPos[i * 3 + 1] = sin * lensR;
+    lensDustPos[i * 3 + 2] = -0.02 + (deterministicUnit(i, 33) - 0.5) * 0.05;
+    lensDustSizes[i] = 1.8 + deterministicUnit(i, 34) * 3.4;
+    lensDustSeeds[i] = deterministicUnit(i, 35);
+    lensDustCore[i] = 1.0 - (lensR - 0.99) / 0.48;
+  }
+  const lensDustGeom = new THREE.BufferGeometry();
+  lensDustGeom.setAttribute("position", new THREE.BufferAttribute(lensDustPos, 3));
+  lensDustGeom.setAttribute("aSize", new THREE.BufferAttribute(lensDustSizes, 1));
+  lensDustGeom.setAttribute("aSeed", new THREE.BufferAttribute(lensDustSeeds, 1));
+  lensDustGeom.setAttribute("aCore", new THREE.BufferAttribute(lensDustCore, 1));
+
+  const particleMat = new THREE.ShaderMaterial({
+    vertexShader: DUST_VERTEX_SHADER,
+    fragmentShader: DUST_FRAGMENT_SHADER,
+    uniforms: {
+      uTime: { value: 0 },
+      uThemeWeights: { value: initialWeights.clone() },
+      uBurst: { value: 0 },
+      uPixelRatio: { value: pixelRatio },
+    },
+    transparent: true,
+    depthWrite: false,
+  });
+  const lensingParticles = new THREE.Points(lensDustGeom, particleMat);
+  stageGroup.add(lensingParticles);
+
+  // 2. Wide tilted equatorial accretion disk and orbiting particles
+  const diskGroup = new THREE.Group();
+  diskGroup.rotation.order = "ZYX";
+  diskGroup.rotation.set(-1.26, 0.04, -0.11);
+  stageGroup.add(diskGroup);
+
+  const solarDiskGeom = new THREE.RingGeometry(DISK_INNER_RADIUS - 0.004, SOLAR_DISK_VISIBLE_RADIUS + 0.01, 64);
+  const blueDiskGeom = new THREE.RingGeometry(DISK_INNER_RADIUS - 0.004, DAY_DISK_RADIUS + 0.01, 64);
+  const kosmikDiskGeom = new THREE.RingGeometry(DISK_INNER_RADIUS - 0.004, KOSMIK_DISK_VISIBLE_RADIUS + 0.01, 64);
+  const diskMat = new THREE.ShaderMaterial({
+    vertexShader: DISK_VERTEX_SHADER,
+    fragmentShader: DISK_FRAGMENT_SHADER,
+    uniforms: {
+      uTime: { value: 0 },
+      uThemeWeights: { value: initialWeights.clone() },
+      uBurst: { value: 0 },
+      uBurstPhase: { value: 0 },
+    },
+    transparent: true,
+    depthWrite: false,
+    side: THREE.DoubleSide,
+  });
+  const diskMesh = new THREE.Mesh(solarDiskGeom, diskMat);
+  diskGroup.add(diskMesh);
+
+  const count = 1050;
+  const positions = new Float32Array(count * 3);
+  const dustSizes = new Float32Array(count);
+  const dustSeeds = new Float32Array(count);
+  const dustCore = new Float32Array(count);
+  for (let i = 0; i < count; i++) {
+    const radialFrac = Math.pow(deterministicUnit(i, 1), 0.92);
+    const radius = 1.01 + radialFrac * 3.45;
+    const theta = deterministicUnit(i, 2) * Math.PI * 2;
+    const verticalSpread = (deterministicUnit(i, 3) - 0.5) * 0.11;
+    const cos = Math.cos(theta);
+    const sin = Math.sin(theta);
+    positions[i * 3] = cos * radius;
+    positions[i * 3 + 1] = sin * radius;
+    positions[i * 3 + 2] = verticalSpread;
+    dustSizes[i] = 1.6 + Math.pow(deterministicUnit(i, 4), 1.4) * 3.8;
+    dustSeeds[i] = deterministicUnit(i, 5);
+    dustCore[i] = 1.0 - radialFrac;
+  }
+  const particleGeom = new THREE.BufferGeometry();
+  particleGeom.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+  particleGeom.setAttribute("aSize", new THREE.BufferAttribute(dustSizes, 1));
+  particleGeom.setAttribute("aSeed", new THREE.BufferAttribute(dustSeeds, 1));
+  particleGeom.setAttribute("aCore", new THREE.BufferAttribute(dustCore, 1));
+  const particles = new THREE.Points(particleGeom, particleMat);
+  diskGroup.add(particles);
+
+  // Two crisp inner contour rings hugging the photon collar / accretion throat (zero extra outer orbit rings)
+  const innerThroatContour = createContourLoop(1.075, 160, 0xffffff, 0.38);
+  diskGroup.add(innerThroatContour);
+
+  const photonCollarContour = createContourLoop(0.946, 160, 0xffffff, 0.48);
+  photonCollarContour.position.set(0, 0, 0.024);
+  photonCollarContour.rotation.set(0.03, -0.03, 0);
+  stageGroup.add(photonCollarContour);
+
+  // 3. Event horizon core behind the white spherical geodesic wireframe
+  const sphereGeom = new THREE.SphereGeometry(HORIZON_RADIUS, 64, 64);
+  const sphereMat = new THREE.ShaderMaterial({
+    vertexShader: HORIZON_VERTEX_SHADER,
+    fragmentShader: HORIZON_FRAGMENT_SHADER,
+    uniforms: {
+      uThemeWeights: { value: initialWeights.clone() },
+      uBurst: { value: 0 },
+      uFracture: { value: 0 },
+      uCrackGrowth: { value: 0 },
+    },
+    toneMapped: false,
+  });
+  const sphereMesh = new THREE.Mesh(sphereGeom, sphereMat);
+  stageGroup.add(sphereMesh);
+
+  const wireMesh = createGeodesicWireframe(
+    0.922,
+    2,
+    8,
+    0xffffff,
+    initialWeights.z > .5 ? 0.28 : 0.46
+  );
+  stageGroup.add(wireMesh);
+
+  // 5. Luminous glass-metallic 3D Kurio "K" monogram floating inside the hollow event horizon
+  const kGroup = new THREE.Group();
+  // Place the mark on the center viewing ray so dragging the sphere cannot push it over the rim.
+
+  const kAuraGeom = new THREE.PlaneGeometry(0.97, 0.97, 1, 1);
+  const kAuraMat = new THREE.ShaderMaterial({
+    vertexShader: K_AURA_VERTEX_SHADER,
+    fragmentShader: K_AURA_FRAGMENT_SHADER,
+    uniforms: {
+      uThemeWeights: { value: initialWeights.clone() },
+      uBurst: { value: 0 },
+    },
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+  });
+  const kAuraMesh = new THREE.Mesh(kAuraGeom, kAuraMat);
+  kAuraMesh.position.set(0, 0, -0.09);
+  kGroup.add(kAuraMesh);
+
+  const kGeom = createKurioKExtrudeGeometry();
+  kGeom.scale(MONOGRAM_SCALE, MONOGRAM_SCALE, MONOGRAM_SCALE);
+  kGeom.computeBoundingBox();
+  const markHeight = kGeom.boundingBox?.getSize(new THREE.Vector3()).y ?? 2.564 * MONOGRAM_SCALE;
+  const kMat = new THREE.ShaderMaterial({
+    vertexShader: K_VERTEX_SHADER,
+    fragmentShader: K_FRAGMENT_SHADER,
+    uniforms: {
+      uThemeWeights: { value: initialWeights.clone() },
+      uBurst: { value: 0 },
+      uFracture: { value: 0 },
+      uCrackGrowth: { value: 0 },
+    },
+  });
+  const kMesh = new THREE.Mesh(kGeom, kMat);
+  kGroup.add(kMesh);
+
+  const wireMat = wireMesh.material as THREE.LineBasicMaterial;
+  const innerThroatMat = innerThroatContour.material as THREE.LineBasicMaterial;
+  const photonCollarMat = photonCollarContour.material as THREE.LineBasicMaterial;
+  const effects = [diskMat, haloMat, particleMat, kAuraMat];
+  const solids = [sphereMat, kMat];
+  for (const material of [...effects, ...solids]) {
+    material.uniforms.uThemeReveal = { value: 1 };
+    material.fragmentShader = withThemeReveal(material.fragmentShader);
+  }
+  const throatSolar = new THREE.Color(0xfff3ce);
+  const throatBlue = new THREE.Color(0x7dd3fc);
+  const throatKosmik = new THREE.Color(0xffffff);
+  const collarSolar = new THREE.Color(0xfffbeb);
+  const collarBlue = new THREE.Color(0xeff6ff);
+  const collarKosmik = new THREE.Color(0xffffff);
+
+  function applyAppearance(weights: THREE.Vector3, effectStrength: number, burst: number, opacity = 1, effectWeights = weights) {
+    const effectOpacity = effectStrength * opacity * .78;
+    for (const material of effects) {
+      material.uniforms.uThemeWeights.value.copy(effectWeights);
+      material.uniforms.uThemeReveal.value = effectOpacity;
+    }
+    for (const material of solids) {
+      material.uniforms.uThemeWeights.value.copy(weights);
+      material.uniforms.uThemeReveal.value = opacity;
+      material.transparent = opacity < .999;
+    }
+
+    // Match the drawn geometry to the shader bounds, including fading Kosmik frames.
+    const showKosmik = weights.z > 0.002;
+    const dayDiskGeom = weights.y > 0.002 ? blueDiskGeom : solarDiskGeom;
+    diskMesh.geometry = showKosmik ? kosmikDiskGeom : dayDiskGeom;
+    haloMesh.geometry = showKosmik ? kosmikHaloGeom : dayHaloGeom;
+
+    // White geodesic triangles & contour rings
+    wireMat.color.setHex(0xffffff);
+    wireMat.opacity = effectOpacity * (
+      weights.x * 0.46 +
+      weights.y * 0.28 +
+      weights.z * 0.28 +
+      burst * 0.24);
+
+    innerThroatMat.color.setRGB(
+      throatSolar.r * weights.x + throatBlue.r * weights.y + throatKosmik.r * weights.z,
+      throatSolar.g * weights.x + throatBlue.g * weights.y + throatKosmik.g * weights.z,
+      throatSolar.b * weights.x + throatBlue.b * weights.y + throatKosmik.b * weights.z
+    );
+    innerThroatMat.opacity = effectOpacity * (
+      weights.x * 0.46 +
+      weights.y * 0.48 +
+      weights.z * 0.28 +
+      burst * 0.28);
+
+    photonCollarMat.color.setRGB(
+      collarSolar.r * weights.x + collarBlue.r * weights.y + collarKosmik.r * weights.z,
+      collarSolar.g * weights.x + collarBlue.g * weights.y + collarKosmik.g * weights.z,
+      collarSolar.b * weights.x + collarBlue.b * weights.y + collarKosmik.b * weights.z
+    );
+    photonCollarMat.opacity = effectOpacity * (
+      weights.x * 0.56 +
+      weights.y * 0.62 +
+      weights.z * 0.38 +
+      burst * 0.30);
+  }
+
+  function dispose() {
+    dayHaloGeom.dispose();
+    kosmikHaloGeom.dispose();
+    haloMat.dispose();
+    lensDustGeom.dispose();
+    solarDiskGeom.dispose();
+    blueDiskGeom.dispose();
+    kosmikDiskGeom.dispose();
+    diskMat.dispose();
+    particleGeom.dispose();
+    particleMat.dispose();
+    innerThroatContour.geometry.dispose();
+    innerThroatMat.dispose();
+    photonCollarContour.geometry.dispose();
+    photonCollarMat.dispose();
+    sphereGeom.dispose();
+    sphereMat.dispose();
+    wireMesh.geometry.dispose();
+    wireMat.dispose();
+    kAuraGeom.dispose();
+    kAuraMat.dispose();
+    kGeom.dispose();
+    kMat.dispose();
+  }
+
+  return {
+    stageGroup, kGroup, markHeight, wireMesh, photonCollarContour, particles, lensingParticles,
+    diskMat, haloMat, particleMat, sphereMat, kMat, kAuraMat, applyAppearance, dispose,
+  };
+}
