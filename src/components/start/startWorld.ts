@@ -25,3 +25,52 @@ export const POINT_VERTEX = `
  float defocus=uStars*smoothstep(.80,.95,aSeed)*(1.-smoothstep(.95,.97,aSeed))*(1.+2.*uTravel);
  gl_PointSize=clamp(aSize*uPointScale*uPixelRatio/max(1.,-mv.z)*(1.+flare*fleckScale+defocus),1.,uStars>.5?26.:180.); }
 `;
+export const POINT_FRAGMENT = `
+ uniform vec3 uColor; uniform float uOpacity; uniform float uTime; uniform float uStars; uniform float uTravel; uniform float uWeather;
+ varying float vDepth; varying float vSeed; varying vec2 vRadial;
+ float crystal(vec2 p){
+   float angle=atan(p.y,p.x);
+   float axis=cos(angle*6.);
+   float branch=smoothstep(.69,.96,axis);
+   float rim=length(p)*(1.+.13*cos(angle*6.));
+   float spine=branch*(1.-smoothstep(.51,.70,rim));
+   float facets=smoothstep(.07,.13,rim)*(1.-smoothstep(.25,.36,rim));
+   return max(spine*.9,facets*.64);
+ }
+ void main(){
+ vec2 p=(gl_PointCoord-.5)*2.;
+ float radiusSquared=dot(p,p);
+ float shape=exp(-radiusSquared*4.)*(1.-smoothstep(.64,1.,radiusSquared));
+ vec3 tone=uColor;
+ if(uStars>.5){
+   shape*=.84+.16*sin(uTime*1.2+vSeed*174.);
+   if(vSeed>.951+.014*(1.-abs(uWeather))){
+     vec2 axis=normalize(vRadial+vec2(.0001));
+     float along=dot(p,axis),across=dot(p,vec2(-axis.y,axis.x));
+     float flare=exp(-across*across*95.-along*along*3.)*(1.-smoothstep(.7,1.,abs(along)));
+     vec2 center=vec2(along*(2.-uTravel*.65),across*2.);
+     float core=exp(-dot(center,center)*7.);
+     shape=max(core,flare*(.38+.48*uTravel));
+     tone=mix(uColor,vec3(1.),.4);
+     if(uWeather>.5){
+       float spin=vSeed*91.+uTime*.25;
+       vec2 rotated=mat2(cos(spin),sin(spin),-sin(spin),cos(spin))*p;
+       float focus=smoothstep(.15,.65,uTravel);
+       shape=mix(crystal(rotated)+.21*exp(-radiusSquared*3.),shape,focus*.75);
+       tone=mix(vec3(.12,.39,.62),vec3(.87,.98,1.),clamp(core*.65+.23,0.,1.));
+     }else if(uWeather<-.5){
+       float tail=max(0.,p.y);
+       float ember=exp(-p.x*p.x*27.-tail*tail*5.-max(0.,-p.y)*17.);
+       shape=max(.75*shape,ember*(.74+.26*sin(uTime*2.6+vSeed*93.)));
+       tone=mix(vec3(.77,.20,.016),vec3(1.,.81,.42),clamp(core*.82,0.,1.));
+     }
+   }else if(vSeed>.80){
+     shape=exp(-radiusSquared*(2.9-uTravel*1.7))*(1.-smoothstep(.4,1.,radiusSquared))*.67;
+   }
+ }
+ float alpha=shape*uOpacity*(.35+.65*vSeed)*exp(-max(0.,vDepth-40.)*.006);
+ gl_FragColor=vec4(tone,alpha);
+ #include <tonemapping_fragment>
+ #include <colorspace_fragment>
+ }
+`;
