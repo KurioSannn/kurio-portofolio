@@ -27,4 +27,130 @@
 .dialog::backdrop { background: transparent; }
 .dialog[data-revealing="true"] { opacity: 0; }
 .dialog[data-quiet-entry="true"] { transition: none; }
-.dialog[data-entering="true"] :is(.header, 
+.dialog[data-entering="true"] :is(.header, .scrollport) {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms ease;
+}
+.dialog[data-quiet-entry="true"] :is(.header, .scrollport) { transition: none; }
+
+:global(html[data-theme="light"]) .dialog {
+  --story-ink: #342317;
+  --story-muted: #624a31;
+  --story-accent: #935112;
+  --story-base: #fff7e6;
+  --story-air: #ffbd62;
+  --story-horizon: #713308;
+  --story-line: rgba(158, 113, 53, .22);
+}
+
+:global(html[data-theme="kosmik"]) .dialog {
+  --story-ink: #f0f7ff;
+  --story-muted: #c8d7e6;
+  --story-accent: #a1dcff;
+  --story-base: #040b15;
+  --story-air: #1a385c;
+  --story-horizon: #040910;
+  --story-line: rgba(163, 205, 244, .23);
+}
+
+.shell, .journey {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.shell { isolation: isolate; }
+.journey { overflow: hidden; }
+
+.header {
+  position: absolute;
+  z-index: 5;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: calc(12px + env(safe-area-inset-top)) clamp(18px, 4vw, 64px) 0;
+  pointer-events: none;
+}
+
+.wordmark {
+  display: block;
+  width: 96px;
+  height: 28px;
+  background: var(--story-ink);
+  mask: url('/images/kurio/logokk.webp') center / contain no-repeat;
+  filter: drop-shadow(0 0 8px var(--story-base));
+}
+
+.dialog button:focus-visible { outline: 2px solid var(--story-accent); outline-offset: 3px; }
+.homeAtmosphere, .field { position: absolute; inset: 0; pointer-events: none; }
+.homeAtmosphere :global(.ios-ambient-canvas) { position: absolute; }
+.field > canvas { display: block; width: 100%; height: 100%; }
+
+.fallbackMark {
+  position: absolute;
+  left: 50%;
+  top: 35%;
+  transform: translate(-50%, -50%);
+  width: min(19vw, 204px);
+  max-height: 28%;
+  color: color-mix(in srgb, var(--story-accent) 34%, #c7dce9);
+}
+.field[data-scene-ready="true"]:not([data-scene-fallback="true"]) .fallbackMark { opacity: 0; }
+
+.journey[data-chapter="6"] { --moon-x: 72%; --moon-y: 56%; }
+.journey[data-chapter="7"] { --moon-x: 50%; --moon-y: 34%; }
+.journey:is([data-chapter="6"], [data-chapter="7"]) {
+  --moon-size: min(33svh, 44vw);
+}
+.journey:is([data-chapter="6"], [data-chapter="7"]) .field[data-scene-fallback="true"]::before {
+  content: "";
+  position: absolute;
+  top: var(--moon-y);
+  left: var(--moon-x);
+  width: var(--moon-size);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, var(--story-air), var(--story-accent));
+  box-shadow: 0 0 38px color-mix(in srgb, var(--story-air), transparent 45%);
+}
+.journey:is([data-chapter="6"], [data-chapter="7"]) .field[data-scene-fallback="true"] .fallbackMark {
+  top: var(--moon-y);
+  left: var(--moon-x);
+  width: calc(var(--moon-size) * .41);
+  color: #edf5ff;
+}
+.journey[data-chapter="7"] .field[data-scene-fallback="true"]::before {
+  background: var(--story-horizon);
+  box-shadow: 0 0 15px #edf5ff, 0 0 54px var(--story-air);
+}
+
+.scrollport {
+  position: absolute;
+  z-index: 1;
+  inset: var(--story-top) 0 var(--story-bottom);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.storySection {
+  position: absolute;
+  inset: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--story-line) transparent;
+  padding-inline: clamp(24px, 7vw, 108px);
+}
+.storySection[hidden] { display: none; }
+
+.sectionContent {
+  position: relative;
+  width: 100%;
+  max-width: 1080px;
+  margin-inline: auto;
+  padding-block: clamp(110px, 28svh, 320px) 60px;
+}
+
