@@ -339,3 +339,69 @@ export const HALO_FRAGMENT_SHADER = /* glsl */ `
   }
 `;
 
+export const DUST_VERTEX_SHADER = /* glsl */ `
+  attribute float aSize;
+  attribute float aSeed;
+  attribute float aCore;
+  uniform float uPixelRatio;
+  uniform vec3 uThemeWeights;
+  varying float vSeed;
+  varying float vCore;
+
+  void main() {
+    vSeed = aSeed;
+    vCore = aCore;
+    vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
+    float chipScale = 1.0 + step(0.84, aSeed) * uThemeWeights.y * 0.24;
+    gl_PointSize = clamp(aSize * chipScale * uPixelRatio * (5.6 / max(1.0, -mvPos.z)), 1.6, 8.2);
+    gl_Position = projectionMatrix * mvPos;
+  }
+`;
+
+export const DUST_FRAGMENT_SHADER = /* glsl */ `
+  ${SOLAR_PALETTE}
+  ${AZURE_PALETTE}
+  ${BLEND_THEME_GLSL}
+  uniform float uTime;
+  uniform vec3 uThemeWeights;
+  uniform float uBurst;
+  varying float vSeed;
+  varying float vCore;
+
+  void main() {
+    vec2 uv = gl_PointCoord - vec2(0.5);
+    float d = length(uv) * 2.0;
+    if (d > 1.0) discard;
+
+    // Crisp pinpoint micro-grain particle (zero soft blur puff)
+    float core = exp(-d * d * 8.2);
+    float isBright = smoothstep(0.48, 0.56, vSeed + vCore * 0.28);
+    float twinkle = 0.79 + 0.21 * sin(uTime * (1.3 + vSeed * 3.8) + vSeed * 64.0);
+
+    vec3 lightDarkMote = mix(SOLAR_BRONZE, SOLAR_GOLD, clamp(vSeed * 2.0, 0.0, 1.0));
+    vec3 lightBrightSpark = mix(SOLAR_GOLD, SOLAR_WHITE, smoothstep(0.45, 0.96, vCore * 0.6 + vSeed * 0.5));
+    vec3 lightCol = mix(lightDarkMote, lightBrightSpark, isBright);
+    float edgeFade = mix(0.40, 1.0, smoothstep(0.0, 0.48, vCore));
+    float lightAlpha = core * mix(0.62, 0.88, isBright) * twinkle * edgeFade * (1.0 + uBurst * 0.5);
+
+    const vec3 ICE_CRYSTAL = vec3(224.0, 242.0, 254.0) / 255.0;
+    float iceShape = core;
+    if (uThemeWeights.y > 0.002 && vSeed > 0.84) {
+      float spin = uTime * 0.68 + vSeed * 17.0;
+      vec2 axis = vec2(cos(spin), sin(spin));
+      vec2 chip = abs(vec2(dot(uv, axis), dot(uv, vec2(-axis.y, axis.x)))) * 2.0;
+      float facet = max(chip.x + chip.y * 0.56, chip.y * 1.35);
+      iceShape = max(core * 0.66, (1.0 - smoothstep(0.30, 0.64, facet)) * 0.91);
+    }
+    vec3 blueCol = mix(ICE_CRYSTAL, vec3(1.0), 0.24 + 0.76 * isBright);
+    float blueAlpha = iceShape * mix(0.84, 1.0, isBright) * twinkle * edgeFade * (1.0 + uBurst * 0.5);
+
+    vec3 kosmikCol = mix(vec3(0.70, 0.90, 1.0), vec3(1.0, 1.0, 1.0), vSeed);
+    float kosmikAlpha = core * 0.80 * (1.0 + uBurst * 0.45);
+
+    vec4 blended = blendThreeThemes(lightCol, lightAlpha, blueCol, blueAlpha, kosmikCol, kosmikAlpha, uThemeWeights);
+    if (blended.a < 0.004) discard;
+    gl_FragColor = vec4(blended.rgb, clamp(blended.a, 0.0, 0.98));
+  }
+`;
+
