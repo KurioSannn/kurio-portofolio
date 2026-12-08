@@ -1,8 +1,29 @@
 /* Apple Liquid Glass studio surfaces. */
+.ios-start-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  min-height: 38px; padding: 0 14px; flex-shrink: 0;
+  border: 1px solid var(--color-cta-bg); border-radius: 999px;
+  background: var(--color-cta-bg); color: var(--color-cta-text);
+  font: inherit; font-size: 12px; font-weight: 600; cursor: pointer;
+  box-shadow: var(--glass-specular), var(--shadow-blue-cta);
+}
+.ios-start-btn:hover { background: var(--color-cta-hover-bg); }
+.ios-start-btn:focus-visible { outline: 2px solid var(--color-accent-interactive); outline-offset: 4px; }
+@media (max-width: 767px) { .ios-start-btn { min-height: 34px; padding: 0 11px; font-size: 11px; gap: 5px; } }
+@media (min-width: 768px) and (max-width: 1023px) {
+  .ios-nav { gap: 6px; }
+  .ios-topbar .ios-nav-pills button { padding-inline: 6px; font-size: 12px; }
+  .ios-brand > span { height: 22px; }
+  .ios-spotlight-label, .ios-spotlight-btn kbd { display: none; }
+}
+@media (max-width: 400px) {
+  .ios-nav { gap: 5px; }
+  .ios-topbar-wrap .ios-topbar { gap: 6px; padding-left: 10px; }
+  .ios-brand > span { height: 18px; }
+}
+@media (max-width: 360px) { .ios-start-btn { width: 34px; padding: 0; } .ios-start-btn > span { display: none; } }
 html[data-theme-transition="clearing"] .experience-shell,
 html[data-theme-transition="revealing"] .experience-shell { transition: background-color 320ms ease; }
-html[data-theme-transition="clearing"] .ios-hero-atmosphere *,
-html[data-theme-transition="revealing"] .ios-hero-atmosphere * { animation-play-state: paused; }
 .glass-filter-definitions { position: fixed; pointer-events: none; }
 .liquid-glass { position: relative; isolation: isolate; }
 .liquid-glass-layer {
