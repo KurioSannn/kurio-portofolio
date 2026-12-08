@@ -1,0 +1,26 @@
+.dialog {
+  --story-ink: #0b182b;
+  --story-muted: #354f69;
+  --story-accent: #165dab;
+  --story-line: rgba(63, 118, 167, .24);
+  --story-base: #eaf5ff;
+  --story-air: #8dc6ef;
+  --story-horizon: #214671;
+  --story-top: calc(70px + env(safe-area-inset-top));
+  --story-bottom: env(safe-area-inset-bottom, 0px);
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  color: var(--story-ink);
+  background: var(--story-base);
+  transition: opacity 220ms ease;
+}
+
