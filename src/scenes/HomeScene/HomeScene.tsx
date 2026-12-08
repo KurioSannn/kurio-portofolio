@@ -4,7 +4,7 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { ArrowRight, ArrowUpRight, Sparkle, X } from "@phosphor-icons/react";
-import { SceneProps } from "@/types/scene";
+import { DEFAULT_THEME, type SceneProps } from "@/types/scene";
 import type { OrbitTechSelection } from "@/components/three/KurioBlackHole3D";
 import { KURIO_K_SVG_PATH } from "@/lib/kurioMark";
 import { getProjectBySlug } from "@/data/projects";
@@ -226,13 +226,14 @@ function HeroPromptBar({
 export interface HomeSceneProps extends SceneProps {
   onBlackHoleReady?: () => void;
   load3D?: boolean;
+  graphicsPaused?: boolean;
 }
 
-export function HomeScene({ onNavigate, onBlackHoleReady, load3D = true }: HomeSceneProps) {
+export function HomeScene({ onNavigate, onBlackHoleReady, load3D = true, graphicsPaused = false }: HomeSceneProps) {
   const heroAnchorRef = useRef<HTMLDivElement>(null);
 
   const reducedMotion = useExperienceStore((s) => s.reducedMotion);
-  const theme = useHydratedStore((s) => s.theme, "light");
+  const theme = useHydratedStore((s) => s.theme, DEFAULT_THEME);
 
   const [heroAnswer, setHeroAnswer] = useState<HeroAnswerState | null>(null);
 
@@ -273,13 +274,13 @@ export function HomeScene({ onNavigate, onBlackHoleReady, load3D = true }: HomeS
     <section
       className={styles.heroStage}
       aria-label="Beranda Kurio Studio"
+      data-graphics-paused={graphicsPaused}
     >
-      <div className={styles.heroClouds} aria-hidden="true" />
-
       {/* Full-Viewport 100vw x 100dvh 3D Black Hole + K Monogram + 16 Stack Dual Orbit */}
       {load3D ? <KurioBlackHole3D
         theme={theme}
         reducedMotion={reducedMotion}
+        paused={graphicsPaused}
         className={styles.heroBlackHoleCanvas}
         onReady={onBlackHoleReady}
         onTechSelect={handleOrbitTechSelect}
