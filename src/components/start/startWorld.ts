@@ -148,3 +148,21 @@ export const PLANET_FRAGMENT = `
    #include <colorspace_fragment>
  }`;
 
+export const ORBIT_FRAGMENT = `
+ uniform vec3 uColor; uniform float uOpacity; uniform float uTime; uniform float uTravel; uniform float uWeather;
+ varying vec2 vUv;
+ void main(){
+   vec2 p=(vUv-.5)*2.;
+   float r=length(p),angle=atan(p.y,p.x);
+   if(r<.25||r>.94) discard;
+   float orbit=sin(r*43.+sin(angle*4.+uTime*.28)*(.38+.24*max(0.,-uWeather)));
+   float threads=.5+.5*cos(r*191.+sin(angle*3.-uTime*.09));
+   float edge=smoothstep(.25,.32,r)*(1.-smoothstep(.60,.92,r));
+   float highlight=.60+.40*cos(angle+uTime*.12);
+   float arcs=.38+.62*smoothstep(.04,.95,orbit);
+   vec3 color=mix(uColor,vec3(.98,.98,1.),highlight*(.18+.25*threads));
+   gl_FragColor=vec4(color,edge*arcs*(.15+threads*.85)*highlight*uOpacity*(1.+.22*uTravel));
+   #include <tonemapping_fragment>
+   #include <colorspace_fragment>
+ }`;
+
