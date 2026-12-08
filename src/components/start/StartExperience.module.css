@@ -154,3 +154,20 @@
   padding-block: clamp(110px, 28svh, 320px) 60px;
 }
 
+.storySection[data-motion] {
+  --chapter-offset: calc(20px * var(--chapter-direction, 1));
+  pointer-events: none;
+  scrollbar-width: none;
+}
+.storySection[data-motion="outgoing"] .sectionContent {
+  opacity: clamp(0, calc(1.1 - var(--chapter-mix, 0) * 1.5), 1);
+  transform: translateY(calc(-1 * var(--chapter-offset) * var(--chapter-mix, 0)));
+}
+.storySection[data-motion="incoming"] {
+  z-index: 1;
+}
+.storySection[data-motion="incoming"] .sectionContent {
+  opacity: clamp(0, calc(var(--chapter-mix, 0) * 1.5 - .4), 1);
+  transform: translateY(calc(var(--chapter-offset) * (1 - var(--chapter-mix, 0))));
+}
+
