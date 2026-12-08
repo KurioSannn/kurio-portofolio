@@ -405,3 +405,30 @@ export const DUST_FRAGMENT_SHADER = /* glsl */ `
   }
 `;
 
+export const FRACTURE_SHADER = /* glsl */ `
+  uniform float uFracture;
+  uniform float uCrackGrowth;
+  varying vec2 vCrackCoord;
+
+  float iceFracture(vec2 p) {
+    p -= vec2(0.13, -0.07);
+    float radius = length(p);
+    float angle = atan(p.y, p.x);
+    float jag = sin(radius * 33.0 + angle * 2.0) * 0.12 + sin(radius * 69.0) * 0.035;
+    float spoke = abs(sin(angle * 3.5 + jag)) * max(radius, 0.03);
+    float split = abs(sin(angle * 6.5 - radius * 4.0 + jag * 1.7)) * max(radius, 0.03);
+    float line = 1.0 - smoothstep(0.002, 0.008, spoke);
+    float branch = (1.0 - smoothstep(0.001, 0.0045, split)) * smoothstep(0.22, 0.40, radius) * 0.7;
+    float reveal = 1.0 - smoothstep(uCrackGrowth * 1.6 - 0.10, uCrackGrowth * 1.6, radius);
+    return max(line, branch) * reveal;
+  }
+
+  vec3 fracturedGlass(vec3 color) {
+    if (uFracture <= 0.001) return color;
+    float darkEdge = iceFracture(vCrackCoord + vec2(0.008, -0.006));
+    float brightEdge = iceFracture(vCrackCoord);
+    color = mix(color, color * 0.24, darkEdge * uFracture * 0.8);
+    return mix(color, vec3(0.80, 0.97, 1.0), brightEdge * uFracture);
+  }
+`;
+
