@@ -1,4 +1,6 @@
-export const METAL_VERTEX = `
+import * as THREE from "three";
+import { createKurioKExtrudeGeometry } from "@/components/three/kurioKShape";
+const METAL_VERTEX = `
   varying vec3 vNormalWorld; varying vec3 vWorldPosition; varying vec3 vLocal;
   void main() {
     vec4 world = modelMatrix * vec4(position, 1.0);
@@ -8,7 +10,7 @@ export const METAL_VERTEX = `
     gl_Position = projectionMatrix * viewMatrix * world;
   }
 `;
-export const METAL_FRAGMENT = `
+const METAL_FRAGMENT = `
   uniform vec3 uTint;
   uniform vec3 uDeep;
   uniform float uSweep;
@@ -40,3 +42,18 @@ export const METAL_FRAGMENT = `
   }
 `;
 
+export function createStartMonogram() {
+  const geometry = createKurioKExtrudeGeometry();
+  geometry.scale(1, 1, 1.18);
+  const material = new THREE.ShaderMaterial({
+    vertexShader: METAL_VERTEX,
+    fragmentShader: METAL_FRAGMENT,
+    uniforms: {
+      uTint: { value: new THREE.Color() },
+      uDeep: { value: new THREE.Color() },
+      uSweep: { value: .5 },
+      uOpacity: { value: 1 },
+    },
+  });
+  return new THREE.Mesh(geometry, material);
+}
