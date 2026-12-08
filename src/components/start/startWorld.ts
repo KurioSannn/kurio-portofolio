@@ -83,3 +83,17 @@ export const LINE_FRAGMENT = `uniform vec3 uColor;uniform float uOpacity;uniform
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
  }`;
+export const SURFACE_VERTEX = `varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
+export const DISK_FRAGMENT = `uniform vec3 uColor;uniform float uTime;uniform float uOpacity;varying vec2 vUv;
+ void main(){vec2 p=(vUv-.5)*2.;float r=length(p),a=atan(p.y,p.x);if(r>1.||r<.17)discard;
+ float bands=.5+.5*sin(r*290.+sin(a*9.+uTime*.17)*.65);
+ float wisps=.65+.35*sin(a*7.-r*34.-uTime*.27);
+ float ring=(r-.36)/.23;
+ float innerEdge=smoothstep(.17,.21,r)*(1.-smoothstep(.22,.28,r));
+ float knots=smoothstep(.44,.9,sin(a*3.+r*26.-uTime*.38));
+ float alpha=exp(-ring*ring)*smoothstep(.17,.22,r)*(1.-smoothstep(.8,1.,r));
+ vec3 color=mix(uColor,vec3(1.),bands*.43+knots*.18);
+ gl_FragColor=vec4(color,(alpha*(.12+bands*.65)*wisps+innerEdge*.42)*uOpacity);
+ #include <tonemapping_fragment>
+ #include <colorspace_fragment>
+ }`;
