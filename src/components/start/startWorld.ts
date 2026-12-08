@@ -106,3 +106,16 @@ export const HALO_FRAGMENT = `uniform vec3 uColor;uniform float uOpacity;uniform
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
  }`;
+export const TERRAIN_VERTEX = `uniform float uTime;varying float vHeight;varying float vDepth;varying vec2 vGround;${WAVE}
+ void main(){vec3 p=position;vHeight=wave(p.xz);p.y+=vHeight;vGround=p.xz;vec4 mv=modelViewMatrix*vec4(p,1.);vDepth=-mv.z;gl_Position=projectionMatrix*mv;}`;
+export const TERRAIN_FRAGMENT = `uniform vec3 uColor;uniform float uOpacity;uniform float uTime;uniform float uWeather;varying float vHeight;varying float vDepth;varying vec2 vGround;
+ void main(){float crest=smoothstep(-1.5,1.7,vHeight);
+ float shimmer = max(0.,-uWeather)*sin(vGround.x*.37+vGround.y*.12-uTime*.71);
+ float thread=.5+.5*sin(vGround.y*.35+vHeight*18.+shimmer*1.3);
+ float ridge=smoothstep(.55,.95,crest)*smoothstep(.25,.85,sin(vGround.x*.17+vGround.y*.12));
+ vec3 c=mix(uColor,vec3(1.),crest*.65+ridge*.23);float a=(.14+crest*.27+thread*.04+ridge*.16)*exp(-max(0.,vDepth-15.)*.018);
+ gl_FragColor=vec4(c,a*uOpacity);
+ #include <tonemapping_fragment>
+ #include <colorspace_fragment>
+ }`;
+
