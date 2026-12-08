@@ -9,6 +9,8 @@
 }
 .ios-start-btn:hover { background: var(--color-cta-hover-bg); }
 .ios-start-btn:focus-visible { outline: 2px solid var(--color-accent-interactive); outline-offset: 4px; }
+html[data-start-experience="open"] .experience-shell * { animation-play-state: paused !important; }
+.scene-host[data-home-entry] .ios-scene-enter { animation: none; opacity: 1; transform: none; }
 @media (max-width: 767px) { .ios-start-btn { min-height: 34px; padding: 0 11px; font-size: 11px; gap: 5px; } }
 @media (min-width: 768px) and (max-width: 1023px) {
   .ios-nav { gap: 6px; }
