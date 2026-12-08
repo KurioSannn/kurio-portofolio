@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import type { ThemeMode } from "@/types/scene";
 
 export const HORIZON_RADIUS = 0.916;
 export const DISK_INNER_RADIUS = 0.935;
@@ -668,5 +669,11 @@ export function createGeodesicWireframe(
     toneMapped: false,
   });
   return new THREE.LineSegments(lineGeom, lineMat);
+}
+
+export function resolveThemeWeights(theme: ThemeMode, target: THREE.Vector3): THREE.Vector3 {
+  if (theme === "kosmik") return target.set(0, 0, 1);
+  if (theme === "light-blue") return target.set(0, 1, 0);
+  return target.set(1, 0, 0);
 }
 
