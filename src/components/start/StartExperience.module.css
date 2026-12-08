@@ -24,3 +24,13 @@
   transition: opacity 220ms ease;
 }
 
+.dialog::backdrop { background: transparent; }
+.dialog[data-revealing="true"] { opacity: 0; }
+.dialog[data-quiet-entry="true"] { transition: none; }
+.dialog[data-entering="true"] :is(.header, .scrollport) {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms ease;
+}
+.dialog[data-quiet-entry="true"] :is(.header, .scrollport) { transition: none; }
+
