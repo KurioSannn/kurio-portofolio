@@ -74,3 +74,12 @@ export const POINT_FRAGMENT = `
  #include <colorspace_fragment>
  }
 `;
+export const LINE_VERTEX = `uniform float uTime; uniform float uWave; varying float vDepth; varying float vDistance; ${WAVE}
+ void main(){vec3 p=position; if(uWave>.5)p.y+=wave(p.xz);vec4 mv=modelViewMatrix*vec4(p,1.);vDepth=-mv.z;vDistance=p.z;gl_Position=projectionMatrix*mv;}`;
+export const LINE_FRAGMENT = `uniform vec3 uColor;uniform float uOpacity;uniform float uTime;uniform float uTravel;uniform float uPulse;varying float vDepth;varying float vDistance;
+ void main(){float pulse=uPulse*smoothstep(.48,1.,cos(vDistance*.26+uTime*2.3));
+ float opacity=uOpacity*exp(-max(0.,vDepth-20.)*.015);
+ gl_FragColor=vec4(mix(uColor,vec3(1.),.35*pulse),opacity*(.68+pulse*(.44+.38*uTravel)));
+ #include <tonemapping_fragment>
+ #include <colorspace_fragment>
+ }`;
