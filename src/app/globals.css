@@ -157,6 +157,30 @@ html[data-theme="kosmik"] .ios-ambient-canvas {
   --ambient-star-opacity: .48;
 }
 
+.ios-home-clouds {
+  position: absolute;
+  top: 29%;
+  left: 65%;
+  width: min(94vw, 1100px);
+  height: min(72vh, 570px);
+  transform: translate(-50%, -50%) rotate(-9deg);
+  background: var(--ambient-cloud) center / contain no-repeat;
+  opacity: var(--ambient-cloud-opacity);
+}
+
+.ios-ambient-stars {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--ambient-star);
+  opacity: var(--ambient-star-opacity);
+}
+
+@media (max-width: 767px) {
+  .ios-home-clouds { left: 56%; top: 25%; width: 130vw; }
+}
+
 .ios-ambient-parallax {
   position: absolute;
   inset: -4%;
