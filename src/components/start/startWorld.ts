@@ -97,3 +97,12 @@ export const DISK_FRAGMENT = `uniform vec3 uColor;uniform float uTime;uniform fl
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
  }`;
+export const HALO_FRAGMENT = `uniform vec3 uColor;uniform float uOpacity;uniform float uTime;varying vec2 vUv;
+ void main(){vec2 p=(vUv-.5)*2.;float r=length(p),a=atan(p.y,p.x);
+ float rim=(r-.372)/.012, soft=(r-.39)/.082, outer=(r-.44)/.12;
+ float arc=.7+.3*cos(a*2.+uTime*.24);
+ float glow=exp(-rim*rim)*.76+exp(-soft*soft)*.42*arc+exp(-outer*outer)*.16;
+ gl_FragColor=vec4(mix(uColor*1.3,vec3(1.),.32+arc*.16),glow*uOpacity);
+ #include <tonemapping_fragment>
+ #include <colorspace_fragment>
+ }`;
