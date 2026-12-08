@@ -113,39 +113,48 @@ html[data-theme="kosmik"] ::-webkit-scrollbar-thumb {
 .experience-shell {
   position: relative;
   min-height: 100svh;
-  background: var(--color-bg-primary);
   isolation: isolate;
 }
 
 .ios-ambient-canvas {
+  --ambient-base: #f8fbff;
+  --ambient-edge: #e2eff9;
+  --ambient-glow: rgba(103, 162, 228, .27);
+  --ambient-wash: rgba(255, 255, 255, .74);
+  --ambient-cloud: url('/images/atmosphere/sky-wisp.webp');
+  --ambient-cloud-opacity: .24;
+  --ambient-star: #4e85ae;
+  --ambient-star-opacity: .28;
   position: fixed;
   inset: 0;
   z-index: 0;
-  pointer-events: none;
   overflow: hidden;
+  pointer-events: none;
+  opacity: var(--theme-fx-intensity, 1);
   background:
-    radial-gradient(960px circle at 10% 8%, rgba(147, 197, 253, 0.44), transparent 62%),
-    radial-gradient(900px circle at 84% 16%, rgba(56, 189, 248, 0.28), transparent 58%),
-    radial-gradient(680px circle at 52% 4%, rgba(224, 242, 254, 0.78), transparent 66%),
-    radial-gradient(760px circle at 88% 86%, rgba(219, 234, 254, 0.56), transparent 64%),
-    linear-gradient(180deg, #dbeafe 0%, #eaf3ff 52%, #f5faff 100%);
+    radial-gradient(ellipse at 68% 25%, var(--ambient-glow), transparent 62%),
+    radial-gradient(ellipse at 16% 78%, var(--ambient-wash), transparent 58%),
+    linear-gradient(150deg, var(--ambient-base), var(--ambient-edge));
 }
 
 html[data-theme="light"] .ios-ambient-canvas {
-  background:
-    radial-gradient(960px circle at 10% 8%, rgba(251, 191, 36, 0.28), transparent 62%),
-    radial-gradient(900px circle at 84% 16%, rgba(245, 158, 11, 0.19), transparent 58%),
-    radial-gradient(680px circle at 52% 4%, rgba(255, 251, 235, 0.80), transparent 66%),
-    radial-gradient(760px circle at 88% 86%, rgba(253, 230, 138, 0.35), transparent 64%),
-    linear-gradient(180deg, #ffedb9 0%, #fff5d9 52%, #fffbeb 100%);
+  --ambient-base: #fffaf0;
+  --ambient-edge: #faecd0;
+  --ambient-glow: rgba(231, 161, 70, .25);
+  --ambient-wash: rgba(255, 252, 240, .76);
+  --ambient-cloud: url('/images/atmosphere/solar-wisp.webp');
+  --ambient-cloud-opacity: .23;
+  --ambient-star: #966a37;
 }
 
 html[data-theme="kosmik"] .ios-ambient-canvas {
-  background:
-    radial-gradient(960px circle at 72% 28%, rgba(30, 64, 175, 0.3), transparent 62%),
-    radial-gradient(820px circle at 18% 82%, rgba(59, 130, 246, 0.16), transparent 60%),
-    radial-gradient(640px circle at 50% 4%, rgba(15, 23, 42, 0.8), transparent 66%),
-    linear-gradient(180deg, #000000 0%, #04060b 55%, #02040a 100%);
+  --ambient-base: #08111d;
+  --ambient-edge: #101b29;
+  --ambient-glow: rgba(59, 126, 220, .26);
+  --ambient-wash: rgba(25, 47, 79, .32);
+  --ambient-cloud-opacity: .14;
+  --ambient-star: #a9d1f4;
+  --ambient-star-opacity: .48;
 }
 
 .ios-ambient-parallax {
