@@ -34,3 +34,23 @@
 }
 .dialog[data-quiet-entry="true"] :is(.header, .scrollport) { transition: none; }
 
+:global(html[data-theme="light"]) .dialog {
+  --story-ink: #342317;
+  --story-muted: #624a31;
+  --story-accent: #935112;
+  --story-base: #fff7e6;
+  --story-air: #ffbd62;
+  --story-horizon: #713308;
+  --story-line: rgba(158, 113, 53, .22);
+}
+
+:global(html[data-theme="kosmik"]) .dialog {
+  --story-ink: #f0f7ff;
+  --story-muted: #c8d7e6;
+  --story-accent: #a1dcff;
+  --story-base: #040b15;
+  --story-air: #1a385c;
+  --story-horizon: #040910;
+  --story-line: rgba(163, 205, 244, .23);
+}
+
