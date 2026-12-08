@@ -432,3 +432,49 @@ export const FRACTURE_SHADER = /* glsl */ `
   }
 `;
 
+export const HORIZON_VERTEX_SHADER = /* glsl */ `
+  varying vec2 vCrackCoord;
+  varying vec3 vNormal;
+  varying vec3 vViewDir;
+
+  void main() {
+    vCrackCoord = position.xy;
+    vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
+    vNormal = normalMatrix * normal;
+    vViewDir = -mvPos.xyz;
+    gl_Position = projectionMatrix * mvPos;
+  }
+`;
+
+export const HORIZON_FRAGMENT_SHADER = /* glsl */ `
+  ${FRACTURE_SHADER}
+  ${SOLAR_PALETTE}
+  ${AZURE_PALETTE}
+  uniform vec3 uThemeWeights;
+  uniform float uBurst;
+  varying vec3 vNormal;
+  varying vec3 vViewDir;
+
+  void main() {
+    vec3 normal = normalize(vNormal);
+    float facing = clamp(dot(normal, normalize(vViewDir)), 0.0, 1.0);
+    float radius = sqrt(1.0 - facing * facing);
+    float falloff = smoothstep(0.0, 0.95, radius);
+    vec3 warmCenter = vec3(28.0, 13.0, 4.0) / 255.0;
+    vec3 warmEdge = vec3(67.0, 32.0, 10.0) / 255.0;
+    vec3 blueCenter = vec3(6.0, 24.0, 59.0) / 255.0;
+    vec3 blueEdge = vec3(16.0, 57.0, 130.0) / 255.0;
+    vec3 warm = mix(warmCenter, warmEdge, falloff);
+    vec3 blue = mix(blueCenter, blueEdge, falloff);
+    float highlightSide = smoothstep(-0.54, 0.75, dot(normal, vec3(-0.52, 0.68, 0.34)));
+    float shoulder = smoothstep(0.27, 0.92, radius);
+    float rim = smoothstep(0.89, 1.0, radius);
+    vec3 warmTint = mix(SOLAR_ORANGE, SOLAR_WHITE, rim * (0.60 + highlightSide * 0.34));
+    vec3 blueTint = mix(AZURE_ROYAL, AZURE_SKY, shoulder * 0.52 + rim * 0.42);
+    warm = mix(warm, warmTint, shoulder * (0.12 + highlightSide * 0.20) + rim * (0.30 + uBurst * 0.20));
+    blue = mix(blue, blueTint, shoulder * (0.23 + highlightSide * 0.17) + rim * (0.21 + uBurst * 0.23));
+
+    gl_FragColor = vec4(fracturedGlass(warm * uThemeWeights.x + blue * uThemeWeights.y), 1.0);
+  }
+`;
+
