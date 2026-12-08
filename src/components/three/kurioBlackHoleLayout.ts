@@ -45,4 +45,3 @@ export function computeBlackHoleLayout(w: number, h: number): BlackHoleLayout {
     ryOuter,
   };
 }
-
