@@ -505,3 +505,85 @@ export const K_AURA_FRAGMENT_SHADER = /* glsl */ `
   }
 `;
 
+export const K_VERTEX_SHADER = /* glsl */ `
+  varying vec2 vCrackCoord;
+  varying vec3 vNormal;
+  varying vec3 vViewDir;
+  varying float vGradCoord;
+  varying float vFaceWeight;
+  void main() {
+    vCrackCoord = position.xy;
+    vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
+    vNormal = normalize(normalMatrix * normal);
+    vViewDir = normalize(-mvPos.xyz);
+    vGradCoord = clamp((position.y * 1.22 + position.x * 0.74) + 0.5, 0.0, 1.0);
+    vFaceWeight = smoothstep(0.12, 0.88, abs(normal.z));
+    gl_Position = projectionMatrix * mvPos;
+  }
+`;
+
+export const K_FRAGMENT_SHADER = /* glsl */ `
+  ${FRACTURE_SHADER}
+  ${SOLAR_PALETTE}
+  ${AZURE_PALETTE}
+  uniform vec3 uThemeWeights;
+  uniform float uBurst;
+  varying vec3 vNormal;
+  varying vec3 vViewDir;
+  varying float vGradCoord;
+  varying float vFaceWeight;
+
+  void main() {
+    vec3 n = normalize(vNormal);
+    vec3 v = normalize(vViewDir);
+    float ndotv = clamp(abs(dot(n, v)), 0.0, 1.0);
+    float fresnel = pow(1.0 - ndotv, 1.65);
+
+    vec3 keyDir = normalize(vec3(0.54, 0.74, 0.66));
+    vec3 fillDir = normalize(vec3(-0.68, -0.42, 0.46));
+    float keyDiff = smoothstep(-0.15, 0.95, dot(n, keyDir));
+    float fillDiff = smoothstep(-0.1, 0.95, dot(n, fillDir));
+    float keySpec = pow(max(dot(reflect(-keyDir, n), v), 0.0), 34.0);
+    float rimSpec = pow(max(dot(reflect(-fillDir, n), v), 0.0), 18.0);
+
+    vec3 lightDeep = mix(SOLAR_BRONZE, SOLAR_ORANGE, 0.42);
+    vec3 lightMid = SOLAR_GOLD;
+    vec3 lightTop = SOLAR_WHITE;
+    vec3 lightGrad = mix(lightDeep, lightMid, smoothstep(0.04, 0.52, vGradCoord));
+    lightGrad = mix(lightGrad, lightTop, smoothstep(0.48, 0.96, vGradCoord));
+
+    // Kosmik: #0284C7 -> #7DD3FC -> #FFFFFF
+    vec3 kosmikDeep = vec3(0.008, 0.518, 0.780);
+    vec3 kosmikMid = vec3(0.490, 0.827, 0.988);
+    vec3 kosmikTop = vec3(1.000, 1.000, 1.000);
+    vec3 kosmikGrad = mix(kosmikDeep, kosmikMid, smoothstep(0.05, 0.54, vGradCoord));
+    kosmikGrad = mix(kosmikGrad, kosmikTop, smoothstep(0.48, 0.96, vGradCoord));
+
+    float faceLight = 0.62 + keyDiff * 0.54 + fillDiff * 0.24;
+    float specular = keySpec * 0.72 + rimSpec * 0.30;
+    float burstLight = uBurst * (0.52 + fresnel * 0.85);
+    vec3 lightColor = lightGrad * faceLight + SOLAR_YELLOW * (fresnel * 0.88 + specular) + SOLAR_WHITE * burstLight;
+
+    vec3 cobalt = vec3(29.0, 78.0, 216.0) / 255.0;
+    vec3 brightBlue = vec3(37.0, 99.0, 235.0) / 255.0;
+    vec3 electricBlue = vec3(14.0, 165.0, 233.0) / 255.0;
+    vec3 skyCyan = vec3(56.0, 189.0, 248.0) / 255.0;
+    vec3 iceBlue = vec3(92.0, 193.0, 248.0) / 255.0;
+    vec3 blueFace = mix(cobalt, brightBlue, smoothstep(0.04, 0.33, vGradCoord));
+    blueFace = mix(blueFace, electricBlue, smoothstep(0.27, 0.61, vGradCoord));
+    blueFace = mix(blueFace, skyCyan, smoothstep(0.51, 0.79, vGradCoord));
+    blueFace = mix(blueFace, iceBlue, smoothstep(0.74, 1.0, vGradCoord) * 0.68);
+
+    vec3 bevelLow = vec3(30.0, 64.0, 175.0) / 255.0;
+    vec3 bevelHigh = vec3(2.0, 132.0, 199.0) / 255.0;
+    vec3 blueBevel = mix(bevelLow, bevelHigh, smoothstep(0.05, 0.92, vGradCoord));
+    vec3 blueColor = mix(blueBevel, blueFace, vFaceWeight) * (0.89 + keyDiff * 0.17 + fillDiff * 0.07);
+    float iceGlint = clamp(specular * 0.42 + fresnel * (0.10 + vGradCoord * 0.08) + burstLight * 0.22, 0.0, 0.48);
+    blueColor = mix(blueColor, AZURE_WHITE, iceGlint);
+
+    vec3 kosmikColor = kosmikGrad * faceLight + vec3(0.92, 0.98, 1.0) * (fresnel * 0.72 + specular)
+                     + vec3(0.82, 0.97, 1.0) * burstLight;
+    gl_FragColor = vec4(fracturedGlass(lightColor * uThemeWeights.x + blueColor * uThemeWeights.y + kosmikColor * uThemeWeights.z), 1.0);
+  }
+`;
+
