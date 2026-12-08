@@ -607,3 +607,66 @@ export function createContourLoop(radius: number, segments: number, colorHex: nu
   return new THREE.LineLoop(geom, mat);
 }
 
+/**
+ * Builds unbroken spherical geodesic triangle lines hugging the outer sphere shell
+ * so triangle edges follow great-circle arcs and never sink inside the #000000 horizon sphere.
+ */
+export function createGeodesicWireframe(
+  radius: number,
+  detail: number,
+  subSegments: number,
+  colorHex: number,
+  opacity: number
+): THREE.LineSegments {
+  const baseGeom = new THREE.IcosahedronGeometry(1, detail);
+  const posAttr = baseGeom.getAttribute("position");
+  const uniqueEdges = new Map<string, [THREE.Vector3, THREE.Vector3]>();
+
+  const vKey = (v: THREE.Vector3) =>
+    `${Math.round(v.x * 10000)},${Math.round(v.y * 10000)},${Math.round(v.z * 10000)}`;
+
+  const registerEdge = (a: THREE.Vector3, b: THREE.Vector3) => {
+    const ka = vKey(a);
+    const kb = vKey(b);
+    const key = ka < kb ? `${ka}|${kb}` : `${kb}|${ka}`;
+    if (!uniqueEdges.has(key)) {
+      uniqueEdges.set(key, [a.clone().normalize(), b.clone().normalize()]);
+    }
+  };
+
+  for (let i = 0; i < posAttr.count; i += 3) {
+    const a = new THREE.Vector3().fromBufferAttribute(posAttr, i);
+    const b = new THREE.Vector3().fromBufferAttribute(posAttr, i + 1);
+    const c = new THREE.Vector3().fromBufferAttribute(posAttr, i + 2);
+    registerEdge(a, b);
+    registerEdge(b, c);
+    registerEdge(c, a);
+  }
+  baseGeom.dispose();
+
+  const linePositions: number[] = [];
+  const p0 = new THREE.Vector3();
+  const p1 = new THREE.Vector3();
+
+  uniqueEdges.forEach(([start, end]) => {
+    for (let s = 0; s < subSegments; s++) {
+      const t0 = s / subSegments;
+      const t1 = (s + 1) / subSegments;
+      p0.lerpVectors(start, end, t0).normalize().multiplyScalar(radius);
+      p1.lerpVectors(start, end, t1).normalize().multiplyScalar(radius);
+      linePositions.push(p0.x, p0.y, p0.z, p1.x, p1.y, p1.z);
+    }
+  });
+
+  const lineGeom = new THREE.BufferGeometry();
+  lineGeom.setAttribute("position", new THREE.Float32BufferAttribute(linePositions, 3));
+  const lineMat = new THREE.LineBasicMaterial({
+    color: colorHex,
+    transparent: true,
+    opacity,
+    depthWrite: false,
+    toneMapped: false,
+  });
+  return new THREE.LineSegments(lineGeom, lineMat);
+}
+
