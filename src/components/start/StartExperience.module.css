@@ -54,3 +54,37 @@
   --story-line: rgba(163, 205, 244, .23);
 }
 
+.shell, .journey {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.shell { isolation: isolate; }
+.journey { overflow: hidden; }
+
+.header {
+  position: absolute;
+  z-index: 5;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: calc(12px + env(safe-area-inset-top)) clamp(18px, 4vw, 64px) 0;
+  pointer-events: none;
+}
+
+.wordmark {
+  display: block;
+  width: 96px;
+  height: 28px;
+  background: var(--story-ink);
+  mask: url('/images/kurio/logokk.webp') center / contain no-repeat;
+  filter: drop-shadow(0 0 8px var(--story-base));
+}
+
+.dialog button:focus-visible { outline: 2px solid var(--story-accent); outline-offset: 3px; }
+.homeAtmosphere, .field { position: absolute; inset: 0; pointer-events: none; }
+.homeAtmosphere :global(.ios-ambient-canvas) { position: absolute; }
+.field > canvas { display: block; width: 100%; height: 100%; }
+
